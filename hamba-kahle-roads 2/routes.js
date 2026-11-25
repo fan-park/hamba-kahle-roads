@@ -30,11 +30,11 @@ window.HKR_PLACES = {
   tableview:   ["table view", "blouberg", "bloubergstrand", "milnerton", "parklands", "sunningdale", "big bay", "melkbosstrand", "west beach"],
   bloem:       ["bloemfontein", "bloem", "mangaung"],
   polokwane:   ["polokwane", "pietersburg", "mokopane"],
-  kruger:      ["kruger", "kruger park", "kruger national park", "malelane", "malalane", "komatipoort", "hazyview", "skukuza", "marloth park", "crocodile bridge"],
+  kruger:      ["kruger", "kruger park", "kruger national park", "malelane", "malalane", "hazyview", "skukuza", "marloth park", "crocodile bridge"],
   panorama:    ["dullstroom", "graskop", "sabie", "panorama route", "lydenburg", "mashishing", "pilgrim's rest", "pilgrims rest", "blyde river canyon", "god's window"],
   suncity:     ["sun city", "pilanesberg", "rustenburg", "hartbeespoort", "harties"],
   gqeberha:    ["gqeberha", "port elizabeth", "pe", "nelson mandela bay", "kariega", "uitenhage"],
-  drakensberg: ["drakensberg", "berg", "champagne valley", "winterton", "bergville", "central berg", "cathedral peak", "royal natal", "underberg"],
+  drakensberg: ["drakensberg", "berg", "champagne valley", "winterton", "bergville", "central berg", "cathedral peak", "royal natal"],
   ballito:     ["ballito", "salt rock", "umhlali", "north coast", "kwadukuza", "stanger", "zimbali", "king shaka airport", "king shaka"],
   southcoast:  ["margate", "south coast", "port shepstone", "shelly beach", "scottburgh", "uvongo", "ramsgate", "southbroom", "hibberdene", "umkomaas", "amanzimtoti"],
   eastlondon:  ["east london", "el", "buffalo city", "gonubie"],
@@ -45,6 +45,12 @@ window.HKR_PLACES = {
   portedward:  ["port edward", "wild coast sun", "wild coast casino", "munster", "trafalgar", "palm beach", "leisure bay"],
   mosselbay:   ["mossel bay", "mosselbaai", "hartenbos", "dana bay", "klein brak", "groot brak", "great brak"],
   clarens:     ["clarens", "golden gate", "golden gate highlands", "fouriesburg"],
+  beitbridge:  ["beitbridge", "beit bridge", "musina", "messina", "zimbabwe border", "makhado", "louis trichardt"],
+  mthatha:     ["mthatha", "umtata", "kwabhaca", "mount frere", "mount ayliff", "qumbu"],
+  kimberley:   ["kimberley", "the big hole", "warrenton", "christiana"],
+  richardsbay: ["richards bay", "rbay", "meerensee", "empangeni", "esikhawini", "umhlathuze"],
+  lebombo:     ["komatipoort", "lebombo", "lebombo border", "ressano garcia", "maputo", "mozambique border"],
+  underberg:   ["underberg", "himeville", "sani pass", "southern drakensberg", "southern berg", "bulwer"],
   stellenbosch:["stellenbosch", "stellies", "winelands", "somerset west"],
   langebaan:   ["langebaan", "west coast", "west coast national park", "saldanha", "paternoster", "velddrif", "yzerfontein", "jacobsbaai"],
   dundee:      ["dundee", "glencoe", "dannhauser", "wasbank"],
@@ -70,7 +76,7 @@ window.HKR_PLACE_LABELS = {
   khayelitsha: "Khayelitsha & Mitchells Plain", tableview: "Table View",
   bloem: "Bloemfontein", polokwane: "Polokwane", kruger: "Kruger Park (Malelane)", panorama: "Dullstroom & Graskop", suncity: "Sun City",
   gqeberha: "Gqeberha (Port Elizabeth)", drakensberg: "Drakensberg", ballito: "Ballito", southcoast: "South Coast (Margate)",
-  eastlondon: "East London", gardenroute: "Garden Route (Knysna)", hermanus: "Hermanus", stellenbosch: "Stellenbosch", durbanville: "Durbanville Winelands", mbombela: "Mbombela (Nelspruit)", portedward: "Port Edward", mosselbay: "Mossel Bay", clarens: "Clarens", langebaan: "Langebaan (West Coast)",
+  eastlondon: "East London", gardenroute: "Garden Route (Knysna)", hermanus: "Hermanus", stellenbosch: "Stellenbosch", durbanville: "Durbanville Winelands", mbombela: "Mbombela (Nelspruit)", portedward: "Port Edward", mosselbay: "Mossel Bay", clarens: "Clarens", beitbridge: "Beitbridge (Zimbabwe border)", mthatha: "Mthatha", kimberley: "Kimberley", richardsbay: "Richards Bay", lebombo: "Komatipoort (Lebombo border)", underberg: "Underberg", langebaan: "Langebaan (West Coast)",
   dundee: "Dundee", nqutu: "Nqutu", stlucia: "St Lucia"
 };
 
@@ -1206,6 +1212,183 @@ window.HKR_ROUTES = [
       { kind: "tip", title: "Weekends in Clarens", detail: "The village square fills up on Saturdays and long weekends. Park once and walk." }
     ]}
   ]
+},
+/* 44 */ {
+  id: "joburg-beitbridge", a: ["joburg", "pretoria"], b: ["beitbridge"],
+  title: "Johannesburg to Beitbridge (Zimbabwe border)", route: "N1 via Pretoria, Polokwane, Makhado and Musina", distanceKm: 530, driveTime: "5½–6½ hours, plus border queues",
+  roads: ["N1"], places: ["Pretoria", "Hammanskraal", "Bela-Bela", "Modimolle", "Mokopane", "Polokwane", "Makhado", "Louis Trichardt", "Musina", "Beitbridge"],
+  summary: "The N1 north all the way: six toll plazas, a mountain range with two tunnels, then the busiest land border in the region.",
+  before: [
+    "Have a card or cash ready for six toll plazas between Pretoria and Musina.",
+    "Have your passport, the car's registration papers, and a letter from the bank or owner if the car isn't fully yours.",
+    "In December, expect long queues at the border. Fill up, buy food and water, and charge your phone in Musina first.",
+    "Plan to arrive in daylight. The last stretch and the border area are not where you want to be stuck at night."
+  ],
+  legs: [
+    { name: "Johannesburg to Polokwane", items: [
+      { kind: "lane", title: "N1 through Pretoria", detail: "From Joburg, stay on the N1 past Midrand and Centurion. North of Pretoria the road becomes the toll route to Polokwane." },
+      { kind: "toll", title: "Pumulani Toll Plaza", detail: "Just north of Pretoria." },
+      { kind: "toll", title: "Carousel Toll Plaza", detail: "Between Hammanskraal and Bela-Bela." },
+      { kind: "toll", title: "Kranskop Toll Plaza", detail: "Between Bela-Bela and Modimolle." },
+      { kind: "hazard", title: "Freeway ends at Modimolle", detail: "After Modimolle the N1 is mostly single carriageway with passing lanes. Wait for them rather than overtaking on a rise." },
+      { kind: "toll", title: "Nyl Toll Plaza", detail: "Between Modimolle and Mokopane." },
+      { kind: "lane", title: "Polokwane eastern bypass", detail: "Stay on the bypass unless you're stopping in town. It's the last big city for shops and banks." }
+    ]},
+    { name: "Polokwane to Makhado", items: [
+      { kind: "toll", title: "Capricorn Toll Plaza", detail: "Between Polokwane and Makhado (Louis Trichardt)." },
+      { kind: "safety", title: "Animals and pedestrians", detail: "Rural stretches with people walking along the road and livestock on the verge. Slow down at dusk." },
+      { kind: "fuel", title: "Makhado (Louis Trichardt)", detail: "Fuel and food before the climb over the Soutpansberg." }
+    ]},
+    { name: "Makhado to Beitbridge", items: [
+      { kind: "hazard", title: "Soutpansberg and its tunnels", detail: "North of Makhado the N1 climbs through the mountains and two short tunnels. Lights on, no overtaking, and watch for slow trucks." },
+      { kind: "toll", title: "Baobab Toll Plaza", detail: "Between Makhado and Musina." },
+      { kind: "fuel", title: "Musina", detail: "The last town before the border: fill up, buy water and food, and draw cash." },
+      { kind: "hazard", title: "Truck queues before the border", detail: "Trucks often queue for kilometres on the N1 between Musina and the border. Stay in the lane for light vehicles and follow the officials' directions." },
+      { kind: "safety", title: "At the border", detail: "Keep valuables out of sight, lock the car, and only deal with officials in uniform. Ignore people offering to 'help' you jump the queue." }
+    ]}
+  ]
+},
+/* 45 */ {
+  id: "joburg-mthatha", a: ["joburg", "pretoria"], b: ["mthatha"],
+  title: "Johannesburg to Mthatha", route: "N3 to Pietermaritzburg, the R56 via Ixopo, then the N2 through Kokstad", distanceKm: 870, driveTime: "10–11 hours",
+  roads: ["N3", "R56", "N2"], places: ["Heidelberg", "Harrismith", "Van Reenen", "Ladysmith", "Estcourt", "Mooi River", "Pietermaritzburg", "Richmond", "Ixopo", "Umzimkulu", "Kokstad", "Mount Ayliff", "Mount Frere", "KwaBhaca", "Qumbu", "Mthatha"],
+  summary: "A long day: the N3 down to Pietermaritzburg, quieter country roads through Ixopo, then the N2 into the Eastern Cape.",
+  before: [
+    "Have a card or cash ready for four N3 toll plazas: De Hoek, Wilge, Tugela and Mooi.",
+    "Leave very early so the Eastern Cape stretch after Kokstad is in daylight: livestock and potholes make it risky at night.",
+    "Save the N3 Helpline: 0800 63 43 57 (24 hours).",
+    "Consider splitting the trip with a night in Pietermaritzburg or Kokstad."
+  ],
+  legs: [
+    { name: "Johannesburg to Harrismith", items: [
+      { kind: "toll", title: "De Hoek Toll Plaza", detail: "The first plaza, just past Heidelberg." },
+      { kind: "toll", title: "Wilge Toll Plaza", detail: "Between Villiers and Harrismith." },
+      { kind: "safety", title: "Long, straight Free State roads", detail: "Fatigue is the main risk. Swap drivers or stop at Harrismith." }
+    ]},
+    { name: "Harrismith to Pietermaritzburg", items: [
+      { kind: "hazard", title: "Van Reenen's Pass", detail: "Steep and busy with trucks. Mist is common, and it can snow in winter." },
+      { kind: "toll", title: "Tugela Toll Plaza", detail: "Near Ladysmith." },
+      { kind: "toll", title: "Mooi Toll Plaza", detail: "Near Mooi River." },
+      { kind: "lane", title: "Off at Pietermaritzburg", detail: "Leave the N3 at Pietermaritzburg for the R56 towards Richmond and Ixopo. Your maps app will pick the exit for your part of town." }
+    ]},
+    { name: "Pietermaritzburg to Kokstad", items: [
+      { kind: "hazard", title: "R56 country road", detail: "Two lanes through Richmond and Ixopo, with bends, slow trucks and potholes in places." },
+      { kind: "safety", title: "Livestock and pedestrians", detail: "Cattle and people on the road near villages, especially around Umzimkulu. Slow down." },
+      { kind: "fuel", title: "Ixopo and Kokstad", detail: "Ixopo is a small stop; Kokstad is the big one, with fuel, food and shops." }
+    ]},
+    { name: "Kokstad to Mthatha", items: [
+      { kind: "safety", title: "Stray cattle, goats and sheep", detail: "Common on the N2 through Mount Ayliff, KwaBhaca (Mount Frere) and Qumbu. Never drive this stretch at night if you can avoid it." },
+      { kind: "hazard", title: "Potholes and narrow shoulders", detail: "Keep your speed down so you can react, and watch for vehicles stopping suddenly." },
+      { kind: "hazard", title: "Mthatha town traffic", detail: "Slow going through town, especially at month-end and in December." },
+      { kind: "tip", title: "Via Durban instead", detail: "Some go down the N3 to Durban, then the N2 via Port Shepstone and Kokstad. It's longer, but all main road, and adds the Mariannhill and Oribi tolls." }
+    ]}
+  ]
+},
+/* 46 */ {
+  id: "joburg-kimberley", a: ["joburg", "pretoria"], b: ["kimberley"],
+  title: "Johannesburg to Kimberley", route: "N12 via Potchefstroom, Klerksdorp, Wolmaransstad and Warrenton", distanceKm: 480, driveTime: "About 5 hours",
+  roads: ["N12"], places: ["Potchefstroom", "Klerksdorp", "Wolmaransstad", "Bloemhof", "Christiana", "Warrenton", "Kimberley"],
+  summary: "No tolls, and a long, flat run west through maize country on the N12.",
+  before: [
+    "No toll plazas between Joburg and Kimberley.",
+    "Fill up in Potchefstroom or Klerksdorp: the towns after that are smaller and further apart.",
+    "Watch for heavy trucks the whole way, and drive the single-carriageway parts in daylight if you can.",
+    "Going on to Upington? From Kimberley, take the N8 west to Groblershoop, then the N10. Add about 4 hours."
+  ],
+  legs: [
+    { name: "Johannesburg to Klerksdorp", items: [
+      { kind: "lane", title: "Out of Joburg", detail: "Head west on the N12 past Soweto towards Potchefstroom. Traffic builds here on Friday afternoons." },
+      { kind: "fuel", title: "Potchefstroom and Klerksdorp", detail: "Plenty of fuel and food. A good place for a first stop." }
+    ]},
+    { name: "Klerksdorp to Kimberley", items: [
+      { kind: "hazard", title: "Single carriageway with trucks", detail: "Past Klerksdorp the N12 is mostly two lanes with heavy grain and mining trucks. Overtake only where you can see far ahead." },
+      { kind: "hazard", title: "Potholes and broken edges", detail: "Some stretches are patched or rough. Slow down where the surface breaks up." },
+      { kind: "safety", title: "Long, flat and tiring", detail: "Straight roads and heat make it easy to drift. Stop in Wolmaransstad or Christiana if you're drowsy." },
+      { kind: "lane", title: "Warrenton junction", detail: "At Warrenton the N18 splits off towards Vryburg. Stay on the N12 for Kimberley." }
+    ]}
+  ]
+},
+/* 47 */ {
+  id: "durban-richardsbay", a: ["durban"], b: ["richardsbay"],
+  title: "Durban to Richards Bay", route: "N2 North Coast toll road, then the John Ross Parkway (R34)", distanceKm: 175, driveTime: "About 2 hours",
+  roads: ["N2", "R34"], places: ["Umhlanga", "Ballito", "KwaDukuza", "Stanger", "Gingindlovu", "Mtunzini", "Empangeni", "Richards Bay"],
+  summary: "A fast run up the N2 through three toll plazas and sugar-cane country to the harbour city.",
+  before: [
+    "Have a card or cash ready for three toll plazas: oThongathi, Mvoti and Mtunzini.",
+    "Avoid Umhlanga and Gateway at weekday peaks to save time getting out of Durban.",
+    "Expect heavy trucks heading to and from the harbour."
+  ],
+  legs: [
+    { name: "Durban to KwaDukuza", items: [
+      { kind: "hazard", title: "Umhlanga and Gateway traffic", detail: "The N2 north of Durban backs up at peak times and on weekends." },
+      { kind: "toll", title: "oThongathi Toll Plaza", detail: "Mainline plaza between King Shaka Airport and Ballito." },
+      { kind: "toll", title: "Mvoti Toll Plaza", detail: "Mainline plaza near KwaDukuza (Stanger)." }
+    ]},
+    { name: "KwaDukuza to Richards Bay", items: [
+      { kind: "toll", title: "Mtunzini Toll Plaza", detail: "Mainline plaza near Mtunzini." },
+      { kind: "hazard", title: "Cane and timber trucks", detail: "Slow, heavy trucks join from farm roads, especially in the cutting season. Keep a big gap." },
+      { kind: "lane", title: "Turn-off to Richards Bay", detail: "Leave the N2 for the John Ross Parkway (R34) towards Richards Bay; Empangeni is off the other side of the N2." },
+      { kind: "safety", title: "Pedestrians near Esikhawini", detail: "People cross the main roads near Esikhawini and Empangeni. Take extra care at dusk." }
+    ]}
+  ]
+},
+/* 48 */ {
+  id: "joburg-lebombo", a: ["joburg", "pretoria"], b: ["lebombo"],
+  title: "Johannesburg to Komatipoort (Lebombo border)", route: "N12 and N4 via eMalahleni, Mbombela and Malelane", distanceKm: 450, driveTime: "About 5 hours, plus border queues",
+  roads: ["N12", "N4"], places: ["eMalahleni", "Middelburg", "Belfast", "Machadodorp", "eNtokozweni", "Mbombela", "Nelspruit", "Kaapmuiden", "Malelane", "Komatipoort", "Lebombo"],
+  summary: "The N4 Maputo Corridor all the way to Mozambique: three toll plazas, a long descent into the Lowveld, and a border that gets very busy over the holidays.",
+  before: [
+    "Have a card or cash ready for three toll plazas: Middelburg, Machado and Nkomazi. From Pretoria, add Diamond Hill.",
+    "For Mozambique, take your passport, the car's registration papers, and a letter from the bank or owner if the car isn't fully yours. Check the current entry requirements before you go.",
+    "The border is open 24 hours, but queues can be very long in December and over Easter.",
+    "Expect heavy truck traffic all the way: this is the main freight road to Maputo."
+  ],
+  legs: [
+    { name: "Johannesburg to eNtokozweni", items: [
+      { kind: "lane", title: "N12 to eMalahleni", detail: "Head east on the N12. It joins the N4 at eMalahleni (Witbank)." },
+      { kind: "toll", title: "Middelburg Toll Plaza", detail: "Mainline plaza before Middelburg." },
+      { kind: "weather", title: "Mist around Belfast", detail: "Thick mist can come down quickly. Lights on and leave a big gap." },
+      { kind: "toll", title: "Machado Toll Plaza", detail: "Near eNtokozweni (Machadodorp)." }
+    ]},
+    { name: "eNtokozweni to Malelane", items: [
+      { kind: "tip", title: "Two ways down", detail: "Schoemanskloof is usually quicker; the Elands River valley goes via Waterval Boven. They meet again near Montrose." },
+      { kind: "safety", title: "Trucks on the descents", detail: "Never sit close behind a loaded truck going downhill." },
+      { kind: "lane", title: "Mbombela bypass", detail: "Stay on the N4 bypass unless you're stopping in town." },
+      { kind: "toll", title: "Nkomazi Toll Plaza", detail: "Just east of Kaapmuiden." }
+    ]},
+    { name: "Malelane to the Lebombo border", items: [
+      { kind: "safety", title: "Single-lane sections with trucks", detail: "Heavy freight traffic and few places to pass. Be patient." },
+      { kind: "fuel", title: "Komatipoort", detail: "The last South African town: fuel, food and cash before the border." },
+      { kind: "hazard", title: "Border queues", detail: "Over the holidays, light vehicles may be processed at a checkpoint a few kilometres before the border. Follow the officials' directions and don't try to skip the queue." },
+      { kind: "tip", title: "On to Maputo", detail: "After Ressano Garcia, the toll road continues about 90 km to Maputo, with toll plazas on the Mozambique side." }
+    ]}
+  ]
+},
+/* 49 */ {
+  id: "durban-underberg", a: ["durban"], b: ["underberg"],
+  title: "Durban to Underberg", route: "N3 to Howick, then the R617 via Bulwer", distanceKm: 200, driveTime: "2½–3 hours",
+  roads: ["N3", "R617"], places: ["Pinetown", "Pietermaritzburg", "Howick", "Boston", "Bulwer", "Underberg", "Himeville"],
+  summary: "N3 up through the Midlands, then a winding mountain road into the southern Drakensberg.",
+  before: [
+    "Have a card or cash for the Mariannhill toll plaza. It's the only toll on this route.",
+    "Fill up in Howick if you need to: there's little fuel until Underberg.",
+    "Check the weather: mist and summer storms are common, and it can snow in winter.",
+    "Heading up Sani Pass? You need your passport for the Lesotho border, and the top section needs a high-clearance 4x4. Check current conditions first."
+  ],
+  legs: [
+    { name: "Durban to Howick", items: [
+      { kind: "toll", title: "Mariannhill Toll Plaza", detail: "Mainline plaza near Pinetown." },
+      { kind: "hazard", title: "Steep hills around Pinetown", detail: "Loaded trucks crawl uphill and brake hard going down. Keep a big gap." },
+      { kind: "hazard", title: "Town Hill", detail: "Long, steep climb out of Pietermaritzburg towards Hilton, often misty early in the morning." },
+      { kind: "lane", title: "Off at Howick", detail: "Leave the N3 at Howick for the R617 towards Boston and Bulwer." }
+    ]},
+    { name: "Howick to Underberg", items: [
+      { kind: "hazard", title: "Winding mountain road", detail: "The R617 has tight bends and steep sections, especially around Bulwer. Take it slowly." },
+      { kind: "weather", title: "Mist and storms", detail: "Mist can come down fast, and summer afternoons bring heavy thunderstorms." },
+      { kind: "safety", title: "Livestock and slow farm traffic", detail: "Cattle on the road and tractors on the bends. Watch for them after blind corners." },
+      { kind: "fuel", title: "Underberg", detail: "Fuel, shops and the last ATMs before Himeville and the Sani Pass road." }
+    ]}
+  ]
 }
 ];
 
@@ -1273,6 +1456,11 @@ window.HKR_ROUTE_PATHS = (() => {
     entokozweni: [-25.67, 30.25], ogies: [-26.05, 29.05], portedward: [-31.05, 30.22], southbroom: [-30.92, 30.32],
     albertinia: [-34.20, 21.58], heidelbergwc: [-34.09, 20.96], mosselbaytown: [-34.18, 22.13],
     frankfort: [-27.28, 28.49], reitz: [-27.80, 28.43], clarens: [-28.51, 28.42], goldengate: [-28.51, 28.62],
+    makhado: [-23.05, 29.90], musina: [-22.35, 30.04], beitbridge: [-22.22, 30.00],
+    richmondkzn: [-29.87, 30.27], ixopo: [-30.15, 30.06], umzimkulu: [-30.26, 29.94],
+    potchefstroom: [-26.71, 27.10], klerksdorp: [-26.85, 26.67], wolmaransstad: [-27.20, 25.98], christiana: [-27.91, 25.17], warrenton: [-28.11, 24.85], kimberley: [-28.74, 24.77],
+    richardsbay: [-28.78, 32.04], komatipoort: [-25.43, 31.95], lebombo: [-25.44, 31.98],
+    bulwer: [-29.80, 29.77], underberg: [-29.79, 29.50],
     senekal: [-28.32, 27.62], paulroux: [-28.30, 27.95], bethlehem: [-28.23, 28.31], kestell: [-28.31, 28.70]
   };
   window.HKR_POINTS = P;
@@ -1311,6 +1499,12 @@ window.HKR_ROUTE_PATHS = (() => {
     "durban-portedward": { tol: 15, paths: [path("dbncbd", "amanzimtoti", "umkomaas", "scottburgh", "hibberdene", "portshepstone", "margate", "southbroom", "portedward")] },
     "capetown-mosselbay": { tol: LONG, paths: [path("capetown", "ctairport", "somersetwest", "sirlowrys", "grabouw", "houwhoek", "caledon", "riviersonderend", "swellendam", "heidelbergwc", "riversdale", "albertinia", "mosselbay")] },
     "joburg-clarens": { tol: LONG, paths: [path("pretoria", "joburg", "heidelberg", "villiers", "frankfort", "reitz", "bethlehem", "clarens"), path("villiers", "harrismith", "goldengate", "clarens")] },
+    "joburg-beitbridge": { tol: LONG, paths: [path("joburg", "midrand", "centurion", "pretoria", "hammanskraal", "belabela", "modimolle", "mookgophong", "mokopane", "polokwane", "makhado", "musina", "beitbridge")] },
+    "joburg-mthatha": { tol: LONG, paths: [path("joburg", "heidelberg", "villiers", "harrismith", "vanreenen", "ladysmith", "estcourt", "mooi", "howick", "pmb", "richmondkzn", "ixopo", "umzimkulu", "kokstad", "mountayliff", "mountfrere", "qumbu", "mthatha")] },
+    "joburg-kimberley": { tol: LONG, paths: [path("joburg", "potchefstroom", "klerksdorp", "wolmaransstad", "christiana", "warrenton", "kimberley")] },
+    "durban-richardsbay": { tol: 15, paths: [path("dbncbd", "umhlanga", "kingshaka", "tongaat", "ballito", "kwadukuza", "gingindlovu", "mtunzini", "empangeni", "richardsbay")] },
+    "joburg-lebombo": { tol: LONG, paths: [path("joburg", "benoni", "ogies", "emalahleni", "middelburg", "belfast", "machadodorp", "watervalboven", "ngodwana", "mbombela", "kaapmuiden", "malelane", "komatipoort", "lebombo"), path("pretoria", "bronkhorstspruit", "emalahleni")] },
+    "durban-underberg": { tol: 15, paths: [path("durban", "pinetown", "pmb", "howick", "bulwer", "underberg")] },
     "capetown-durbanville": { tol: SUBURB, paths: [path("capetown", "paarden", "centurycity", "plattekloof", "tygervalley", "durbanville", "lochlynne"), path("ctairport", "bellville", "tygervalley", "durbanville", "lochlynne")] },
     "bellville-capetown": { tol: 4, paths: [path("bellville", "tygervalley", "plattekloof", "goodwood", "paarden", "capetown")] },
     "southern-capetown": { tol: 4, paths: [path("tokai", "constantia", "wynberg", "newlands", "rondebosch", "hospitalbend", "capetown")] },
@@ -1355,6 +1549,12 @@ window.HKR_ROUTE_PATHS = (() => {
     "joburg-mbombela": ["Clear the N12 past the East Rand before 06:00 or after 09:00 to miss peak traffic.", "Friday afternoons and long weekends bring queues at the Middelburg and Machado toll plazas.", "Do the descent after eNtokozweni in daylight: winding roads, heavy trucks and few safe places to stop.", dec("the Lowveld", "Gauteng")],
     "durban-portedward": ["Weekday peaks around Amanzimtoti on the N2: roughly 06:30 to 08:30 and 15:30 to 18:00.", "Friday afternoons heading south and Sunday afternoons heading back to Durban are the busiest.", "December: very busy from the weekend schools close (10 to 13 December) through New Year, especially around Margate.", "Do the stretch between Southbroom and Port Edward in daylight if you can."],
     "capetown-mosselbay": [CT_PEAK, SIRLOWRY, "It's a 4 to 4½ hour drive with long single-carriageway stretches, so plan to do it in daylight.", "December: busiest heading to the Garden Route from the weekend schools close (10 to 13 December) to Christmas, and back to Cape Town in the first half of January."],
+    "joburg-beitbridge": ["Leave Joburg by 04:00 or 05:00 so you reach the border in daylight.", "December: the border is busiest from mid-December, and coming back into South Africa from about 2 to 6 January. Queues of 10 km or more on the N1 near Musina are common at the peaks.", "Avoid Friday afternoons and the start of long weekends at the Pretoria end and the toll plazas.", "Do the stretch north of Makhado and the tunnels in daylight."],
+    "joburg-mthatha": ["Leave by 04:00 so the Eastern Cape stretch after Kokstad is in daylight.", dec("the Eastern Cape", "Gauteng"), VANREENEN, "Avoid Mthatha town at month-end and on Friday afternoons if you can."],
+    "joburg-kimberley": ["Clear the N12 past Soweto before 06:00 or after 09:00 to miss Joburg's peak.", "Drive the single-carriageway stretch after Klerksdorp in daylight: heavy trucks and few lights.", "Summer afternoons are very hot. Start early and carry water.", dec("the Northern Cape", "Gauteng")],
+    "durban-richardsbay": ["Get past Umhlanga and Gateway before 06:30 or after 09:00.", "Friday afternoons heading north and Sunday afternoons heading south are the busiest.", "December: very busy on the North Coast from the weekend schools close (10 to 13 December) through New Year."],
+    "joburg-lebombo": ["Leave Joburg early so the descent into the Lowveld and the border are in daylight.", "December: the border is busiest from mid-December, and coming back into South Africa in the first week of January. Over Easter it gets very busy too.", "Friday afternoons and long weekends bring queues at the Middelburg and Machado toll plazas.", "Expect extra checkpoints and police on the N4 near the border over the holidays."],
+    "durban-underberg": ["Aim to be off the mountain road by early afternoon in summer, before the storms.", "Friday afternoons heading up and Sunday afternoons heading back are the busiest.", "In winter, check for snow on the R617 and roads closed around Underberg and Himeville.", "December and Easter: busiest heading to the Berg at the start of the holidays and back to Durban at the end."],
     "joburg-clarens": ["Leave Joburg before 14:00 on a Friday, or go on Saturday morning: Friday afternoon traffic on the N3 is heavy.", "Do the R26 farm roads in daylight because of potholes and livestock.", "Winter weekends after snow are very busy, and the roads can be icy early in the morning.", "Sunday afternoons heading back to Gauteng are the busiest, especially at the De Hoek toll plaza."],
     "capetown-durbanville": [CT_PEAK.replace("the N2 between Cape Town and Somerset West", "the N1 between Cape Town and Bellville"), "Saturday mornings are busy around the Tyger Valley shops; mid-morning and early afternoon are quieter on the farm roads.", "If you're coming back after dark, the farm roads are unlit: drive slowly and keep an eye out for people walking on the verge."],
     "capetown-stellenbosch": ["Weekday peaks: roughly 06:30 to 09:00 and 16:00 to 18:30, when both the R304 and R310/R44 approaches queue.", "University terms (February to November) add student traffic in town on weekday mornings.", "Weekends are easier, apart from summer Saturdays when the wine farms are busy."],
@@ -1380,7 +1580,7 @@ window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2
     "Pumulani Toll Plaza": 16.5, "Carousel Toll Plaza": 75, "Kranskop Toll Plaza": 61.5, "Nyl Toll Plaza": 79.5,
     "Diamond Hill Toll Plaza": 51, "Middelburg Toll Plaza": 84, "Machado Toll Plaza": 126, "Nkomazi Toll Plaza": 95,
     "King Shaka ramp toll": 8.5, "oThongathi Toll Plaza": 15.5, "Mvoti Toll Plaza": 18.5, "Mtunzini Toll Plaza": 63.5,
-    "Oribi Toll Plaza": 41, "Tsitsikamma Toll Plaza": 73, "Ladysmith (N11) ramp toll": 62
+    "Oribi Toll Plaza": 41, "Tsitsikamma Toll Plaza": 73, "Ladysmith (N11) ramp toll": 62, "Capricorn Toll Plaza": 63.5, "Baobab Toll Plaza": 61.5
   };
   const TEXT = {
     "Three N1 toll plazas": "R197.50 for all three",
@@ -1392,7 +1592,8 @@ window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2
     "durban-joburg": 347.5, "joburg-capetown": 252, "joburg-bloem": 197.5, "pretoria-polokwane": 232.5, "pretoria-kruger": 356,
     "joburg-panorama": 84, "joburg-gqeberha": 197.5, "durban-drakensberg": 86.5, "durban-ballito": 15.5, "durban-eastlondon": 41,
     "capetown-gqeberha": 73, "pmb-durban": 16.5, "dundee-durban": 148.5, "durban-stlucia": 97.5, "joburg-eastlondon": 197.5,
-    "bloem-durban": 265, "joburg-mbombela": 210, "joburg-clarens": 67
+    "bloem-durban": 265, "joburg-mbombela": 210, "joburg-clarens": 67,
+    "joburg-beitbridge": 357.5, "joburg-mthatha": 331, "durban-richardsbay": 97.5, "joburg-lebombo": 305, "durban-underberg": 16.5
   };
   const rand = n => "R" + n.toFixed(2);
   for (const r of window.HKR_ROUTES) {
