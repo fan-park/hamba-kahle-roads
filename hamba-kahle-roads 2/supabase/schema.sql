@@ -324,3 +324,50 @@ end $$;
 create or replace trigger report_flags_count after insert or delete on public.report_flags
   for each row execute function public.refresh_flag_count();
 revoke execute on function public.refresh_flag_count() from public, anon, authenticated;
+-- ---------- Guide stats (added 29 Nov 2026) ----------
+-- Anonymous: no account, email, location or IP is stored. Visitors can add rows but nobody can read them
+-- through the public API; only the site owner sees them in Supabase.
+create table if not exists public.guide_votes (
+  id         uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  route_id   text not null check (char_length(route_id) between 1 and 60),
+  reversed   boolean not null default false,
+  helpful    boolean not null,
+  comment    text check (char_length(comment) <= 500)
+);
+create table if not exists public.guide_views (
+  id         uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  route_id   text not null check (char_length(route_id) between 1 and 60),
+  reversed   boolean not null default false,
+  time_band  text not null check (time_band in ('under 10s', '10-60s', '1-3 min', 'over 3 min')),
+  depth      text not null check (depth in ('top', 'when to drive', 'middle', 'end')),
+  actions    text[] not null default '{}' check (cardinality(actions) <= 8),
+  on_the_road boolean not null default false
+);
+alter table public.guide_votes enable row level security;
+alter table public.guide_views enable row level security;
+grant insert on table public.guide_votes, public.guide_views to anon, authenticated;
+drop policy if exists "anyone can vote on a guide" on public.guide_votes;
+create policy "anyone can vote on a guide" on public.guide_votes for insert to anon, authenticated with check (true);
+drop policy if exists "anyone can log a guide view" on public.guide_views;
+create policy "anyone can log a guide view" on public.guide_views for insert to anon, authenticated with check (true);
+
+create or replace trigger guide_votes_a_server_time before insert on public.guide_votes for each row execute function public.set_server_time();
+create or replace trigger guide_views_a_server_time before insert on public.guide_views for each row execute function public.set_server_time();
+
+-- Spam brakes across the whole site
+create or replace function public.limit_guide_stats_rate() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if tg_table_name = 'guide_votes' and (select count(*) from public.guide_votes where created_at > now() - interval '1 hour') >= 300 then
+    raise exception 'Too many votes right now. Try again later.';
+  end if;
+  if tg_table_name = 'guide_views' and (select count(*) from public.guide_views where created_at > now() - interval '1 hour') >= 3000 then
+    raise exception 'Too many requests right now.';
+  end if;
+  return new;
+end $$;
+revoke execute on function public.limit_guide_stats_rate() from public, anon, authenticated;
+create or replace trigger guide_votes_b_rate before insert on public.guide_votes for each row execute function public.limit_guide_stats_rate();
+create or replace trigger guide_views_b_rate before insert on public.guide_views for each row execute function public.limit_guide_stats_rate();

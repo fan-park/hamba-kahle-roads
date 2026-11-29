@@ -693,6 +693,7 @@ function openGuide(route, reversed, keepInputs, here) {
   }
   briefBand.hidden = false;
   g.shareHash = guidePath(route, reversed);
+  guideStats.start(route, reversed, !!here);
   renderGuide(g, route);
   try { history.replaceState(null, "", g.shareHash); } catch (_) {}
   briefBand.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -706,6 +707,7 @@ async function getBriefing(refresh) {
   if (hit) { openGuide(hit.route, hit.reversed, true); return; }
   briefBand.hidden = false;
   state.guide = null;
+  guideStats.stop();
   if (location.pathname !== "/" || location.hash) { try { history.replaceState(null, "", "/"); } catch (_) {} }
   if (CFG.AI_BRIEFINGS) return aiBriefing(from, to, refresh);
   renderNoGuide(from, to);
@@ -810,6 +812,108 @@ $("p-here").onclick = async () => {
 };
 $("p-from").addEventListener("input", () => { state.here = null; });
 
+
+/* ---------- Guide stats: "Was this useful?" and anonymous reading stats ----------
+   No account, email, location or IP is stored, and nothing identifies the visitor.
+   Reading stats: how long a guide was open (rounded to a band), how far down it was read, and which buttons
+   were used. Sent once when the visitor moves on. Visiting the site with ?nostats=1 turns this off on that device
+   (use it on your own phone so your checks don't count). */
+const VOTE_KEY = "hkr-guide-votes";
+function votedOn(key) { try { return (JSON.parse(store.get(VOTE_KEY) || "{}"))[key] || null; } catch (_) { return null; } }
+function rememberVote(key, v) { try { const m = JSON.parse(store.get(VOTE_KEY) || "{}"); m[key] = v; store.set(VOTE_KEY, JSON.stringify(m)); } catch (_) {} }
+function voteHtml(where) {
+  const s = guideStats.current; if (!s) return "";
+  const done = votedOn(s.key);
+  if (done) return where === "end" ? `<div class="vote vote-end"><p class="vote-thanks">Thanks for telling us whether this guide helped.</p></div>` : "";
+  return `<div class="vote vote-${where}" data-vote-box>
+    <span class="vote-q">Was this guide useful?</span>
+    <span class="vote-btns"><button class="chip" type="button" data-vote="yes">👍 Yes</button><button class="chip" type="button" data-vote="no">👎 No</button></span>
+  </div>`;
+}
+async function sendVote(helpful, comment) {
+  const s = guideStats.current; if (!s || !CONNECTED) return false;
+  const { error } = await sb.from("guide_votes").insert({ route_id: s.route_id, reversed: s.reversed, helpful, comment: comment ? comment.slice(0, 500) : null });
+  return !error;
+}
+briefBody.addEventListener("click", async e => {
+  const b = e.target.closest("[data-vote]");
+  if (b) {
+    const s = guideStats.current; if (!s) return;
+    const yes = b.dataset.vote === "yes";
+    guideStats.act("vote");
+    rememberVote(s.key, yes ? "yes" : "no");
+    if (yes) {
+      sendVote(true);
+      briefBody.querySelectorAll("[data-vote-box]").forEach(el => el.outerHTML = `<div class="vote"><p class="vote-thanks">Thanks! Glad it helped. Hamba kahle.</p></div>`);
+    } else {
+      briefBody.querySelectorAll("[data-vote-box]").forEach(el => el.outerHTML = `<div class="vote vote-no" data-no-box>
+        <label class="field"><span>Sorry about that. What was missing or wrong? (optional)</span>
+        <textarea id="vote-comment" maxlength="500" placeholder="e.g. The toll at Mooi was more, or the guide skipped the turn-off at…"></textarea></label>
+        <button class="btn small" type="button" data-vote-send>Send</button></div>`);
+      const first = briefBody.querySelector("[data-no-box]"); briefBody.querySelectorAll("[data-no-box]").forEach(el => { if (el !== first) el.remove(); });
+      first.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return;
+  }
+  if (e.target.closest("[data-vote-send]")) {
+    const box = briefBody.querySelector("[data-no-box]");
+    await sendVote(false, ($("vote-comment") || {}).value?.trim());
+    if (box) box.outerHTML = `<div class="vote"><p class="vote-thanks">Thanks. We'll use that to fix the guide.</p></div>`;
+    return;
+  }
+  if (e.target.closest("a.wa")) guideStats.act("whatsapp");
+  else if (e.target.closest("#g-copy")) guideStats.act("copy link");
+  else if (e.target.closest("[data-road]")) guideStats.act("see reports");
+});
+document.addEventListener("click", e => { if (e.target.closest("#tiles button, #f-submit")) guideStats.act("report"); });
+
+const guideStats = (() => {
+  try { if (/[?&]nostats=1/.test(location.search)) store.set("hkr-nostats", "1"); } catch (_) {}
+  const off = () => store.get("hkr-nostats") === "1" || !CONNECTED;
+  let cur = null, observer = null;
+  const DEPTHS = ["top", "when to drive", "middle", "end"];
+  function band(ms) { return ms < 10000 ? "under 10s" : ms < 60000 ? "10-60s" : ms < 180000 ? "1-3 min" : "over 3 min"; }
+  function send() {
+    if (!cur || cur.sent || off()) { cur = null; return; }
+    cur.sent = true;
+    const row = { route_id: cur.route_id, reversed: cur.reversed, time_band: band(Date.now() - cur.t0 - cur.hiddenMs),
+      depth: DEPTHS[cur.depth], actions: [...cur.actions].slice(0, 8), on_the_road: cur.here };
+    try {
+      fetch(CFG.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/guide_views", { method: "POST", keepalive: true,
+        headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify(row) }).catch(() => {});
+    } catch (_) {}
+    cur = null;
+  }
+  function watch() {
+    if (observer) observer.disconnect();
+    if (!cur || !("IntersectionObserver" in window)) return;
+    const legs = briefBody.querySelectorAll(".leg");
+    const marks = [[briefBody.querySelector(".when") || briefBody.querySelector(".live"), 1],
+      [legs[Math.floor(legs.length / 2)], 2], [briefBody.querySelector(".vote-end") || legs[legs.length - 1], 3]];
+    observer = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting && cur) cur.depth = Math.max(cur.depth, +en.target.dataset.depth);
+    }), { threshold: 0.3 });
+    marks.forEach(([el, n]) => { if (el) { el.dataset.depth = n; observer.observe(el); } });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!cur) return;
+    if (document.visibilityState === "hidden") { cur.hiddenAt = Date.now(); send(); }
+  });
+  window.addEventListener("pagehide", send);
+  return {
+    get current() { return cur; },
+    start(route, reversed, here) {
+      send();
+      cur = { route_id: route.id, reversed: !!reversed, key: route.id + (reversed ? ":r" : ""), here, t0: Date.now(), hiddenMs: 0, depth: 0, actions: new Set(), sent: false };
+      if (here) cur.actions.add("use my location");
+      setTimeout(watch, 0);
+    },
+    act(name) { if (cur) cur.actions.add(name); },
+    stop: send
+  };
+})();
+
 /* Sharing */
 const SITE_URL = location.origin + "/";
 /* Every guide also has its own address (/guides/durban-to-johannesburg) so search engines can list it.
@@ -912,6 +1016,7 @@ function renderGuide(g, original) {
     ${g.summary ? `<p style="margin:0;max-width:70ch">${esc(g.summary)}</p>` : ""}
     ${g.reverseNote ? `<p class="note reverse-note">${esc(g.reverseNote)}</p>` : ""}
     ${g.hereNote ? `<p class="here-note">${esc(g.hereNote)}</p>` : ""}
+    ${original.id ? voteHtml("top") : ""}
     ${g.hereNote ? "" : whenHtml(g)}
     <div class="live" id="g-live">${guideLiveHtml(live)}</div>
     <div class="brief-grid">
@@ -923,6 +1028,7 @@ function renderGuide(g, original) {
         ${g.legs.map(l => `<div class="leg${l.passed ? " passed" : ""}"><h3>${esc(l.name)}${l.here ? ` <span class="here-pill">You're here</span>` : ""}${l.passed ? ` <span class="behind">behind you</span>` : ""}</h3><div class="items">${l.items.map(it => itemHtml(it, "general")).join("")}</div></div>`).join("")}
       </div>
     </div>
+    ${original.id ? voteHtml("end") : ""}
     <p class="note">"Road know-how" is general guidance and isn't live. Check the official sources for closures before you leave.${g.legs.some(l => l.items.some(it => it.fee)) && window.HKR_TOLL_NOTE ? " " + esc(window.HKR_TOLL_NOTE) : ""}</p>
     ${CFG.WHATSAPP_CHANNEL ? `<div class="wa-cta"><span><b>Get weekly road updates on WhatsApp.</b> Roadworks, closures and fuel prices every Thursday, free.</span><a class="btn wa" href="${esc(CFG.WHATSAPP_CHANNEL)}" target="_blank" rel="noopener">Follow Road Watch</a></div>` : ""}`;
   briefBody.querySelectorAll("[data-road]").forEach(b => b.onclick = () => {

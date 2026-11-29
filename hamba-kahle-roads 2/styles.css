@@ -325,3 +325,12 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .behind { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 6px; }
 
 .pill.fee { background: var(--marking); color: var(--marking-ink); font-family: var(--mono); font-weight: 600; }
+
+/* Was this guide useful? */
+.vote { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; max-width: 70ch; }
+.vote-q { font-weight: 600; font-size: 14px; }
+.vote-btns { display: flex; gap: 8px; }
+.vote-end { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.vote-no { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.vote-no textarea { min-height: 70px; }
+.vote-thanks { margin: 0; font-size: 14px; color: var(--muted); }
