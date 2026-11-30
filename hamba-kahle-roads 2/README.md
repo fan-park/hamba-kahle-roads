@@ -2,7 +2,7 @@
 
 *Hamba kahle* means "go well". Drivers type their trip ("Durban to Joburg") and get a route guide of what to look out for, plus live reports from other drivers. They can report potholes and hazards with one tap.
 
-This version runs **free**: 49 route guides (37 trips and 12 daily commutes) are written into the site, so no AI service is needed.
+This version runs **free**: 51 route guides (39 trips and 12 daily commutes) are written into the site, so no AI service is needed.
 
 ## What's in this folder
 

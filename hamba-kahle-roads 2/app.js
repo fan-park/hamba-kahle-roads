@@ -861,7 +861,8 @@ briefBody.addEventListener("click", async e => {
     if (box) box.outerHTML = `<div class="vote"><p class="vote-thanks">Thanks. We'll use that to fix the guide.</p></div>`;
     return;
   }
-  if (e.target.closest("a.wa")) guideStats.act("whatsapp");
+  if (e.target.closest(".wa-cta a")) guideStats.act("road watch");
+  else if (e.target.closest("a.wa")) guideStats.act("whatsapp");
   else if (e.target.closest("#g-copy")) guideStats.act("copy link");
   else if (e.target.closest("[data-road]")) guideStats.act("see reports");
 });
@@ -1030,7 +1031,7 @@ function renderGuide(g, original) {
     </div>
     ${original.id ? voteHtml("end") : ""}
     <p class="note">"Road know-how" is general guidance and isn't live. Check the official sources for closures before you leave.${g.legs.some(l => l.items.some(it => it.fee)) && window.HKR_TOLL_NOTE ? " " + esc(window.HKR_TOLL_NOTE) : ""}</p>
-    ${CFG.WHATSAPP_CHANNEL ? `<div class="wa-cta"><span><b>Get weekly road updates on WhatsApp.</b> Roadworks, closures and fuel prices every Thursday, free.</span><a class="btn wa" href="${esc(CFG.WHATSAPP_CHANNEL)}" target="_blank" rel="noopener">Follow Road Watch</a></div>` : ""}`;
+    ${CFG.WHATSAPP_CHANNEL ? `<div class="wa-cta"><span><b>Driving ${esc(g.title)} soon?</b> Follow Road Watch on WhatsApp for roadworks, closures and fuel prices every Thursday. Free, and no one sees your number.</span><a class="btn wa" href="${esc(CFG.WHATSAPP_CHANNEL)}" target="_blank" rel="noopener">Follow Road Watch</a></div>` : ""}`;
   briefBody.querySelectorAll("[data-road]").forEach(b => b.onclick = () => {
     $("q").value = b.dataset.road; state.q = b.dataset.road; render();
     document.querySelector(".search-band").scrollIntoView({ behavior: "smooth" });

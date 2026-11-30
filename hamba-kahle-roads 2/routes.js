@@ -55,6 +55,7 @@ window.HKR_PLACES = {
   langebaan:   ["langebaan", "west coast", "west coast national park", "saldanha", "paternoster", "velddrif", "yzerfontein", "jacobsbaai"],
   dundee:      ["dundee", "glencoe", "dannhauser", "wasbank"],
   nqutu:       ["nqutu", "isandlwana", "nondweni"],
+  portstjohns: ["port st johns", "port saint johns", "port st. johns", "psj", "lusikisiki", "second beach", "wild coast", "mzimvubu"],
   stlucia:     ["st lucia", "saint lucia", "st. lucia", "mtubatuba", "isimangaliso", "cape vidal", "hluhluwe", "elephant coast"]
 };
 
@@ -77,7 +78,7 @@ window.HKR_PLACE_LABELS = {
   bloem: "Bloemfontein", polokwane: "Polokwane", kruger: "Kruger Park (Malelane)", panorama: "Dullstroom & Graskop", suncity: "Sun City",
   gqeberha: "Gqeberha (Port Elizabeth)", drakensberg: "Drakensberg", ballito: "Ballito", southcoast: "South Coast (Margate)",
   eastlondon: "East London", gardenroute: "Garden Route (Knysna)", hermanus: "Hermanus", stellenbosch: "Stellenbosch", durbanville: "Durbanville Winelands", mbombela: "Mbombela (Nelspruit)", portedward: "Port Edward", mosselbay: "Mossel Bay", clarens: "Clarens", beitbridge: "Beitbridge (Zimbabwe border)", mthatha: "Mthatha", kimberley: "Kimberley", richardsbay: "Richards Bay", lebombo: "Komatipoort (Lebombo border)", underberg: "Underberg", langebaan: "Langebaan (West Coast)",
-  dundee: "Dundee", nqutu: "Nqutu", stlucia: "St Lucia"
+  dundee: "Dundee", nqutu: "Nqutu", stlucia: "St Lucia", portstjohns: "Port St Johns"
 };
 
 window.HKR_ROUTES = [
@@ -1389,6 +1390,64 @@ window.HKR_ROUTES = [
       { kind: "fuel", title: "Underberg", detail: "Fuel, shops and the last ATMs before Himeville and the Sani Pass road." }
     ]}
   ]
+},
+/* 50 */ {
+  id: "umhlanga-ballito", a: ["umhlanga"], b: ["ballito"],
+  title: "Umhlanga and Durban North to Ballito", route: "N2 past King Shaka Airport, or the M4 coast road", distanceKm: 30, driveTime: "25–40 minutes",
+  roads: ["N2", "M4"], places: ["Durban North", "Umhlanga", "Gateway", "Sibaya", "La Mercy", "King Shaka", "Tongaat", "Ballito", "Salt Rock"],
+  summary: "A short hop up the North Coast: the N2 past the airport with one toll plaza, or the toll-free M4 along the coast.",
+  before: [
+    "Have a card or cash for the oThongathi Toll Plaza, or take the M4 coast road to skip it.",
+    "Avoid the N2 at Gateway and the Umhlanga interchange at weekday peaks and on Saturday afternoons.",
+    "Heading to Salt Rock or Umhlali? Check which Ballito exit your stay uses before you set off."
+  ],
+  legs: [
+    { name: "Umhlanga to King Shaka Airport", items: [
+      { kind: "hazard", title: "Gateway and the Umhlanga interchange", detail: "The N2 on-ramps near Gateway and Umhlanga Ridge queue at peak times and on weekends." },
+      { kind: "tip", title: "M4 coast road", detail: "The M4 runs north from Umhlanga past Sibaya and La Mercy with no tolls. It's slower and mostly single lane, but a good option when the N2 is busy." },
+      { kind: "toll", title: "King Shaka ramp toll", detail: "Only if you get on or off the N2 at the airport interchange." }
+    ]},
+    { name: "King Shaka Airport to Ballito", items: [
+      { kind: "toll", title: "oThongathi Toll Plaza", detail: "Mainline plaza between the airport and Ballito." },
+      { kind: "lane", title: "Ballito exits", detail: "Several exits serve Ballito, Salt Rock and Umhlali. Get into the left lane early." },
+      { kind: "hazard", title: "Holiday traffic in Ballito", detail: "Ballito's main roads and the roads around the shopping centres back up in December and over long weekends." }
+    ]}
+  ]
+},
+/* 51 */ {
+  id: "durban-portstjohns", a: ["durban"], b: ["portstjohns"],
+  title: "Durban to Port St Johns", route: "N2 down the South Coast, then the R61 via Port Edward, Bizana, Flagstaff and Lusikisiki", distanceKm: 355, driveTime: "5–6 hours",
+  roads: ["N2", "R61"], places: ["Amanzimtoti", "Scottburgh", "Port Shepstone", "Margate", "Port Edward", "Bizana", "Flagstaff", "Lusikisiki", "Port St Johns"],
+  summary: "The South Coast N2, then the R61 into the Eastern Cape: a slow, rural road through Bizana, Flagstaff and Lusikisiki down to the Wild Coast.",
+  before: [
+    "Leave early. The Eastern Cape part is best driven in daylight, and you want to arrive before dark.",
+    "Fill up and draw cash in Shelly Beach, Margate or Port Edward. There's fuel in Bizana, Flagstaff and Lusikisiki, but less choice.",
+    "Have a card or cash ready for the South Coast toll road around Port Shepstone.",
+    "Staying up in the hills? Some places are on steep gravel roads, so check access with your stay if your car sits low."
+  ],
+  legs: [
+    { name: "Durban to Port Shepstone", items: [
+      { kind: "hazard", title: "Amanzimtoti and Kingsburgh", detail: "The busiest part of the N2 south of Durban. Queues at peak hours and on holiday weekends." },
+      { kind: "hazard", title: "Single-carriageway sections", detail: "The N2 narrows in places south of Scottburgh. Overtake only on the passing lanes." },
+      { kind: "toll", title: "South Coast toll road", detail: "Tolled around Port Shepstone and Shelly Beach, with the Oribi plaza and ramp plazas at Umtentweni and Izotsha. What you pay depends on where you get on and off." }
+    ]},
+    { name: "Port Shepstone to Port Edward", items: [
+      { kind: "lane", title: "Onto the R61", detail: "At Port Shepstone the N2 turns inland towards Kokstad. Keep left for the R61 down the coast." },
+      { kind: "hazard", title: "Holiday traffic near Margate", detail: "The exits for Shelly Beach, Uvongo, Margate and Ramsgate back up in December and over Easter." },
+      { kind: "fuel", title: "Last big stops", detail: "Shelly Beach and Margate have the last big choice of fuel, shops and ATMs before the Eastern Cape." }
+    ]},
+    { name: "Port Edward to Lusikisiki", items: [
+      { kind: "tip", title: "Into the Eastern Cape", detail: "Just after Port Edward the R61 crosses the Mtamvuna River and heads inland to Bizana." },
+      { kind: "safety", title: "Livestock and pedestrians", detail: "Cattle, goats and people on the road through the villages, with few streetlights. Slow down in every settlement." },
+      { kind: "hazard", title: "Rough patches and roadworks", detail: "Some sections are patched or potholed, and work on the new N2 Wild Coast road can bring stop-go delays. Allow extra time." },
+      { kind: "lane", title: "Turn for Flagstaff", detail: "Past Bizana, the R61 turns south at the junction with the R394. Follow the signs for Flagstaff and Lusikisiki." }
+    ]},
+    { name: "Lusikisiki to Port St Johns", items: [
+      { kind: "safety", title: "Taxis and busy towns", detail: "Taxis stop often and town centres fill up, especially at month-end and in December." },
+      { kind: "hazard", title: "Down to the Mzimvubu River", detail: "The road drops to the river before town, with steep sections and tight bends. Use a low gear going down." },
+      { kind: "tip", title: "Arriving in town", detail: "Port St Johns' roads are narrow and mostly unlit. Aim to arrive with daylight to spare." }
+    ]}
+  ]
 }
 ];
 
@@ -1461,6 +1520,7 @@ window.HKR_ROUTE_PATHS = (() => {
     potchefstroom: [-26.71, 27.10], klerksdorp: [-26.85, 26.67], wolmaransstad: [-27.20, 25.98], christiana: [-27.91, 25.17], warrenton: [-28.11, 24.85], kimberley: [-28.74, 24.77],
     richardsbay: [-28.78, 32.04], komatipoort: [-25.43, 31.95], lebombo: [-25.44, 31.98],
     bulwer: [-29.80, 29.77], underberg: [-29.79, 29.50],
+    lamercy: [-29.64, 31.15], bizana: [-30.86, 29.85], flagstaff: [-31.08, 29.49], lusikisiki: [-31.37, 29.57], portstjohns: [-31.63, 29.54],
     senekal: [-28.32, 27.62], paulroux: [-28.30, 27.95], bethlehem: [-28.23, 28.31], kestell: [-28.31, 28.70]
   };
   window.HKR_POINTS = P;
@@ -1515,6 +1575,8 @@ window.HKR_ROUTE_PATHS = (() => {
     "joburg-southcoast": { tol: LONG, paths: [path("pretoria", "joburg", "heidelberg", "villiers", "harrismith", "vanreenen", "ladysmith", "estcourt", "mooi", "howick", "pmb", "pinetown", "westville", "amanzimtoti", "umkomaas", "scottburgh", "hibberdene", "portshepstone", "margate")] },
     "durban-stlucia": { tol: 15, paths: [path("dbncbd", "umhlanga", "kingshaka", "tongaat", "ballito", "kwadukuza", "gingindlovu", "mtunzini", "empangeni", "mtubatuba", "stlucia")] },
     "joburg-eastlondon": { tol: LONG, paths: [path("pretoria", "joburg", "grasmere", "parys", "kroonstad", "winburg", "brandfort", "bloem", "reddersburg", "smithfield", "rouxville", "aliwal", "jamestown", "komani", "cathcart", "stutterheim", "eastlondon")] },
+    "umhlanga-ballito": { tol: SUBURB, paths: [path("durbannorth", "umhlanga", "kingshaka", "tongaat", "ballito"), path("umhlanga", "lamercy", "ballito")] },
+    "durban-portstjohns": { tol: 15, paths: [path("dbncbd", "amanzimtoti", "umkomaas", "scottburgh", "hibberdene", "portshepstone", "margate", "southbroom", "portedward", "bizana", "flagstaff", "lusikisiki", "portstjohns")] },
     "bloem-durban": { tol: LONG, paths: [path("bloem", "brandfort", "winburg", "senekal", "paulroux", "bethlehem", "kestell", "harrismith", "vanreenen", "ladysmith", "estcourt", "mooi", "howick", "pmb", "pinetown", "durban")] }
   };
 })();
@@ -1565,6 +1627,8 @@ window.HKR_ROUTE_PATHS = (() => {
     "joburg-southcoast": ["Leave by 05:00 to reach the coast in daylight and get through Durban before the afternoon peak.", dec("the coast", "Gauteng"), VANREENEN, "Friday afternoons bring queues at the toll plazas, especially Mooi and Mariannhill, and around Amanzimtoti."],
     "durban-stlucia": ["Get past Umhlanga and Gateway before 06:30 or after 09:00 to miss N2 peak traffic.", "Do the last stretch from Mtubatuba in daylight: pedestrians, livestock, and hippos in St Lucia town at night.", "December and Easter: busiest heading north at the start of the holidays and back to Durban at the end."],
     "joburg-eastlondon": ["Leave by 04:00 or 05:00 so the N6 (single carriageway, livestock and potholes) is in daylight.", "Penhoek Pass between Jamestown and Komani gets mist, and snow in winter. Check the weather before you go.", dec("the Eastern Cape", "Gauteng")],
+    "umhlanga-ballito": ["Weekday peaks around Gateway and the Umhlanga interchange: roughly 06:30 to 08:30 and 15:30 to 18:00.", "Friday afternoons heading north and Sunday afternoons heading south are the slowest.", "December: very busy from the weekend schools close (10 to 13 December) through New Year, especially around Ballito."],
+    "durban-portstjohns": ["Leave Durban by 06:00 or 07:00 so the whole Eastern Cape part is in daylight.", "Drive after Port Edward in daylight only: livestock, pedestrians and few streetlights.", "December: very busy heading to the Wild Coast from the weekend schools close (10 to 13 December) to Christmas, and back to Durban and Gauteng in early January.", "Avoid Bizana, Flagstaff and Lusikisiki at month-end and on Friday afternoons, when taxis and shoppers fill the main roads."],
     "bloem-durban": ["Leave early so the two-lane farm roads to Harrismith, and Van Reenen's Pass, are in daylight.", VANREENEN, "Friday afternoons and long weekends bring queues at the Tugela, Mooi and Mariannhill toll plazas.", dec("the coast", "the Free State and Gauteng")]
   };
   for (const r of window.HKR_ROUTES) if (W[r.id]) r.when = W[r.id];
@@ -1593,7 +1657,8 @@ window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2
     "joburg-panorama": 84, "joburg-gqeberha": 197.5, "durban-drakensberg": 86.5, "durban-ballito": 15.5, "durban-eastlondon": 41,
     "capetown-gqeberha": 73, "pmb-durban": 16.5, "dundee-durban": 148.5, "durban-stlucia": 97.5, "joburg-eastlondon": 197.5,
     "bloem-durban": 265, "joburg-mbombela": 210, "joburg-clarens": 67,
-    "joburg-beitbridge": 357.5, "joburg-mthatha": 331, "durban-richardsbay": 97.5, "joburg-lebombo": 305, "durban-underberg": 16.5
+    "joburg-beitbridge": 357.5, "joburg-mthatha": 331, "durban-richardsbay": 97.5, "joburg-lebombo": 305, "durban-underberg": 16.5,
+    "umhlanga-ballito": 15.5
   };
   const rand = n => "R" + n.toFixed(2);
   for (const r of window.HKR_ROUTES) {
