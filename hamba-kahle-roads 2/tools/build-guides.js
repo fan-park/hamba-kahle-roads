@@ -33,12 +33,43 @@ function guideHtml(g) {
     <div class="brief-grid"><div class="before"><h3>Before you leave</h3><ul>${g.before.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>
       <div class="strip">${g.legs.map(l => `<div class="leg"><h3>${esc(l.name)}</h3><div class="items">${l.items.map(item).join("")}</div></div>`).join("")}</div></div>`;
 }
+/* Search listing test (started 30 Nov 2026): these pages get short, number-first titles and
+   descriptions; every other page keeps the old style as a comparison. Compare click rates in
+   Search Console after 2 weeks, then roll out or remove. */
+const NUMBERS_FIRST = new Set(["durban-to-johannesburg", "johannesburg-to-durban", "pretoria-to-johannesburg",
+  "johannesburg-to-cape-town", "cape-town-to-johannesburg", "durban-to-ballito", "pretoria-to-kruger-malelane",
+  "umhlanga-to-durban-cbd", "dundee-to-durban", "mbombela-nelspruit-to-johannesburg"]);
+const shortTime = t => String(t).replace(/minutes/g, "min").replace(/hours?/g, "hrs").replace(/ to /g, "–").replace(/^About /, "about ");
+function tollList(g) {
+  const rand = x => Number(String(x).replace(/[^0-9.]/g, "")) || 0, total = rand(g.tollTotal);
+  const fees = []; for (const l of g.legs) for (const it of l.items) if (it.fee && !/\u00b7|^Three /.test(it.title + it.fee)) fees.push(it);
+  const sum = list => Math.round(list.reduce((a, it) => a + rand(it.fee), 0) * 100) / 100;
+  const plazas = fees.filter(it => /Toll Plaza$/.test(it.title));
+  const pick = sum(fees) === total ? fees : sum(plazas) === total ? plazas : [];
+  return pick.map(it => it.title.replace(/ Toll Plaza$/, ""));
+}
+const km = g => String(Math.round(g.distanceKm)).replace(/\B(?=(\d{3})+$)/g, ",");
+function numbersTitle(g, r) {
+  const head = `${g.title}: ${km(g)} km, ${shortTime(g.driveTime)}`;
+  if (r.commute) return `${head}, best route`;
+  return g.tollTotal ? `${head}, ${g.tollTotal}${r.roads.length === 1 ? " " + r.roads[0] : ""} tolls (2026)` : `${head}, no toll plazas`;
+}
+function numbersDesc(g, r) {
+  const plazas = tollList(g);
+  const fuel = g.legs.some(l => l.items.some(it => it.kind === "fuel"));
+  let d = `${km(g)} km on the ${r.roads.slice(0, 2).join(" and ")}, ${g.driveTime}.`;
+  if (g.tollTotal) d += plazas.length ? ` ${plazas.length} toll${plazas.length > 1 ? "s" : ""}, ${g.tollTotal} for a car in 2026: ${plazas.join(", ")}.` : ` Tolls ${g.tollTotal} for a car in 2026.`;
+  d += r.commute ? " Best lanes, peak times, hazards and recent driver reports." : ` When to leave${fuel ? ", fuel stops" : ""}, risky stretches and recent driver reports.`;
+  return d;
+}
 function pageTitle(g, r) {
+  if (NUMBERS_FIRST.has(slug(g.title))) return numbersTitle(g, r);
   const roads = r.roads.slice(0, 2).join("/");
   return r.commute ? `${g.title} commute guide: ${roads} traffic, lanes and hazards | Hamba Kahle Roads`
     : `${g.title} road trip guide: ${roads} ${g.tollTotal ? "toll fees" : "tolls"}, hazards and stops | Hamba Kahle Roads`;
 }
-function pageDesc(g) {
+function pageDesc(g, r) {
+  if (r && NUMBERS_FIRST.has(slug(g.title))) return numbersDesc(g, r);
   const d = `${g.title}: ${g.summary} About ${g.distanceKm} km, ${g.driveTime}${g.tollTotal ? `, ${g.tollTotal} in tolls for a car (2026)` : ""}. Tolls, risky stretches, best lanes, fuel stops and recent driver reports.`;
   return d.length > 300 ? d.slice(0, 297) + "…" : d;
 }
@@ -49,7 +80,7 @@ fs.mkdirSync(outDir);
 const urls = [];
 for (const r of ROUTES) for (const rev of [false, true]) {
   const g = orient(r, rev), s = slug(g.title), url = `${SITE}/guides/${s}`;
-  const title = pageTitle(g, r), desc = pageDesc(g);
+  const title = pageTitle(g, r), desc = pageDesc(g, r);
   let html = template
     .replace("<head>", '<head>\n<base href="/">')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
