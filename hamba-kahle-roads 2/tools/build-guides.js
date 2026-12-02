@@ -96,12 +96,153 @@ for (const r of ROUTES) for (const rev of [false, true]) {
   urls.push(url);
 }
 
+/* Toll fee pages, one per highway, built from the same fees as the guides (routes.js). */
+const FEE = {};
+for (const r of ROUTES) for (const l of r.legs) for (const it of l.items) if (it.kind === "toll" && it.fee && /^R[\d.]+$/.test(it.fee)) FEE[it.title] = it.fee;
+const randNum = f => Number(String(f).replace(/[^0-9.]/g, ""));
+const randStr = n => "R" + n.toFixed(2);
+const TOLL_PAGES = [
+  { slug: "n3-toll-fees-johannesburg-to-durban", road: "N3", from: "Johannesburg", to: "Durban",
+    h1: "N3 toll fees 2026: Johannesburg to Durban",
+    title: "N3 toll fees 2026: all 5 toll gates, Johannesburg to Durban (R347.50)",
+    intro: "There are five mainline toll plazas on the N3 between Johannesburg and Durban. A normal car pays the same at each plaza in both directions.",
+    plazas: [["De Hoek Toll Plaza", "Just past Heidelberg, heading south"], ["Wilge Toll Plaza", "Between Villiers and Harrismith"], ["Tugela Toll Plaza", "Near Ladysmith"], ["Mooi Toll Plaza", "Near Mooi River"], ["Mariannhill Toll Plaza", "Near Pinetown"]],
+    extra: ["Some on- and off-ramps are tolled too, such as the Mooi River ramps. You only pay those if you use them.", "Coming from Pretoria? There are no plazas on the N1 or R21 before you join the N3, so the total is the same."],
+    faq: [["How many toll gates are there between Johannesburg and Durban?", "Five mainline plazas on the N3: De Hoek, Wilge, Tugela, Mooi and Mariannhill."],
+          ["How much are the tolls from Durban to Johannesburg?", "The same: TOTAL for a car one way, or RETURN for a return trip."]],
+    guides: ["durban-joburg", "joburg-ballito", "joburg-southcoast", "joburg-mthatha", "bloem-durban", "dundee-durban", "durban-drakensberg", "joburg-clarens"] },
+  { slug: "n1-toll-fees-johannesburg-to-cape-town", road: "N1", from: "Johannesburg", to: "Cape Town",
+    h1: "N1 toll fees 2026: Johannesburg to Cape Town",
+    title: "N1 toll fees 2026: Johannesburg to Bloemfontein and Cape Town (R252.00)",
+    intro: "There are three toll plazas on the N1 between Johannesburg and Bloemfontein, and one more at the Huguenot Tunnel near Paarl. There are no plazas through the Karoo.",
+    plazas: [["Grasmere Toll Plaza", "South of Joburg, near Ennerdale"], ["Vaal Toll Plaza", "Near Parys, just before the Vaal River"], ["Verkeerdevlei Toll Plaza", "Between Winburg and Bloemfontein, near Brandfort"], ["Huguenot Tunnel", "Near Paarl. The free Du Toitskloof Pass goes over the mountain instead, but it's slower and steep"]],
+    extra: ["Joburg to Bloemfontein is SUBTOTAL3 for the first three plazas.", "Skip the Huguenot Tunnel by taking Du Toitskloof Pass and the total drops to SUBTOTAL3."],
+    faq: [["How many toll gates are there between Johannesburg and Cape Town?", "Three toll plazas plus the Huguenot Tunnel: Grasmere, Vaal, Verkeerdevlei and the tunnel."],
+          ["How much are the tolls from Johannesburg to Bloemfontein?", "SUBTOTAL3 for a car one way."]],
+    guides: ["joburg-capetown", "joburg-bloem", "joburg-gqeberha", "joburg-jbay", "joburg-eastlondon"] },
+  { slug: "n1-toll-fees-pretoria-to-polokwane-and-beitbridge", road: "N1", from: "Pretoria", to: "Beitbridge",
+    h1: "N1 North toll fees 2026: Pretoria to Polokwane and Beitbridge",
+    title: "N1 North toll fees 2026: Pretoria to Polokwane (R232.50) and Beitbridge (R357.50)",
+    intro: "There are six toll plazas on the N1 between Pretoria and the Beitbridge border: four to Polokwane, then two more to the border.",
+    plazas: [["Pumulani Toll Plaza", "Just north of Pretoria"], ["Carousel Toll Plaza", "Between Hammanskraal and Bela-Bela"], ["Kranskop Toll Plaza", "Between Bela-Bela and Modimolle"], ["Nyl Toll Plaza", "Between Modimolle and Mokopane"], ["Capricorn Toll Plaza", "Between Polokwane and Makhado (Louis Trichardt)"], ["Baobab Toll Plaza", "Between Makhado and Musina"]],
+    extra: ["Pretoria to Polokwane is SUBTOTAL4 for the first four plazas."],
+    faq: [["How many toll gates are there between Pretoria and Polokwane?", "Four: Pumulani, Carousel, Kranskop and Nyl, SUBTOTAL4 for a car."],
+          ["How much are the tolls from Johannesburg to Beitbridge?", "TOTAL for a car one way, across six plazas."]],
+    guides: ["pretoria-polokwane", "joburg-beitbridge"] },
+  { slug: "n4-toll-fees-pretoria-to-mbombela-and-kruger", road: "N4", from: "Pretoria", to: "Komatipoort",
+    h1: "N4 toll fees 2026: Pretoria to Mbombela, Kruger and the Lebombo border",
+    title: "N4 toll fees 2026: Pretoria to Mbombela, Kruger and Komatipoort (R356.00)",
+    intro: "There are four toll plazas on the N4 east of Pretoria. From Joburg, most people join the N4 via the N12 at eMalahleni and skip Diamond Hill.",
+    plazas: [["Diamond Hill Toll Plaza", "Between Pretoria and Bronkhorstspruit (not on the N12 route from Joburg)"], ["Middelburg Toll Plaza", "Just before the first Middelburg off-ramp"], ["Machado Toll Plaza", "Near eNtokozweni (Machadodorp)"], ["Nkomazi Toll Plaza", "Just east of Kaapmuiden, past Mbombela"]],
+    extra: ["Joburg to Mbombela (Middelburg and Machado) is R210.00.", "Joburg to Malelane or Komatipoort (Middelburg, Machado and Nkomazi) is R305.00."],
+    faq: [["How many toll gates are there between Pretoria and Kruger?", "Four: Diamond Hill, Middelburg, Machado and Nkomazi."],
+          ["How much are the tolls from Johannesburg to Nelspruit?", "R210.00 for a car one way, at the Middelburg and Machado plazas."]],
+    guides: ["pretoria-kruger", "joburg-mbombela", "joburg-lebombo", "joburg-panorama"] }
+];
+const tollDir = path.join(ROOT, "tolls");
+fs.rmSync(tollDir, { recursive: true, force: true });
+fs.mkdirSync(tollDir);
+const headMatch = template.match(/<link rel="preconnect"[\s\S]*?<link rel="stylesheet" href="styles.css">/);
+const statsScript = (template.match(/<script>\/\* Visitor stats[\s\S]*?<\/script>/) || [""])[0];
+const footMatch = template.match(/<footer class="foot">[\s\S]*?<\/footer>/);
+if (!headMatch || !footMatch || !statsScript) throw new Error("Template changed; update toll page builder");
+const foot = footMatch[0].replace(/\s*<button class="linkbtn" id="feedback-open"[^>]*>[^<]*<\/button>/, "").replace(/\s*<button class="linkbtn" id="install"[^>]*>[^<]*<\/button>/, "");
+const guideLink = id => { const r = ROUTES.find(x => x.id === id); if (!r) throw new Error("No guide " + id); return [false, true].map(rev => { const g = orient(r, rev); return `<a href="guides/${slug(g.title)}">${esc(g.title)}</a>`; }).join(" · "); };
+function tollPage(t) {
+  let run = 0;
+  const rows = t.plazas.map(([name, where]) => { const f = FEE[name]; if (!f) throw new Error("No fee for " + name); run += randNum(f);
+    return `<tr><td><b>${esc(name.replace(/ Toll Plaza$/, ""))}</b></td><td>${esc(where)}</td><td class="num">${esc(f)}</td><td class="num">${randStr(run)}</td></tr>`; }).join("\n");
+  const sub = n => randStr(t.plazas.slice(0, n).reduce((a, [p]) => a + randNum(FEE[p]), 0));
+  // SUBTOTALn first, so TOTAL doesn't clobber it.
+  const fill2 = x => x.replace(/SUBTOTAL3/g, sub(3)).replace(/SUBTOTAL4/g, sub(4)).replace(/TOTAL/g, randStr(run)).replace(/RETURN/g, randStr(run * 2));
+  const url = `${SITE}/tolls/${t.slug}`, total = randStr(run);
+  const desc = `Every ${t.road} toll plaza from ${t.from} to ${t.to} with 2026 fees for a car: ${t.plazas.map(([p]) => p.replace(/ Toll Plaza$/, "") + " " + FEE[p]).join(", ")}. Total ${total} one way.`;
+  return `<!doctype html>
+<html lang="en-ZA">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(t.title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="theme-color" content="#262c2a">
+<link rel="icon" href="icons/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="${esc(t.h1)} | Hamba Kahle Roads">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITE}/icons/share-image.png">
+<meta property="og:url" content="${url}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+${headMatch[0]}
+</head>
+<body>
+<header class="mast"><div class="wrap"><div class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></div></div></header>
+<main class="toll-page"><div class="wrap">
+  <p class="eyebrow"><a href="tolls/">Toll fees 2026</a></p>
+  <h1>${esc(t.h1)}</h1>
+  <p class="toll-total"><b>${t.plazas.length} toll plazas · ${total}</b> one way for a normal car (Class 1)</p>
+  <p>${esc(fill2(t.intro))}</p>
+  <div class="toll-table-wrap"><table class="toll-table">
+    <thead><tr><th>Plaza</th><th>Where</th><th class="num">Car fee</th><th class="num">Running total</th></tr></thead>
+    <tbody>
+${rows}
+    </tbody>
+  </table></div>
+  <p class="note">${esc(window_TOLL_NOTE)} Source: SANRAL's 2026 toll tariffs. Have a card or cash ready at each plaza.</p>
+  <ul>${t.extra.map(x => `<li>${esc(fill2(x))}</li>`).join("")}</ul>
+  <h2>Common questions</h2>
+  ${t.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(fill2(a))}</p>`).join("\n  ")}
+  <h2>Route guides on the ${esc(t.road)}</h2>
+  <p>Toll plazas, risky stretches, fuel stops, the best time to leave and recent driver reports:</p>
+  <ul class="toll-guides">${t.guides.map(id => `<li>${guideLink(id)}</li>`).join("")}</ul>
+  <p><a class="btn" href="./">Plan your trip on Hamba Kahle Roads</a></p>
+</div></main>
+${foot}
+${statsScript}
+</body>
+</html>
+`;
+}
+const window_TOLL_NOTE = sandbox.window.HKR_TOLL_NOTE || "";
+const tollUrls = [];
+for (const t of TOLL_PAGES) { fs.writeFileSync(path.join(tollDir, t.slug + ".html"), tollPage(t)); tollUrls.push(`${SITE}/tolls/${t.slug}`); }
+fs.writeFileSync(path.join(tollDir, "index.html"), `<!doctype html>
+<html lang="en-ZA">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>South African toll fees 2026: N3, N1 and N4 toll plazas | Hamba Kahle Roads</title>
+<meta name="description" content="2026 toll fees for a car on South Africa's main long-distance routes: the N3 Joburg to Durban, the N1 to Cape Town and Beitbridge, and the N4 to Mbombela and Kruger.">
+<meta name="theme-color" content="#262c2a">
+<link rel="icon" href="icons/logo-mark.svg" type="image/svg+xml">
+<link rel="canonical" href="${SITE}/tolls/">
+${headMatch[0]}
+</head>
+<body>
+<header class="mast"><div class="wrap"><div class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></div></div></header>
+<main class="toll-page"><div class="wrap">
+  <h1>Toll fees 2026</h1>
+  <p>What a normal car (Class 1) pays at every mainline toll plaza on South Africa's busiest long-distance routes.</p>
+  <ul class="toll-guides">${TOLL_PAGES.map(t => { let n = 0; t.plazas.forEach(([p]) => n += randNum(FEE[p])); return `<li><a href="tolls/${t.slug}">${esc(t.h1.replace(/ toll fees 2026/, ""))}</a>: ${t.plazas.length} plazas, ${randStr(n)}</li>`; }).join("")}</ul>
+  <p class="note">${esc(window_TOLL_NOTE)}</p>
+  <p><a class="btn" href="./">Plan your trip on Hamba Kahle Roads</a></p>
+</div></main>
+${foot}
+${statsScript}
+</body>
+</html>
+`);
+
 const today = new Date().toISOString().slice(0, 10);
 const entry = (loc, freq, pri) => `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[entry(SITE + "/", "daily", "1.0"), ...urls.map(u => entry(u, "weekly", "0.8")),
+  entry(SITE + "/tolls/", "monthly", "0.7"), ...tollUrls.map(u => entry(u, "monthly", "0.8")),
   entry(SITE + "/about.html", "monthly", "0.5"), entry(SITE + "/privacy.html", "yearly", "0.3"), entry(SITE + "/terms.html", "yearly", "0.3")].join("\n")}
 </urlset>
 `);
-console.log(`Built ${urls.length} guide pages and sitemap.xml`);
+console.log(`Built ${urls.length} guide pages, ${tollUrls.length} toll pages and sitemap.xml`);

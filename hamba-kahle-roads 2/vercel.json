@@ -16,6 +16,10 @@
     {
       "source": "/guides/:slug",
       "destination": "/guides/:slug.html"
+    },
+    {
+      "source": "/tolls/:slug",
+      "destination": "/tolls/:slug.html"
     }
   ]
 }

@@ -55,6 +55,8 @@ window.HKR_PLACES = {
   langebaan:   ["langebaan", "west coast", "west coast national park", "saldanha", "paternoster", "velddrif", "yzerfontein", "jacobsbaai"],
   dundee:      ["dundee", "glencoe", "dannhauser", "wasbank"],
   nqutu:       ["nqutu", "isandlwana", "nondweni"],
+  jbay:        ["jeffreys bay", "jeffrey's bay", "j-bay", "jbay", "humansdorp", "st francis bay", "cape st francis"],
+  coffeebay:   ["coffee bay", "hole in the wall", "mdumbi", "mqanduli"],
   portstjohns: ["port st johns", "port saint johns", "port st. johns", "psj", "lusikisiki", "second beach", "wild coast", "mzimvubu"],
   stlucia:     ["st lucia", "saint lucia", "st. lucia", "mtubatuba", "isimangaliso", "cape vidal", "hluhluwe", "elephant coast"]
 };
@@ -78,7 +80,7 @@ window.HKR_PLACE_LABELS = {
   bloem: "Bloemfontein", polokwane: "Polokwane", kruger: "Kruger Park (Malelane)", panorama: "Dullstroom & Graskop", suncity: "Sun City",
   gqeberha: "Gqeberha (Port Elizabeth)", drakensberg: "Drakensberg", ballito: "Ballito", southcoast: "South Coast (Margate)",
   eastlondon: "East London", gardenroute: "Garden Route (Knysna)", hermanus: "Hermanus", stellenbosch: "Stellenbosch", durbanville: "Durbanville Winelands", mbombela: "Mbombela (Nelspruit)", portedward: "Port Edward", mosselbay: "Mossel Bay", clarens: "Clarens", beitbridge: "Beitbridge (Zimbabwe border)", mthatha: "Mthatha", kimberley: "Kimberley", richardsbay: "Richards Bay", lebombo: "Komatipoort (Lebombo border)", underberg: "Underberg", langebaan: "Langebaan (West Coast)",
-  dundee: "Dundee", nqutu: "Nqutu", stlucia: "St Lucia", portstjohns: "Port St Johns"
+  dundee: "Dundee", nqutu: "Nqutu", stlucia: "St Lucia", portstjohns: "Port St Johns", jbay: "Jeffreys Bay", coffeebay: "Coffee Bay"
 };
 
 window.HKR_ROUTES = [
@@ -1448,6 +1450,103 @@ window.HKR_ROUTES = [
       { kind: "tip", title: "Arriving in town", detail: "Port St Johns' roads are narrow and mostly unlit. Aim to arrive with daylight to spare." }
     ]}
   ]
+},
+/* 52 */ {
+  id: "joburg-ballito", a: ["joburg", "pretoria"], b: ["ballito"],
+  title: "Johannesburg to Ballito", route: "N3 to Durban's outskirts, then the N2 north past Umhlanga", distanceKm: 610, driveTime: "6½–7½ hours",
+  roads: ["N3", "N2"], places: ["Heidelberg", "Villiers", "Harrismith", "Van Reenen", "Ladysmith", "Estcourt", "Mooi River", "Pietermaritzburg", "Pinetown", "Westville", "Umhlanga", "King Shaka", "Ballito"],
+  summary: "The N3 all the way down to Durban's outskirts, then a short run up the N2 to the North Coast without going through the city centre.",
+  before: [
+    "Have a card or cash ready for five N3 toll plazas and the oThongathi plaza on the N2.",
+    "Try to cross Van Reenen's Pass in daylight; mist is common.",
+    "Save the N3 Helpline: 0800 63 43 57 (24 hours).",
+    "Plan a break at Harrismith, roughly halfway."
+  ],
+  legs: [
+    { name: "Johannesburg to Harrismith", items: [
+      { kind: "toll", title: "De Hoek Toll Plaza", detail: "The first plaza, just past Heidelberg." },
+      { kind: "toll", title: "Wilge Toll Plaza", detail: "Between Villiers and Harrismith." },
+      { kind: "hazard", title: "Long, straight Free State roads", detail: "Fatigue is the main risk here. Swap drivers or stop if you feel drowsy." },
+      { kind: "fuel", title: "Harrismith", detail: "Big 24-hour fuel and food stops just off the N3. Roughly halfway." }
+    ]},
+    { name: "Harrismith to Pietermaritzburg", items: [
+      { kind: "hazard", title: "Van Reenen's Pass", detail: "Steep, winding descent into KwaZulu-Natal on a major truck route. Expect slow trucks and breakdowns; stay patient and don't tailgate." },
+      { kind: "weather", title: "Mist, and snow in winter", detail: "Thick mist is common on the pass. Check @N3Route before you set off." },
+      { kind: "toll", title: "Tugela Toll Plaza", detail: "Near Ladysmith." },
+      { kind: "fuel", title: "Stops at Estcourt and Mooi River", detail: "Large 24-hour fuel and food stops." },
+      { kind: "toll", title: "Mooi Toll Plaza", detail: "Near Mooi River." }
+    ]},
+    { name: "Pietermaritzburg to Ballito", items: [
+      { kind: "hazard", title: "Town Hill", detail: "Long, steep descent from Hilton into Pietermaritzburg. Slow trucks, and often misty early in the morning." },
+      { kind: "toll", title: "Mariannhill Toll Plaza", detail: "The last N3 plaza, near Pinetown. Queues build before long weekends." },
+      { kind: "lane", title: "Onto the N2 North", detail: "Near Westville the N3 meets the N2 at the big EB Cloete interchange. Follow the N2 North signs for Umhlanga and Ballito early." },
+      { kind: "hazard", title: "Umhlanga and Gateway traffic", detail: "The N2 north of Durban backs up at weekday peaks and on holiday weekends." },
+      { kind: "toll", title: "oThongathi Toll Plaza", detail: "Mainline plaza between King Shaka Airport and Ballito." }
+    ]}
+  ]
+},
+/* 53 */ {
+  id: "joburg-jbay", a: ["joburg", "pretoria"], b: ["jbay"],
+  title: "Johannesburg to Jeffreys Bay", route: "N1 to Colesberg, N9 and N10 via Nxuba (Cradock), then the N2 west past Gqeberha", distanceKm: 1120, driveTime: "12–13 hours",
+  roads: ["N1", "N9", "N10", "N2"], places: ["Kroonstad", "Bloemfontein", "Colesberg", "Noupoort", "Middelburg", "Cradock", "Nxuba", "Cookhouse", "Paterson", "Gqeberha", "Jeffreys Bay", "Humansdorp"],
+  summary: "A very long day, or better two: the N1 through the Free State, single-lane Karoo roads down to the coast, then the N2 past Gqeberha to J-Bay.",
+  before: [
+    "Have a card or cash ready for Grasmere, Vaal and Verkeerdevlei toll plazas. There are no tolls after Bloemfontein.",
+    "Think about splitting it over two days, with a night in Colesberg or Cradock.",
+    "Refuel at Colesberg and again at Middelburg or Cradock.",
+    "Carry water and snacks; services are far apart."
+  ],
+  legs: [
+    { name: "Johannesburg to Bloemfontein", items: [
+      { kind: "toll", title: "Three N1 toll plazas", detail: "Grasmere (south of Joburg), Vaal (near Parys) and Verkeerdevlei (near Brandfort)." },
+      { kind: "fuel", title: "Kroonstad", detail: "Main fuel stop on the way to Bloemfontein." }
+    ]},
+    { name: "Bloemfontein to Middelburg", items: [
+      { kind: "fuel", title: "Colesberg", detail: "Fill up here before turning onto the N9." },
+      { kind: "lane", title: "N9 turn-off", detail: "The N9 leaves the N1 just southwest of Colesberg. Follow the signs for Middelburg." },
+      { kind: "hazard", title: "Single-lane Karoo roads", detail: "The N9 and N10 carry trucks on single carriageway. Overtake only with a long, clear view." }
+    ]},
+    { name: "Middelburg to Gqeberha", items: [
+      { kind: "fuel", title: "Nxuba (Cradock)", detail: "Last big town for fuel and food before the coast." },
+      { kind: "hazard", title: "Daggaboers Nek and Olifantskop Pass", detail: "Two passes south of Cradock. Winding with slow trucks; take them in daylight." },
+      { kind: "lane", title: "Where the N10 meets the N2", detail: "Turn west onto the N2 towards Gqeberha." }
+    ]},
+    { name: "Gqeberha to Jeffreys Bay", items: [
+      { kind: "hazard", title: "Gqeberha peaks", detail: "The N2 through Gqeberha is busy at weekday peaks, roughly 07:00 to 08:30 and 16:00 to 17:30." },
+      { kind: "fuel", title: "Last big stop", detail: "Gqeberha has plenty of fuel and food before the last stretch to J-Bay." },
+      { kind: "lane", title: "Jeffreys Bay turn-off", detail: "Stay on the N2 west towards Humansdorp. The Jeffreys Bay turn-offs come before Humansdorp." }
+    ]}
+  ]
+},
+/* 54 */ {
+  id: "durban-coffeebay", a: ["durban"], b: ["coffeebay"],
+  title: "Durban to Coffee Bay", route: "N2 via Port Shepstone, Kokstad and Mthatha, then the coast road from Viedgesville", distanceKm: 530, driveTime: "7–8 hours",
+  roads: ["N2"], places: ["Port Shepstone", "Oribi", "Harding", "Kokstad", "Mount Ayliff", "Mount Frere", "KwaBhaca", "Qumbu", "Mthatha", "Viedgesville", "Mqanduli", "Coffee Bay"],
+  summary: "The N2 through the former Transkei to Mthatha, then a winding rural road down to the Wild Coast.",
+  before: [
+    "Plan to drive in daylight only; livestock on the road is the biggest danger.",
+    "Have a card or cash for the Oribi Toll Plaza near Port Shepstone. It's the only toll on this route.",
+    "Fill up at Kokstad and again in Mthatha. There's little choice of fuel after Mthatha.",
+    "Check for roadworks before you go: work between Kokstad and Mthatha can bring stop-go delays."
+  ],
+  legs: [
+    { name: "Durban to Kokstad", items: [
+      { kind: "toll", title: "Oribi Toll Plaza", detail: "Near Port Shepstone, where the N2 turns inland." },
+      { kind: "hazard", title: "Harding and Brook's Nek", detail: "Hilly stretch near Kokstad, including the steep Brook's Nek. Mist and slow trucks are common." },
+      { kind: "fuel", title: "Kokstad", detail: "Good fuel and food stop before the Eastern Cape." }
+    ]},
+    { name: "Kokstad to Mthatha", items: [
+      { kind: "safety", title: "Stray cattle, goats and sheep", detail: "Animals wander onto the road day and night. Slow down near villages and avoid this stretch after dark." },
+      { kind: "hazard", title: "Roadworks and potholes", detail: "Work on the N2 around KwaBhaca (Mount Frere) brings stop-go sections and short closures for blasting. Allow extra time." },
+      { kind: "hazard", title: "Mthatha town traffic", detail: "The N2 runs through Mthatha with traffic lights, taxis and pedestrians. Expect delays." }
+    ]},
+    { name: "Mthatha to Coffee Bay", items: [
+      { kind: "lane", title: "Turn-off at Viedgesville", detail: "South of Mthatha, leave the N2 at Viedgesville for the road to Coffee Bay." },
+      { kind: "safety", title: "Livestock and people on the road", detail: "Cattle, goats and pedestrians through every village, with no streetlights. Slow down." },
+      { kind: "hazard", title: "Winding road to the coast", detail: "Narrow and hilly with tight bends and some rough patches. Take it slowly, especially in rain." },
+      { kind: "tip", title: "Arrive in daylight", detail: "Coffee Bay's roads are unlit, and some places to stay are up steep gravel tracks." }
+    ]}
+  ]
 }
 ];
 
@@ -1520,6 +1619,7 @@ window.HKR_ROUTE_PATHS = (() => {
     potchefstroom: [-26.71, 27.10], klerksdorp: [-26.85, 26.67], wolmaransstad: [-27.20, 25.98], christiana: [-27.91, 25.17], warrenton: [-28.11, 24.85], kimberley: [-28.74, 24.77],
     richardsbay: [-28.78, 32.04], komatipoort: [-25.43, 31.95], lebombo: [-25.44, 31.98],
     bulwer: [-29.80, 29.77], underberg: [-29.79, 29.50],
+    viedgesville: [-31.72, 28.76], coffeebay: [-31.98, 29.15],
     lamercy: [-29.64, 31.15], bizana: [-30.86, 29.85], flagstaff: [-31.08, 29.49], lusikisiki: [-31.37, 29.57], portstjohns: [-31.63, 29.54],
     senekal: [-28.32, 27.62], paulroux: [-28.30, 27.95], bethlehem: [-28.23, 28.31], kestell: [-28.31, 28.70]
   };
@@ -1577,6 +1677,9 @@ window.HKR_ROUTE_PATHS = (() => {
     "joburg-eastlondon": { tol: LONG, paths: [path("pretoria", "joburg", "grasmere", "parys", "kroonstad", "winburg", "brandfort", "bloem", "reddersburg", "smithfield", "rouxville", "aliwal", "jamestown", "komani", "cathcart", "stutterheim", "eastlondon")] },
     "umhlanga-ballito": { tol: SUBURB, paths: [path("durbannorth", "umhlanga", "kingshaka", "tongaat", "ballito"), path("umhlanga", "lamercy", "ballito")] },
     "durban-portstjohns": { tol: 15, paths: [path("dbncbd", "amanzimtoti", "umkomaas", "scottburgh", "hibberdene", "portshepstone", "margate", "southbroom", "portedward", "bizana", "flagstaff", "lusikisiki", "portstjohns")] },
+    "joburg-ballito": { tol: LONG, paths: [path("pretoria", "joburg", "heidelberg", "villiers", "harrismith", "vanreenen", "ladysmith", "estcourt", "mooi", "howick", "pmb", "pinetown", "westville", "durbannorth", "umhlanga", "kingshaka", "tongaat", "ballito")] },
+    "joburg-jbay": { tol: LONG, paths: [path("pretoria", "joburg", "grasmere", "parys", "kroonstad", "winburg", "bloem", "colesberg", "noupoort", "middelburgec", "cradock", "cookhouse", "paterson", "gqeberha", "jbay")] },
+    "durban-coffeebay": { tol: LONG, paths: [path("durban", "amanzimtoti", "scottburgh", "portshepstone", "harding", "kokstad", "mountayliff", "mountfrere", "qumbu", "mthatha", "viedgesville", "coffeebay")] },
     "bloem-durban": { tol: LONG, paths: [path("bloem", "brandfort", "winburg", "senekal", "paulroux", "bethlehem", "kestell", "harrismith", "vanreenen", "ladysmith", "estcourt", "mooi", "howick", "pmb", "pinetown", "durban")] }
   };
 })();
@@ -1629,6 +1732,9 @@ window.HKR_ROUTE_PATHS = (() => {
     "joburg-eastlondon": ["Leave by 04:00 or 05:00 so the N6 (single carriageway, livestock and potholes) is in daylight.", "Penhoek Pass between Jamestown and Komani gets mist, and snow in winter. Check the weather before you go.", dec("the Eastern Cape", "Gauteng")],
     "umhlanga-ballito": ["Weekday peaks around Gateway and the Umhlanga interchange: roughly 06:30 to 08:30 and 15:30 to 18:00.", "Friday afternoons heading north and Sunday afternoons heading south are the slowest.", "December: very busy from the weekend schools close (10 to 13 December) through New Year, especially around Ballito."],
     "durban-portstjohns": ["Leave Durban by 06:00 or 07:00 so the whole Eastern Cape part is in daylight.", "Drive after Port Edward in daylight only: livestock, pedestrians and few streetlights.", "December: very busy heading to the Wild Coast from the weekend schools close (10 to 13 December) to Christmas, and back to Durban and Gauteng in early January.", "Avoid Bizana, Flagstaff and Lusikisiki at month-end and on Friday afternoons, when taxis and shoppers fill the main roads."],
+    "joburg-ballito": ["Leave Gauteng early so Van Reenen's Pass is in daylight and you reach Durban's N2 before the afternoon peak, which builds from about 15:30.", dec("the coast", "Gauteng"), VANREENEN, "Friday afternoons bring queues at the toll plazas, especially Mooi and Mariannhill, and at oThongathi on holiday weekends."],
+    "joburg-jbay": ["Leave by 04:00 or 05:00, or split the drive over two days: you want the single-lane Karoo roads in daylight.", "Avoid the N9 and N10 at night: animals on the road, few lights and long gaps between towns.", dec("the coast", "Gauteng"), "J-Bay itself is busiest from mid-December to New Year, so expect queues at the N2 turn-offs."],
+    "durban-coffeebay": ["Drive in daylight only: livestock, potholes and few streetlights after Kokstad.", "Leave Durban by 06:00 so you reach the coast with daylight to spare.", "Allow extra time through Mthatha, especially at month-end and on Friday afternoons.", "December: very busy into the Eastern Cape before Christmas, and back towards KZN and Gauteng in early January."],
     "bloem-durban": ["Leave early so the two-lane farm roads to Harrismith, and Van Reenen's Pass, are in daylight.", VANREENEN, "Friday afternoons and long weekends bring queues at the Tugela, Mooi and Mariannhill toll plazas.", dec("the coast", "the Free State and Gauteng")]
   };
   for (const r of window.HKR_ROUTES) if (W[r.id]) r.when = W[r.id];
@@ -1658,7 +1764,7 @@ window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2
     "capetown-gqeberha": 73, "pmb-durban": 16.5, "dundee-durban": 148.5, "durban-stlucia": 97.5, "joburg-eastlondon": 197.5,
     "bloem-durban": 265, "joburg-mbombela": 210, "joburg-clarens": 67,
     "joburg-beitbridge": 357.5, "joburg-mthatha": 331, "durban-richardsbay": 97.5, "joburg-lebombo": 305, "durban-underberg": 16.5,
-    "umhlanga-ballito": 15.5
+    "umhlanga-ballito": 15.5, "joburg-ballito": 363, "joburg-jbay": 197.5, "durban-coffeebay": 41
   };
   const rand = n => "R" + n.toFixed(2);
   for (const r of window.HKR_ROUTES) {

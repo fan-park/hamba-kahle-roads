@@ -334,3 +334,17 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .vote-no { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
 .vote-no textarea { min-height: 70px; }
 .vote-thanks { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* Toll fee pages */
+.toll-page .wrap { padding-block: 28px 40px; display: grid; gap: 14px; max-width: 860px; }
+.toll-page h1 { font-family: var(--display); font-size: clamp(26px, 5vw, 38px); line-height: 1.1; margin: 0; }
+.toll-page h2 { font-family: var(--display); font-size: 22px; margin: 18px 0 0; }
+.toll-page h3 { font-size: 16px; margin: 8px 0 0; }
+.toll-page p, .toll-page li { max-width: 70ch; }
+.toll-total { font-size: 18px; margin: 0; }
+.toll-table-wrap { overflow-x: auto; }
+.toll-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.toll-table th, .toll-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.toll-table th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.toll-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toll-guides { display: grid; gap: 6px; padding-left: 18px; }
