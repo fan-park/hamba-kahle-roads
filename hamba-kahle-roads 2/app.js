@@ -893,6 +893,7 @@ briefBody.addEventListener("click", async e => {
   if (e.target.closest(".wa-cta a")) guideStats.act("road watch");
   else if (e.target.closest("a.wa")) guideStats.act("whatsapp");
   else if (e.target.closest("#g-copy")) guideStats.act("copy link");
+  else if (e.target.closest("[data-tollpage]")) guideStats.act("toll page");
   else if (e.target.closest("[data-maps]")) guideStats.act("maps " + e.target.closest("[data-maps]").dataset.maps);
   else if (e.target.closest("[data-road]")) guideStats.act("see reports");
 });
@@ -1053,6 +1054,37 @@ function mapsHtml(g, route) {
     <a class="chip" data-maps="waze" href="${esc(wz)}" target="_blank" rel="noopener">Waze</a>
     <p class="note">Maps apps sometimes suggest shortcuts off the main road. Stick to the route in this guide, especially at night, and check before you follow a detour.${stops.length ? ` Google Maps adds a stop at ${esc(stops.map(x => x.replace(", South Africa", "")).join(" and "))} to keep you on the guide's route.` : ""}</p></div>`;
 }
+/* Quick answers near the top of every guide: the distance and toll questions people type into Google
+   ("how far is Ballito from Durban", "tolls Joburg to Durban"), answered in plain words. Same code in app.js
+   and tools/build-guides.js, so the saved page and the live page say the same thing. */
+function guideTollList(g) {
+  const rand = x => Number(String(x).replace(/[^0-9.]/g, "")) || 0, total = rand(g.tollTotal);
+  const fees = []; for (const l of g.legs) for (const it of l.items) if (it.fee && !/·|^Three /.test(it.title + it.fee)) fees.push(it);
+  const sum = list => Math.round(list.reduce((a, it) => a + rand(it.fee), 0) * 100) / 100;
+  const plazas = fees.filter(it => /Toll Plaza$/.test(it.title));
+  const pick = sum(fees) === total ? fees : sum(plazas) === total ? plazas : [];
+  return pick.map(it => it.title.replace(/ Toll Plaza$/, ""));
+}
+function answersHtml(g, id) {
+  const m = String(g.title).match(/^(.*) to (.*)$/);
+  if (!m || !g.distanceKm) return "";
+  const a = m[1], b = m[2], kms = String(Math.round(g.distanceKm)).replace(/\B(?=(\d{3})+$)/g, ",");
+  const time = String(g.driveTime || "").replace(/^About /, "about ");
+  const qa = [[`How far is it from ${a} to ${b}?`, esc(`About ${kms} km by road${time ? ", usually " + time : ""}.`)]];
+  const pages = window.HKR_TOLL_PAGES || {};
+  const tp = Object.keys(pages).find(k => pages[k].guides.includes(id));
+  const link = tp ? ` <a href="tolls/${esc(tp)}" data-tollpage>${esc(pages[tp].label)}</a>` : "";
+  if (g.tollTotal) {
+    const pl = guideTollList(g);
+    qa.push([`How much are the tolls from ${a} to ${b}?`, esc(`${g.tollTotal} for a car one way (2026 fees)` +
+      (pl.length ? `, at ${pl.length} toll plaza${pl.length > 1 ? "s" : ""}: ${pl.length > 1 ? pl.slice(0, -1).join(", ") + " and " + pl[pl.length - 1] : pl[0]}.` : ".")) + link]);
+  } else if (link) {
+    qa.push([`How much are the tolls from ${a} to ${b}?`, "It depends on the route you take. Each toll plaza is listed in the guide below." + link]);
+  } else if (!g.legs.some(l => l.items.some(it => it.kind === "toll" || it.fee))) {
+    qa.push([`Are there tolls between ${a} and ${b}?`, "No toll plazas on the usual route."]);
+  }
+  return `<div class="answers"><h3>Quick answers</h3><dl>${qa.map(([q, ans]) => `<dt>${esc(q)}</dt><dd>${ans}</dd>`).join("")}</dl></div>`;
+}
 function whenHtml(g) {
   if (!g.when || !g.when.length) return "";
   return `<div class="when"><h3>When to drive</h3><ul>${g.when.map(w => `<li>${esc(w)}</li>`).join("")}</ul><p class="note">Typical patterns, not guarantees. Check official sources before you go.</p></div>`;
@@ -1082,6 +1114,7 @@ function renderGuide(g, original) {
       ${g.roads.slice(0, 4).map(r => `<button class="chip" type="button" data-road="${esc(r)}">See ${esc(r)} reports</button>`).join("")}
     </div>
     ${g.summary ? `<p style="margin:0;max-width:70ch">${esc(g.summary)}</p>` : ""}
+    ${original.id && !g.hereNote ? answersHtml(g, original.id) : ""}
     ${original.id ? mapsHtml(g, original) : ""}
     ${g.reverseNote ? `<p class="note reverse-note">${esc(g.reverseNote)}</p>` : ""}
     ${g.hereNote ? `<p class="here-note">${esc(g.hereNote)}</p>` : ""}

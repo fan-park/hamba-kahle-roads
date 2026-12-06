@@ -22,11 +22,44 @@ function orient(r, rev) {
     legs: r.legs.slice().reverse().map(l => ({ name: swap(l.name), items: l.items.slice().reverse() })) };
 }
 const item = it => `<div class="item k-${esc(it.kind)}"><div class="item-top"><span class="item-title">${esc(it.title)}</span><span class="pill">${esc(KINDS[it.kind] || "Note")}</span>${it.fee ? `<span class="pill fee">${esc(it.fee)}</span>` : ""}<span class="src src-general">Road know-how</span></div>${it.detail ? `<p>${esc(it.detail)}</p>` : ""}</div>`;
-function guideHtml(g) {
+
+/* Quick answers near the top of every guide: the distance and toll questions people type into Google
+   ("how far is Ballito from Durban", "tolls Joburg to Durban"), answered in plain words. Same code in app.js
+   and tools/build-guides.js, so the saved page and the live page say the same thing. */
+function guideTollList(g) {
+  const rand = x => Number(String(x).replace(/[^0-9.]/g, "")) || 0, total = rand(g.tollTotal);
+  const fees = []; for (const l of g.legs) for (const it of l.items) if (it.fee && !/·|^Three /.test(it.title + it.fee)) fees.push(it);
+  const sum = list => Math.round(list.reduce((a, it) => a + rand(it.fee), 0) * 100) / 100;
+  const plazas = fees.filter(it => /Toll Plaza$/.test(it.title));
+  const pick = sum(fees) === total ? fees : sum(plazas) === total ? plazas : [];
+  return pick.map(it => it.title.replace(/ Toll Plaza$/, ""));
+}
+function answersHtml(g, id) {
+  const m = String(g.title).match(/^(.*) to (.*)$/);
+  if (!m || !g.distanceKm) return "";
+  const a = m[1], b = m[2], kms = String(Math.round(g.distanceKm)).replace(/\B(?=(\d{3})+$)/g, ",");
+  const time = String(g.driveTime || "").replace(/^About /, "about ");
+  const qa = [[`How far is it from ${a} to ${b}?`, esc(`About ${kms} km by road${time ? ", usually " + time : ""}.`)]];
+  const pages = sandbox.window.HKR_TOLL_PAGES || {};
+  const tp = Object.keys(pages).find(k => pages[k].guides.includes(id));
+  const link = tp ? ` <a href="tolls/${esc(tp)}" data-tollpage>${esc(pages[tp].label)}</a>` : "";
+  if (g.tollTotal) {
+    const pl = guideTollList(g);
+    qa.push([`How much are the tolls from ${a} to ${b}?`, esc(`${g.tollTotal} for a car one way (2026 fees)` +
+      (pl.length ? `, at ${pl.length} toll plaza${pl.length > 1 ? "s" : ""}: ${pl.length > 1 ? pl.slice(0, -1).join(", ") + " and " + pl[pl.length - 1] : pl[0]}.` : ".")) + link]);
+  } else if (link) {
+    qa.push([`How much are the tolls from ${a} to ${b}?`, "It depends on the route you take. Each toll plaza is listed in the guide below." + link]);
+  } else if (!g.legs.some(l => l.items.some(it => it.kind === "toll" || it.fee))) {
+    qa.push([`Are there tolls between ${a} and ${b}?`, "No toll plazas on the usual route."]);
+  }
+  return `<div class="answers"><h3>Quick answers</h3><dl>${qa.map(([q, ans]) => `<dt>${esc(q)}</dt><dd>${ans}</dd>`).join("")}</dl></div>`;
+}
+function guideHtml(g, id) {
   return `
     <div class="brief-head"><div style="display:grid;gap:6px;min-width:0"><h2>${esc(g.title)}</h2>
       <div class="facts">${g.route ? `<span>Route <b>${esc(g.route)}</b></span>` : ""}${g.distanceKm ? `<span>About <b>${Math.round(g.distanceKm).toLocaleString("en-ZA")} km</b></span>` : ""}${g.driveTime ? `<span>Drive <b>${esc(g.driveTime)}</b></span>` : ""}${g.tollTotal ? `<span>Tolls <b>${esc(g.tollTotal)}</b> one way</span>` : ""}</div></div></div>
     ${g.summary ? `<p style="margin:0;max-width:70ch">${esc(g.summary)}</p>` : ""}
+    ${answersHtml(g, id)}
     ${g.reverseNote ? `<p class="note reverse-note">${esc(g.reverseNote)}</p>` : ""}
     ${g.when && g.when.length ? `<div class="when"><h3>When to drive</h3><ul>${g.when.map(w => `<li>${esc(w)}</li>`).join("")}</ul><p class="note">Typical patterns, not guarantees. Check official sources before you go.</p></div>` : ""}
     <div class="live"><h3>From drivers, last 3 days</h3><p class="note">Loading driver reports…</p></div>
@@ -90,7 +123,7 @@ for (const r of ROUTES) for (const rev of [false, true]) {
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`)
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
     .replace(/<section class="briefing-band" id="briefing" hidden aria-live="polite">\s*<div class="wrap" id="briefing-body"><\/div>/,
-      `<section class="briefing-band" id="briefing" aria-live="polite">\n  <div class="wrap" id="briefing-body">${guideHtml(g)}</div>`);
+      `<section class="briefing-band" id="briefing" aria-live="polite">\n  <div class="wrap" id="briefing-body">${guideHtml(g, r.id)}</div>`);
   if (!html.includes(`canonical" href="${url}"`) || !html.includes('id="briefing" aria-live')) throw new Error("Template changed; update build-guides.js (" + s + ")");
   fs.writeFileSync(path.join(outDir, s + ".html"), html);
   urls.push(url);
@@ -109,8 +142,7 @@ const TOLL_PAGES = [
     plazas: [["De Hoek Toll Plaza", "Just past Heidelberg, heading south"], ["Wilge Toll Plaza", "Between Villiers and Harrismith"], ["Tugela Toll Plaza", "Near Ladysmith"], ["Mooi Toll Plaza", "Near Mooi River"], ["Mariannhill Toll Plaza", "Near Pinetown"]],
     extra: ["Some on- and off-ramps are tolled too, such as the Mooi River ramps. You only pay those if you use them.", "Coming from Pretoria? There are no plazas on the N1 or R21 before you join the N3, so the total is the same."],
     faq: [["How many toll gates are there between Johannesburg and Durban?", "Five mainline plazas on the N3: De Hoek, Wilge, Tugela, Mooi and Mariannhill."],
-          ["How much are the tolls from Durban to Johannesburg?", "The same: TOTAL for a car one way, or RETURN for a return trip."]],
-    guides: ["durban-joburg", "joburg-ballito", "joburg-southcoast", "joburg-mthatha", "bloem-durban", "dundee-durban", "durban-drakensberg", "joburg-clarens"] },
+          ["How much are the tolls from Durban to Johannesburg?", "The same: TOTAL for a car one way, or RETURN for a return trip."]] },
   { slug: "n1-toll-fees-johannesburg-to-cape-town", road: "N1", from: "Johannesburg", to: "Cape Town",
     h1: "N1 toll fees 2026: Johannesburg to Cape Town",
     title: "N1 toll fees 2026: Johannesburg to Bloemfontein and Cape Town (R252.00)",
@@ -118,8 +150,7 @@ const TOLL_PAGES = [
     plazas: [["Grasmere Toll Plaza", "South of Joburg, near Ennerdale"], ["Vaal Toll Plaza", "Near Parys, just before the Vaal River"], ["Verkeerdevlei Toll Plaza", "Between Winburg and Bloemfontein, near Brandfort"], ["Huguenot Tunnel", "Near Paarl. The free Du Toitskloof Pass goes over the mountain instead, but it's slower and steep"]],
     extra: ["Joburg to Bloemfontein is SUBTOTAL3 for the first three plazas.", "Skip the Huguenot Tunnel by taking Du Toitskloof Pass and the total drops to SUBTOTAL3."],
     faq: [["How many toll gates are there between Johannesburg and Cape Town?", "Three toll plazas plus the Huguenot Tunnel: Grasmere, Vaal, Verkeerdevlei and the tunnel."],
-          ["How much are the tolls from Johannesburg to Bloemfontein?", "SUBTOTAL3 for a car one way."]],
-    guides: ["joburg-capetown", "joburg-bloem", "joburg-gqeberha", "joburg-jbay", "joburg-eastlondon"] },
+          ["How much are the tolls from Johannesburg to Bloemfontein?", "SUBTOTAL3 for a car one way."]] },
   { slug: "n1-toll-fees-pretoria-to-polokwane-and-beitbridge", road: "N1", from: "Pretoria", to: "Beitbridge",
     h1: "N1 North toll fees 2026: Pretoria to Polokwane and Beitbridge",
     title: "N1 North toll fees 2026: Pretoria to Polokwane (R232.50) and Beitbridge (R357.50)",
@@ -127,8 +158,7 @@ const TOLL_PAGES = [
     plazas: [["Pumulani Toll Plaza", "Just north of Pretoria"], ["Carousel Toll Plaza", "Between Hammanskraal and Bela-Bela"], ["Kranskop Toll Plaza", "Between Bela-Bela and Modimolle"], ["Nyl Toll Plaza", "Between Modimolle and Mokopane"], ["Capricorn Toll Plaza", "Between Polokwane and Makhado (Louis Trichardt)"], ["Baobab Toll Plaza", "Between Makhado and Musina"]],
     extra: ["Pretoria to Polokwane is SUBTOTAL4 for the first four plazas."],
     faq: [["How many toll gates are there between Pretoria and Polokwane?", "Four: Pumulani, Carousel, Kranskop and Nyl, SUBTOTAL4 for a car."],
-          ["How much are the tolls from Johannesburg to Beitbridge?", "TOTAL for a car one way, across six plazas."]],
-    guides: ["pretoria-polokwane", "joburg-beitbridge"] },
+          ["How much are the tolls from Johannesburg to Beitbridge?", "TOTAL for a car one way, across six plazas."]] },
   { slug: "n4-toll-fees-pretoria-to-mbombela-and-kruger", road: "N4", from: "Pretoria", to: "Komatipoort",
     h1: "N4 toll fees 2026: Pretoria to Mbombela, Kruger and the Lebombo border",
     title: "N4 toll fees 2026: Pretoria to Mbombela, Kruger and Komatipoort (R356.00)",
@@ -136,9 +166,10 @@ const TOLL_PAGES = [
     plazas: [["Diamond Hill Toll Plaza", "Between Pretoria and Bronkhorstspruit (not on the N12 route from Joburg)"], ["Middelburg Toll Plaza", "Just before the first Middelburg off-ramp"], ["Machado Toll Plaza", "Near eNtokozweni (Machadodorp)"], ["Nkomazi Toll Plaza", "Just east of Kaapmuiden, past Mbombela"]],
     extra: ["Joburg to Mbombela (Middelburg and Machado) is R210.00.", "Joburg to Malelane or Komatipoort (Middelburg, Machado and Nkomazi) is R305.00."],
     faq: [["How many toll gates are there between Pretoria and Kruger?", "Four: Diamond Hill, Middelburg, Machado and Nkomazi."],
-          ["How much are the tolls from Johannesburg to Nelspruit?", "R210.00 for a car one way, at the Middelburg and Machado plazas."]],
-    guides: ["pretoria-kruger", "joburg-mbombela", "joburg-lebombo", "joburg-panorama"] }
+          ["How much are the tolls from Johannesburg to Nelspruit?", "R210.00 for a car one way, at the Middelburg and Machado plazas."]] }
 ];
+const TOLL_LINKS = sandbox.window.HKR_TOLL_PAGES;
+for (const t of TOLL_PAGES) { if (!TOLL_LINKS[t.slug]) throw new Error("No HKR_TOLL_PAGES entry for " + t.slug); t.guides = TOLL_LINKS[t.slug].guides; }
 const tollDir = path.join(ROOT, "tolls");
 fs.rmSync(tollDir, { recursive: true, force: true });
 fs.mkdirSync(tollDir);

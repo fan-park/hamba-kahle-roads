@@ -1776,3 +1776,15 @@ window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2
     if (TOTALS[r.id] != null) r.tollTotal = rand(TOTALS[r.id]);
   }
 })();
+
+/* Toll fee pages (tolls/<slug>), the guides that use each highway, and the link text guides show. */
+window.HKR_TOLL_PAGES = {
+  "n3-toll-fees-johannesburg-to-durban": { label: "Every N3 toll gate and fee, Johannesburg to Durban",
+    guides: ["durban-joburg", "joburg-ballito", "joburg-southcoast", "joburg-mthatha", "bloem-durban", "dundee-durban", "durban-drakensberg", "joburg-clarens"] },
+  "n1-toll-fees-johannesburg-to-cape-town": { label: "Every N1 toll gate and fee, Johannesburg to Cape Town",
+    guides: ["joburg-capetown", "joburg-bloem", "joburg-gqeberha", "joburg-jbay", "joburg-eastlondon"] },
+  "n1-toll-fees-pretoria-to-polokwane-and-beitbridge": { label: "Every N1 North toll gate and fee, Pretoria to Beitbridge",
+    guides: ["pretoria-polokwane", "joburg-beitbridge"] },
+  "n4-toll-fees-pretoria-to-mbombela-and-kruger": { label: "Every N4 toll gate and fee, Pretoria to Kruger",
+    guides: ["pretoria-kruger", "joburg-mbombela", "joburg-lebombo", "joburg-panorama"] }
+};
