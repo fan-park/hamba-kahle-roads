@@ -1050,7 +1050,7 @@ function renderGuide(g, original) {
         <button class="btn ghost small" type="button" id="g-copy">Copy link</button>` : ""}
       </div>
     </div>
-    <div class="chips">
+    <div class="chips road-chips">
       ${g.roads.slice(0, 4).map(r => `<button class="chip" type="button" data-road="${esc(r)}">See ${esc(r)} reports</button>`).join("")}
     </div>
     ${g.summary ? `<p style="margin:0;max-width:70ch">${esc(g.summary)}</p>` : ""}

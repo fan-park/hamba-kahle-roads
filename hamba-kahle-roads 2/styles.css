@@ -354,3 +354,25 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .maps-row .maps-label { font-size: 13px; color: var(--muted); font-weight: 600; }
 .maps-row .chip { text-decoration: none; }
 .maps-row .note { flex-basis: 100%; margin: 0; }
+
+/* Phone fixes (6 Dec 2026) */
+.brand { min-width: 0; }
+.brand-text { white-space: normal; min-width: 0; }
+.facts { font-family: var(--body); font-variant-numeric: tabular-nums; gap: 4px 16px; }
+.maps-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.maps-row .maps-label, .maps-row .note { grid-column: 1 / -1; }
+.maps-row .chip { text-align: center; justify-content: center; }
+.toll-table .num { font-family: var(--body); }
+@media (max-width: 600px) {
+  .brand { font-size: clamp(24px, 7.4vw, 30px); gap: 10px; }
+  .brief-head { align-items: start; }
+  .brief-head .share-row .btn { padding: 8px 12px; font-size: 13px; }
+  .road-chips { display: none; }
+  .toll-table { font-size: 14px; }
+  .toll-table th, .toll-table td { padding: 8px 5px; }
+  .feedback-tab { display: none; }
+}
+/* The header grid sized itself to the longest route name in the guides dropdown, pushing the page wider than phones. */
+.mast .wrap { grid-template-columns: minmax(0, 1fr); }
+.guides select, #p-guides { max-width: 100%; min-width: 0; }
+.planner .btn { white-space: normal; }
