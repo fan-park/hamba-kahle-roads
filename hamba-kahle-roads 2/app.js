@@ -346,6 +346,30 @@ function visible() {
     (!state.near || (typeof r.lat === "number" && km(state.near, r) <= 30)));
 }
 
+/* Until drivers are reporting, the homepage leads with the busiest holiday guides instead of an empty feed. */
+const PLAN_ROUTES = [["durban-joburg", true], ["joburg-mthatha", false], ["joburg-ballito", false], ["joburg-capetown", false], ["durban-portstjohns", false], ["joburg-beitbridge", false]];
+function renderPlan(el) {
+  const rows = PLAN_ROUTES.map(([id, rev]) => {
+    const r = ROUTES.find(x => x.id === id); if (!r) return "";
+    const g = orient(r, rev);
+    return `<li><a href="${esc(guidePath(r, rev))}" data-plan="${esc(id)}" data-rev="${rev ? 1 : ""}"><b>${esc(g.title)}</b><span>${esc(Math.round(r.distanceKm).toLocaleString("en-ZA"))} km, ${esc(r.driveTime)}</span><i>${esc(r.tollTotal || "Tolls vary")}</i></a></li>`;
+  }).join("");
+  el.innerHTML = `<div class="plan"><h2>Planning a December drive?</h2>
+    <p class="note">The busiest holiday routes, with 2026 tolls and the best time to leave.</p>
+    <ul class="plan-list">${rows}</ul>
+    <div class="plan-foot"><a href="tolls/">All toll fees 2026</a><a href="#p-guides" id="plan-all">All ${ROUTES.length} route guides</a></div>
+    <p class="note">No driver reports in the last few days. Driven a road lately? <button class="linkbtn" type="button" id="check-report">Tell the next driver</button></p></div>`;
+  el.querySelectorAll("[data-plan]").forEach(a => a.onclick = e => {
+    if (e.metaKey || e.ctrlKey) return;
+    const r = ROUTES.find(x => x.id === a.dataset.plan); if (!r) return;
+    e.preventDefault(); openGuide(r, !!a.dataset.rev);
+  });
+  $("plan-all").onclick = e => { e.preventDefault(); const s = $("p-guides"); s.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => s.focus({ preventScroll: true }), 400); };
+  $("check-report").onclick = () => {
+    document.querySelector(".quick-band").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => qkRoad.focus({ preventScroll: true }), 400);
+  };
+}
 function renderCheck(list) {
   const el = $("check");
   const where = state.near ? "Within 30 km of you" : state.q ? esc(state.q) : "All roads";
@@ -355,6 +379,7 @@ function renderCheck(list) {
       <p class="note" style="color:var(--asphalt-muted)">Couldn't load driver reports just now, so we can't say what's on the road. Check your signal and try again.</p>`;
     return;
   }
+  if (!real.length && !state.q && !state.near && state.loaded) { renderPlan(el); return; }
   if (!real.length) {
     el.innerHTML = `<div><div class="eyebrow">Drive check</div><h2>${where}</h2></div>
       <p class="note" style="color:var(--asphalt-muted)">Nothing reported yet, which doesn't mean the road is clear. Driven it lately? Tell the next driver.</p>
@@ -433,6 +458,10 @@ function render() {
   const why = !state.loaded ? "Loading reports…" :
     state.reports.some(r => !r.example) ? "Nothing matches in this time window. Try a wider window or a shorter search." :
     "No reports yet. Here's what one looks like:";
+  // No real reports anywhere yet: the planning list above does the work, so skip the empty feed and example card.
+  const noneAtAll = state.loaded && !state.reports.some(r => !r.example);
+  const head = document.querySelector(".feed-head"); if (head) head.hidden = noneAtAll && !state.q && !state.near;
+  if (noneAtAll && !state.q && !state.near) { feed.innerHTML = ""; return; }
   feed.innerHTML = `<div class="empty"><p class="note" style="color:var(--ink)">${why}</p>${state.reports.some(r => !r.example) ? "" : card(EXAMPLE)}</div>`;
 }
 
@@ -1035,7 +1064,6 @@ function renderGuide(g, original) {
   briefBody.innerHTML = `
     <div class="brief-head">
       <div style="display:grid;gap:6px;min-width:0">
-        <div class="eyebrow">Route guide</div>
         <h2>${esc(g.title)}</h2>
         <div class="facts">
           ${g.route ? `<span>Route <b>${esc(g.route)}</b></span>` : ""}
