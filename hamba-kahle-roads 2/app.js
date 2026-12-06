@@ -864,6 +864,7 @@ briefBody.addEventListener("click", async e => {
   if (e.target.closest(".wa-cta a")) guideStats.act("road watch");
   else if (e.target.closest("a.wa")) guideStats.act("whatsapp");
   else if (e.target.closest("#g-copy")) guideStats.act("copy link");
+  else if (e.target.closest("[data-maps]")) guideStats.act("maps " + e.target.closest("[data-maps]").dataset.maps);
   else if (e.target.closest("[data-road]")) guideStats.act("see reports");
 });
 document.addEventListener("click", e => { if (e.target.closest("#tiles button, #f-submit")) guideStats.act("report"); });
@@ -985,6 +986,44 @@ function refreshGuideLive() {
   if (box) box.innerHTML = guideLiveHtml(live);
   if (count) count.innerHTML = guideCountText(live);
 }
+/* ---------- Hand off to a maps app ----------
+   Where a maps app might pick a different road from the guide, Google Maps gets one town from the guide as a stop
+   (e.g. Ixopo, so Joburg to Mthatha follows the R56). Apple Maps and Waze only take a destination, so a note asks drivers
+   to stick to the guide's route. Nothing is sent to us; these are plain links to the person's own app. */
+const MAPS_NAME = { kruger: "Malelane Gate, Kruger National Park", gqeberha: "Gqeberha", southcoast: "Margate", gardenroute: "Knysna",
+  mbombela: "Mbombela", beitbridge: "Beitbridge Border Post", lebombo: "Lebombo Border Post", langebaan: "Langebaan",
+  panorama: null, khayelitsha: null, eastrand: null, westrand: null, southern: null, drakensberg: null };
+const MAPS_STOPS = { "joburg-mthatha": ["Ixopo"], "joburg-gqeberha": ["Cradock"], "joburg-jbay": ["Cradock"], "joburg-eastlondon": ["Aliwal North"],
+  "bloem-durban": ["Bethlehem"], "joburg-clarens": ["Reitz"], "durban-drakensberg": ["Winterton"], "durban-underberg": ["Bulwer"],
+  "dundee-durban": ["Ladysmith"], "durban-portstjohns": ["Bizana"], "joburg-panorama": ["Belfast"] };
+function mapsEnd(key, fallback) {
+  const pt = POINTS[key] || fallback;
+  const label = key in MAPS_NAME ? MAPS_NAME[key] : placeLabel(key);
+  return { ll: pt ? `${pt[0]},${pt[1]}` : "", q: label && /^[A-Za-z' ,-]+$/.test(label) ? `${label}, South Africa` : (pt ? `${pt[0]},${pt[1]}` : "") };
+}
+function mapsHtml(g, route) {
+  const corridor = ROUTE_PATHS[route.id], path = corridor && corridor.paths && corridor.paths[0];
+  if (!path || path.length < 2) return "";
+  const rev = !!g.reverseNote, typed = k => placeKey($("p-" + k).value || "");
+  const pick = (list, typedKey) => list.includes(typedKey) ? typedKey : list[0];
+  let from = mapsEnd(pick(route.a, typed(rev ? "to" : "from")), path[0]);
+  let to = mapsEnd(pick(route.b, typed(rev ? "from" : "to")), path[path.length - 1]);
+  if (rev) [from, to] = [to, from];
+  if (!from.q || !to.q || !to.ll) return "";
+  // Stops only where a maps app might otherwise pick a different road from the guide (each stop is a pause in navigation).
+  let stops = (MAPS_STOPS[route.id] || []).map(t => t + ", South Africa");
+  if (rev) stops = stops.reverse();
+  const here = !!g.hereNote;   // driver used "Use my location": let the app start from where they are
+  const gm = "https://www.google.com/maps/dir/?api=1" + (here ? "" : "&origin=" + encodeURIComponent(from.q)) +
+    "&destination=" + encodeURIComponent(to.q) + (stops.length ? "&waypoints=" + encodeURIComponent(stops.join("|")) : "") + "&travelmode=driving";
+  const am = "https://maps.apple.com/?" + (here ? "" : "saddr=" + encodeURIComponent(from.q) + "&") + "daddr=" + encodeURIComponent(to.q) + "&dirflg=d";
+  const wz = "https://waze.com/ul?ll=" + encodeURIComponent(to.ll) + "&navigate=yes";
+  return `<div class="maps-row"><span class="maps-label">Navigate with</span>
+    <a class="chip" data-maps="google" href="${esc(gm)}" target="_blank" rel="noopener">Google Maps</a>
+    <a class="chip" data-maps="apple" href="${esc(am)}" target="_blank" rel="noopener">Apple Maps</a>
+    <a class="chip" data-maps="waze" href="${esc(wz)}" target="_blank" rel="noopener">Waze</a>
+    <p class="note">Maps apps sometimes suggest shortcuts off the main road. Stick to the route in this guide, especially at night, and check before you follow a detour.${stops.length ? ` Google Maps adds a stop at ${esc(stops.map(x => x.replace(", South Africa", "")).join(" and "))} to keep you on the guide's route.` : ""}</p></div>`;
+}
 function whenHtml(g) {
   if (!g.when || !g.when.length) return "";
   return `<div class="when"><h3>When to drive</h3><ul>${g.when.map(w => `<li>${esc(w)}</li>`).join("")}</ul><p class="note">Typical patterns, not guarantees. Check official sources before you go.</p></div>`;
@@ -1015,6 +1054,7 @@ function renderGuide(g, original) {
       ${g.roads.slice(0, 4).map(r => `<button class="chip" type="button" data-road="${esc(r)}">See ${esc(r)} reports</button>`).join("")}
     </div>
     ${g.summary ? `<p style="margin:0;max-width:70ch">${esc(g.summary)}</p>` : ""}
+    ${original.id ? mapsHtml(g, original) : ""}
     ${g.reverseNote ? `<p class="note reverse-note">${esc(g.reverseNote)}</p>` : ""}
     ${g.hereNote ? `<p class="here-note">${esc(g.hereNote)}</p>` : ""}
     ${original.id ? voteHtml("top") : ""}

@@ -348,3 +348,9 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .toll-table th { font-size: 13px; color: var(--muted); font-weight: 600; }
 .toll-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .toll-guides { display: grid; gap: 6px; padding-left: 18px; }
+
+/* Navigate-with row on guides */
+.maps-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.maps-row .maps-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.maps-row .chip { text-decoration: none; }
+.maps-row .note { flex-basis: 100%; margin: 0; }
