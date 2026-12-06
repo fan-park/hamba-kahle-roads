@@ -36,9 +36,9 @@ function guideHtml(g) {
 /* Search listing test (started 30 Nov 2026): these pages get short, number-first titles and
    descriptions; every other page keeps the old style as a comparison. Compare click rates in
    Search Console after 2 weeks, then roll out or remove. */
-const NUMBERS_FIRST = new Set(["durban-to-johannesburg", "johannesburg-to-durban", "pretoria-to-johannesburg",
-  "johannesburg-to-cape-town", "cape-town-to-johannesburg", "durban-to-ballito", "pretoria-to-kruger-malelane",
-  "umhlanga-to-durban-cbd", "dundee-to-durban", "mbombela-nelspruit-to-johannesburg"]);
+const NUMBERS_FIRST = new Set(["mbombela-nelspruit-to-johannesburg", "cape-town-to-johannesburg"]);
+/* 6 Dec 2026: Search Console showed 8 of the 10 test pages dropping (e.g. Durban to Johannesburg 10 -> 22,
+   Johannesburg to Durban 13 -> 38), so they were reverted to the old style. These two improved and stay. */
 const shortTime = t => String(t).replace(/minutes/g, "min").replace(/hours?/g, "hrs").replace(/ to /g, "–").replace(/^About /, "about ");
 function tollList(g) {
   const rand = x => Number(String(x).replace(/[^0-9.]/g, "")) || 0, total = rand(g.tollTotal);
