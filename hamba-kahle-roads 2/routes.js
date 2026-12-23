@@ -1227,26 +1227,43 @@ window.HKR_ROUTES = [
     "In December, expect long queues at the border. Fill up, buy food and water, and charge your phone in Musina first.",
     "Plan to arrive in daylight. The last stretch and the border area are not where you want to be stuck at night."
   ],
+  back: {
+    route: "N1 via Musina, Makhado, Polokwane and Pretoria",
+    summary: "The N1 south all the way: first the busiest land border in the region, then a mountain range with two tunnels, and six toll plazas between Musina and Pretoria.",
+    before: [
+      "Have a card or cash ready for six toll plazas between Musina and Pretoria.",
+      "Have your passport, the car's registration papers, and a letter from the bank or owner if the car isn't fully yours.",
+      "In early January, expect long queues at the border. Fill up, buy food and water, and charge your phone before you join the queue.",
+      "Cross early in the day. The border area and the stretch to Makhado are not where you want to be stuck at night."
+    ]
+  },
   legs: [
     { name: "Johannesburg to Polokwane", items: [
-      { kind: "lane", title: "N1 through Pretoria", detail: "From Joburg, stay on the N1 past Midrand and Centurion. North of Pretoria the road becomes the toll route to Polokwane." },
+      { kind: "lane", title: "N1 through Pretoria", detail: "From Joburg, stay on the N1 past Midrand and Centurion. North of Pretoria the road becomes the toll route to Polokwane.",
+        back: { detail: "After Pumulani, stay on the N1 past Pretoria, Centurion and Midrand into Joburg. There are no more toll plazas." } },
       { kind: "toll", title: "Pumulani Toll Plaza", detail: "Just north of Pretoria." },
       { kind: "toll", title: "Carousel Toll Plaza", detail: "Between Hammanskraal and Bela-Bela." },
       { kind: "toll", title: "Kranskop Toll Plaza", detail: "Between Bela-Bela and Modimolle." },
-      { kind: "hazard", title: "Freeway ends at Modimolle", detail: "After Modimolle the N1 is mostly single carriageway with passing lanes. Wait for them rather than overtaking on a rise." },
+      { kind: "hazard", title: "Freeway ends at Modimolle", detail: "After Modimolle the N1 is mostly single carriageway with passing lanes. Wait for them rather than overtaking on a rise.",
+        back: { title: "Freeway starts at Modimolle", detail: "Until Modimolle the N1 is mostly single carriageway with passing lanes. Wait for them rather than overtaking on a rise." } },
       { kind: "toll", title: "Nyl Toll Plaza", detail: "Between Modimolle and Mokopane." },
-      { kind: "lane", title: "Polokwane eastern bypass", detail: "Stay on the bypass unless you're stopping in town. It's the last big city for shops and banks." }
+      { kind: "lane", title: "Polokwane eastern bypass", detail: "Stay on the bypass unless you're stopping in town. It's the last big city for shops and banks.",
+        back: { detail: "Stay on the bypass unless you're stopping in town. It's the biggest city for shops and banks before Pretoria." } }
     ]},
     { name: "Polokwane to Makhado", items: [
       { kind: "toll", title: "Capricorn Toll Plaza", detail: "Between Polokwane and Makhado (Louis Trichardt)." },
       { kind: "safety", title: "Animals and pedestrians", detail: "Rural stretches with people walking along the road and livestock on the verge. Slow down at dusk." },
-      { kind: "fuel", title: "Makhado (Louis Trichardt)", detail: "Fuel and food before the climb over the Soutpansberg." }
+      { kind: "fuel", title: "Makhado (Louis Trichardt)", detail: "Fuel and food before the climb over the Soutpansberg.",
+        back: { detail: "Fuel and food after the Soutpansberg, before the stretch to Polokwane." } }
     ]},
     { name: "Makhado to Beitbridge", items: [
-      { kind: "hazard", title: "Soutpansberg and its tunnels", detail: "North of Makhado the N1 climbs through the mountains and two short tunnels. Lights on, no overtaking, and watch for slow trucks." },
+      { kind: "hazard", title: "Soutpansberg and its tunnels", detail: "North of Makhado the N1 climbs through the mountains and two short tunnels. Lights on, no overtaking, and watch for slow trucks.",
+        back: { detail: "Before Makhado the N1 winds through the mountains and two short tunnels. Lights on, no overtaking, and watch for slow trucks." } },
       { kind: "toll", title: "Baobab Toll Plaza", detail: "Between Makhado and Musina." },
-      { kind: "fuel", title: "Musina", detail: "The last town before the border: fill up, buy water and food, and draw cash." },
-      { kind: "hazard", title: "Truck queues before the border", detail: "Trucks often queue for kilometres on the N1 between Musina and the border. Stay in the lane for light vehicles and follow the officials' directions." },
+      { kind: "fuel", title: "Musina", detail: "The last town before the border: fill up, buy water and food, and draw cash.",
+        back: { detail: "The first town after the border: fill up, buy water and food, and draw cash. The N1 goes around the town, so turn off if you need to stop." } },
+      { kind: "hazard", title: "Truck queues before the border", detail: "Trucks often queue for kilometres on the N1 between Musina and the border. Stay in the lane for light vehicles and follow the officials' directions.",
+        back: { title: "Truck queues after the border", detail: "Trucks heading for Zimbabwe often queue for kilometres on the other side of the N1 between the border and Musina. Slow down and watch for people walking along the queue." } },
       { kind: "safety", title: "At the border", detail: "Keep valuables out of sight, lock the car, and only deal with officials in uniform. Ignore people offering to 'help' you jump the queue." }
     ]}
   ]
@@ -1496,25 +1513,44 @@ window.HKR_ROUTES = [
     "Refuel at Colesberg and again at Middelburg or Cradock.",
     "Carry water and snacks; services are far apart."
   ],
+  back: {
+    route: "N2 east past Gqeberha, N10 and N9 via Nxuba (Cradock) to Colesberg, then the N1",
+    summary: "A very long day, or better two: the N2 past Gqeberha, single-lane Karoo roads up through Nxuba (Cradock) to Colesberg, then the N1 through the Free State to Joburg.",
+    before: [
+      "Have a card or cash ready for Verkeerdevlei, Vaal and Grasmere toll plazas. All three are on the N1 between Bloemfontein and Joburg; there are none before that.",
+      "Think about splitting it over two days, with a night in Cradock or Colesberg.",
+      "Refuel at Cradock or Middelburg, and again at Colesberg.",
+      "Carry water and snacks; services are far apart."
+    ]
+  },
   legs: [
     { name: "Johannesburg to Bloemfontein", items: [
-      { kind: "toll", title: "Three N1 toll plazas", detail: "Grasmere (south of Joburg), Vaal (near Parys) and Verkeerdevlei (near Brandfort)." },
-      { kind: "fuel", title: "Kroonstad", detail: "Main fuel stop on the way to Bloemfontein." }
+      { kind: "toll", title: "Three N1 toll plazas", detail: "Grasmere (south of Joburg), Vaal (near Parys) and Verkeerdevlei (near Brandfort).",
+        back: { detail: "Verkeerdevlei (near Brandfort) comes first, before Kroonstad. Then Vaal (near Parys) and Grasmere (south of Joburg)." } },
+      { kind: "fuel", title: "Kroonstad", detail: "Main fuel stop on the way to Bloemfontein.",
+        back: { detail: "Main fuel stop between Bloemfontein and Joburg." } }
     ]},
     { name: "Bloemfontein to Middelburg", items: [
-      { kind: "fuel", title: "Colesberg", detail: "Fill up here before turning onto the N9." },
-      { kind: "lane", title: "N9 turn-off", detail: "The N9 leaves the N1 just southwest of Colesberg. Follow the signs for Middelburg." },
+      { kind: "fuel", title: "Colesberg", detail: "Fill up here before turning onto the N9.",
+        back: { detail: "Fill up here before the N1 stretch to Bloemfontein." } },
+      { kind: "lane", title: "N9 turn-off", detail: "The N9 leaves the N1 just southwest of Colesberg. Follow the signs for Middelburg.",
+        back: { title: "N9 to the N1", detail: "After Middelburg, stay on the N9 through Noupoort; the N10 splits off towards De Aar. The N9 ends at the N1 just southwest of Colesberg. Take the N1 north towards Bloemfontein." } },
       { kind: "hazard", title: "Single-lane Karoo roads", detail: "The N9 and N10 carry trucks on single carriageway. Overtake only with a long, clear view." }
     ]},
     { name: "Middelburg to Gqeberha", items: [
-      { kind: "fuel", title: "Nxuba (Cradock)", detail: "Last big town for fuel and food before the coast." },
-      { kind: "hazard", title: "Daggaboers Nek and Olifantskop Pass", detail: "Two passes south of Cradock. Winding with slow trucks; take them in daylight." },
-      { kind: "lane", title: "Where the N10 meets the N2", detail: "Turn west onto the N2 towards Gqeberha." }
+      { kind: "fuel", title: "Nxuba (Cradock)", detail: "Last big town for fuel and food before the coast.",
+        back: { detail: "The main town for fuel and food between Gqeberha and Colesberg." } },
+      { kind: "hazard", title: "Daggaboers Nek and Olifantskop Pass", detail: "Two passes south of Cradock. Winding with slow trucks; take them in daylight.",
+        back: { title: "Olifantskop Pass and Daggaboers Nek", detail: "Two passes before Cradock, Olifantskop first. Winding with slow trucks; take them in daylight." } },
+      { kind: "lane", title: "Where the N10 meets the N2", detail: "Turn west onto the N2 towards Gqeberha.",
+        back: { title: "N10 turn-off", detail: "About 45 km past Gqeberha, leave the N2 for the N10 north towards Paterson and Cradock." } }
     ]},
     { name: "Gqeberha to Jeffreys Bay", items: [
       { kind: "hazard", title: "Gqeberha peaks", detail: "The N2 through Gqeberha is busy at weekday peaks, roughly 07:00 to 08:30 and 16:00 to 17:30." },
-      { kind: "fuel", title: "Last big stop", detail: "Gqeberha has plenty of fuel and food before the last stretch to J-Bay." },
-      { kind: "lane", title: "Jeffreys Bay turn-off", detail: "Stay on the N2 west towards Humansdorp. The Jeffreys Bay turn-offs come before Humansdorp." }
+      { kind: "fuel", title: "Last big stop", detail: "Gqeberha has plenty of fuel and food before the last stretch to J-Bay.",
+        back: { title: "Fill up in Gqeberha", detail: "Plenty of fuel and food here. It's the last city before Bloemfontein." } },
+      { kind: "lane", title: "Jeffreys Bay turn-off", detail: "Stay on the N2 west towards Humansdorp. The Jeffreys Bay turn-offs come before Humansdorp.",
+        back: { title: "Getting onto the N2", detail: "Take the N2 east towards Gqeberha, not west towards Humansdorp." } }
     ]}
   ]
 },
@@ -1737,7 +1773,15 @@ window.HKR_ROUTE_PATHS = (() => {
     "durban-coffeebay": ["Drive in daylight only: livestock, potholes and few streetlights after Kokstad.", "Leave Durban by 06:00 so you reach the coast with daylight to spare.", "Allow extra time through Mthatha, especially at month-end and on Friday afternoons.", "December: very busy into the Eastern Cape before Christmas, and back towards KZN and Gauteng in early January."],
     "bloem-durban": ["Leave early so the two-lane farm roads to Harrismith, and Van Reenen's Pass, are in daylight.", VANREENEN, "Friday afternoons and long weekends bring queues at the Tugela, Mooi and Mariannhill toll plazas.", dec("the coast", "the Free State and Gauteng")]
   };
-  for (const r of window.HKR_ROUTES) if (W[r.id]) r.when = W[r.id];
+  /* The same tips for the return trip, for guides with their own return wording (see "back" in the guides). */
+  const W_BACK = {
+    "joburg-beitbridge": ["Get through the border early in the morning, so you do the drive to Joburg in daylight.", "The border is busiest coming back into South Africa from about 2 to 6 January. Allow extra hours for the queue.", "Do the tunnels and the stretch north of Makhado in daylight.", "Sunday afternoons in early January are busiest heading back to Gauteng, especially at the toll plazas between Mokopane and Pretoria."],
+    "joburg-jbay": ["Leave by 04:00 or 05:00, or split the drive over two days: you want the single-lane Karoo roads in daylight.", "Avoid the N10 and N9 at night: animals on the road, few lights and long gaps between towns.", "The drive back to Gauteng is busiest from 2 to 10 January.", "J-Bay itself is busiest from mid-December to New Year, so allow extra time to get out to the N2."]
+  };
+  for (const r of window.HKR_ROUTES) {
+    if (W[r.id]) r.when = W[r.id];
+    if (W_BACK[r.id]) r.back.when = W_BACK[r.id];
+  }
 })();
 
 /* Toll fees for a normal car (Class 1), from SANRAL's tariff list that took effect on 1 March 2026.

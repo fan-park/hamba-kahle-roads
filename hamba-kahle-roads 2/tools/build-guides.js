@@ -18,8 +18,9 @@ const swap = n => { const m = n.match(/^(.*) to (.*)$/); if (!m) return n; const
 const KINDS = { hazard: "Hazard", safety: "Safety", roadworks: "Roadworks", weather: "Weather", lane: "Lane advice", toll: "Toll", fuel: "Fuel & stops", tip: "Tip" };
 function orient(r, rev) {
   if (!rev) return r;
-  return { ...r, title: swap(r.title), reverseNote: "This guide was written for " + r.title + ". The same roads apply on your trip, but read exits, merges and lane tips the other way round.",
-    legs: r.legs.slice().reverse().map(l => ({ name: swap(l.name), items: l.items.slice().reverse() })) };
+  // Guides with their own return wording (r.back, and item.back on single lines) use it here. Same rule in app.js.
+  return { ...r, ...r.back, title: swap(r.title), reverseNote: r.back ? "" : "This guide was written for " + r.title + ". The same roads apply on your trip, but read exits, merges and lane tips the other way round.",
+    legs: r.legs.slice().reverse().map(l => ({ name: swap(l.name), items: l.items.slice().reverse().map(it => ({ ...it, ...it.back })) })) };
 }
 const item = it => `<div class="item k-${esc(it.kind)}"><div class="item-top"><span class="item-title">${esc(it.title)}</span><span class="pill">${esc(KINDS[it.kind] || "Note")}</span>${it.fee ? `<span class="pill fee">${esc(it.fee)}</span>` : ""}<span class="src src-general">Road know-how</span></div>${it.detail ? `<p>${esc(it.detail)}</p>` : ""}</div>`;
 
@@ -103,7 +104,8 @@ function pageTitle(g, r) {
 }
 function pageDesc(g, r) {
   if (r && NUMBERS_FIRST.has(slug(g.title))) return numbersDesc(g, r);
-  const d = `${g.title}: ${g.summary} About ${g.distanceKm} km, ${g.driveTime}${g.tollTotal ? `, ${g.tollTotal} in tolls for a car (2026)` : ""}. Tolls, risky stretches, best lanes, fuel stops and recent driver reports.`;
+  // r.summary, not g.summary: return pages with their own wording keep the search description they've always had.
+  const d = `${g.title}: ${r.summary} About ${g.distanceKm} km, ${g.driveTime}${g.tollTotal ? `, ${g.tollTotal} in tolls for a car (2026)` : ""}. Tolls, risky stretches, best lanes, fuel stops and recent driver reports.`;
   return d.length > 300 ? d.slice(0, 297) + "…" : d;
 }
 
