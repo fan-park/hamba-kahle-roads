@@ -605,10 +605,11 @@ function swapLegName(name) {
 }
 function orient(route, reversed) {
   if (!reversed) return route;
-  return { ...route, title: swapLegName(route.title),
-    // Guides are written one way; say so, so exits and lane tips aren't taken literally on the return trip.
-    reverseNote: "This guide was written for " + route.title + ". The same roads apply on your trip, but read exits, merges and lane tips the other way round.",
-    legs: route.legs.slice().reverse().map(l => ({ name: swapLegName(l.name), items: l.items.slice().reverse() })) };
+  // Guides with their own return wording (route.back, and item.back on single lines) use it here. Same rule in tools/build-guides.js.
+  return { ...route, ...route.back, reversed: true, title: swapLegName(route.title),
+    // The rest are written one way; say so, so exits and lane tips aren't taken literally on the return trip.
+    reverseNote: route.back ? "" : "This guide was written for " + route.title + ". The same roads apply on your trip, but read exits, merges and lane tips the other way round.",
+    legs: route.legs.slice().reverse().map(l => ({ name: swapLegName(l.name), items: l.items.slice().reverse().map(it => ({ ...it, ...it.back })) })) };
 }
 
 /* Distance in km from a point to a polyline of [lat, lng] waypoints (flat-earth approximation, fine at these scales). */
@@ -1034,7 +1035,7 @@ function mapsEnd(key, fallback) {
 function mapsHtml(g, route) {
   const corridor = ROUTE_PATHS[route.id], path = corridor && corridor.paths && corridor.paths[0];
   if (!path || path.length < 2) return "";
-  const rev = !!g.reverseNote, typed = k => placeKey($("p-" + k).value || "");
+  const rev = !!g.reversed, typed = k => placeKey($("p-" + k).value || "");
   const pick = (list, typedKey) => list.includes(typedKey) ? typedKey : list[0];
   let from = mapsEnd(pick(route.a, typed(rev ? "to" : "from")), path[0]);
   let to = mapsEnd(pick(route.b, typed(rev ? "from" : "to")), path[path.length - 1]);

@@ -83,6 +83,8 @@ Open `routes.js`. Each guide has:
 
 Write each guide in one direction only; the site reverses it automatically for the return trip. Word items so they make sense both ways ("steep pass between X and Y" rather than "climb into Y").
 
+Where a line can't work both ways, give it return wording. On an item, add `back: { title, detail }` (either or both). On the guide itself, add `back: { route, summary, before }`, and put its "When to drive" tips in `W_BACK` at the bottom of `routes.js`. A guide with its own `back` no longer shows the "read it the other way round" note, so check every line. See `joburg-jbay` and `joburg-beitbridge`.
+
 **After any change to `routes.js` or `index.html`, run `node tools/build-guides.js`** (or `npm run guides`) and commit the result. It writes one page per guide and direction into `guides/` (for example `/guides/durban-to-johannesburg`) and updates `sitemap.xml`. These pages are how Google finds each guide: each is the same one-page site, opened at that guide, with its own title and description. Don't edit the files in `guides/` by hand.
 
 **Keep the guides up to date.** They were checked in October 2026 against public sources, but toll plazas, road layouts and closures change. Review them every few months, and when drivers report something that's become permanent, add it to the guide.
