@@ -30,7 +30,7 @@ window.HKR_PLACES = {
   tableview:   ["table view", "blouberg", "bloubergstrand", "milnerton", "parklands", "sunningdale", "big bay", "melkbosstrand", "west beach"],
   bloem:       ["bloemfontein", "bloem", "mangaung"],
   polokwane:   ["polokwane", "pietersburg", "mokopane"],
-  kruger:      ["kruger", "kruger park", "kruger national park", "malelane", "malalane", "hazyview", "skukuza", "marloth park", "crocodile bridge"],
+  kruger:      ["kruger", "kruger park", "kruger national park", "malelane", "malalane", "marloth park", "crocodile bridge"],
   panorama:    ["dullstroom", "graskop", "sabie", "panorama route", "lydenburg", "mashishing", "pilgrim's rest", "pilgrims rest", "blyde river canyon", "god's window"],
   suncity:     ["sun city", "pilanesberg", "rustenburg", "hartbeespoort", "harties"],
   gqeberha:    ["gqeberha", "port elizabeth", "pe", "nelson mandela bay", "kariega", "uitenhage"],
@@ -38,7 +38,7 @@ window.HKR_PLACES = {
   ballito:     ["ballito", "salt rock", "umhlali", "north coast", "kwadukuza", "stanger", "zimbali", "king shaka airport", "king shaka"],
   southcoast:  ["margate", "south coast", "port shepstone", "shelly beach", "scottburgh", "uvongo", "ramsgate", "southbroom", "hibberdene", "umkomaas", "amanzimtoti"],
   eastlondon:  ["east london", "el", "buffalo city", "gonubie"],
-  gardenroute: ["garden route", "knysna", "george", "wilderness", "plettenberg bay", "plett", "sedgefield"],
+  gardenroute: ["garden route", "knysna", "wilderness", "plettenberg bay", "plett", "sedgefield"],
   hermanus:    ["hermanus", "overberg", "kleinmond", "stanford", "gansbaai"],
   durbanville: ["durbanville", "durbanville hills", "durbanville wine valley", "durbanville winelands", "loch lynne", "lochlynne", "loch lynne wine estate", "loch lynne estate", "diemersdal", "meerendal", "nitida", "de grendel", "hillcrest estate", "altydgedacht", "bloemendal", "d'aria"],
   mbombela:    ["mbombela", "nelspruit", "white river", "kmia", "kruger mpumalanga airport"],
@@ -58,7 +58,15 @@ window.HKR_PLACES = {
   jbay:        ["jeffreys bay", "jeffrey's bay", "j-bay", "jbay", "humansdorp", "st francis bay", "cape st francis"],
   coffeebay:   ["coffee bay", "hole in the wall", "mdumbi", "mqanduli"],
   portstjohns: ["port st johns", "port saint johns", "port st. johns", "psj", "lusikisiki", "second beach", "wild coast", "mzimvubu"],
-  stlucia:     ["st lucia", "saint lucia", "st. lucia", "mtubatuba", "isimangaliso", "cape vidal", "hluhluwe", "elephant coast"]
+  stlucia:     ["st lucia", "saint lucia", "st. lucia", "mtubatuba", "isimangaliso", "cape vidal", "elephant coast"],
+  george:      ["george", "george airport", "herolds bay", "victoria bay"],
+  hazyview:    ["hazyview", "skukuza", "phabeni", "phabeni gate", "paul kruger gate", "numbi", "numbi gate", "kiepersol"],
+  hoedspruit:  ["hoedspruit", "orpen", "orpen gate", "timbavati", "klaserie", "balule", "maruleng"],
+  sodwana:     ["sodwana bay", "sodwana", "mbazwana"],
+  hipark:      ["hluhluwe", "hluhluwe-imfolozi", "hluhluwe imfolozi", "hluhluwe-umfolozi", "hluhluwe umfolozi", "hluhluwe game reserve", "imfolozi", "umfolozi", "hilltop camp", "mpila", "nyalazi gate", "memorial gate"],
+  eswatini:    ["eswatini", "swaziland", "oshoek", "oshoek border", "ngwenya", "eswatini border", "swaziland border", "mbabane", "manzini", "ezulwini"],
+  upington:    ["upington", "kakamas", "keimoes", "augrabies", "augrabies falls", "kgalagadi", "kathu", "kuruman"],
+  springbok:   ["springbok", "namaqualand", "vioolsdrif", "namibia border", "kamieskroon", "garies", "vanrhynsdorp", "clanwilliam", "citrusdal", "cederberg"]
 };
 
 /* Suburbs and areas inside a bigger city. A trip from a suburb uses the city's guide
@@ -80,7 +88,8 @@ window.HKR_PLACE_LABELS = {
   bloem: "Bloemfontein", polokwane: "Polokwane", kruger: "Kruger Park (Malelane)", panorama: "Dullstroom & Graskop", suncity: "Sun City",
   gqeberha: "Gqeberha (Port Elizabeth)", drakensberg: "Drakensberg", ballito: "Ballito", southcoast: "South Coast (Margate)",
   eastlondon: "East London", gardenroute: "Garden Route (Knysna)", hermanus: "Hermanus", stellenbosch: "Stellenbosch", durbanville: "Durbanville Winelands", mbombela: "Mbombela (Nelspruit)", portedward: "Port Edward", mosselbay: "Mossel Bay", clarens: "Clarens", beitbridge: "Beitbridge (Zimbabwe border)", mthatha: "Mthatha", kimberley: "Kimberley", richardsbay: "Richards Bay", lebombo: "Komatipoort (Lebombo border)", underberg: "Underberg", langebaan: "Langebaan (West Coast)",
-  dundee: "Dundee", nqutu: "Nqutu", stlucia: "St Lucia", portstjohns: "Port St Johns", jbay: "Jeffreys Bay", coffeebay: "Coffee Bay"
+  dundee: "Dundee", nqutu: "Nqutu", stlucia: "St Lucia", portstjohns: "Port St Johns", jbay: "Jeffreys Bay", coffeebay: "Coffee Bay",
+  george: "George", hazyview: "Hazyview", hoedspruit: "Hoedspruit", sodwana: "Sodwana Bay", hipark: "Hluhluwe-iMfolozi Park", eswatini: "Eswatini (Oshoek border)", upington: "Upington", springbok: "Springbok"
 };
 
 window.HKR_ROUTES = [
@@ -499,7 +508,7 @@ window.HKR_ROUTES = [
   ]
 },
 /* 16 */ {
-  id: "capetown-gardenroute", a: ["capetown"], b: ["gardenroute"],
+  id: "capetown-gardenroute", a: ["capetown"], b: ["gardenroute", "george"],
   title: "Cape Town to Knysna (Garden Route)", route: "N2 via Swellendam, Mossel Bay and George", distanceKm: 490, driveTime: "5½–6 hours",
   roads: ["N2"], places: ["Somerset West", "Sir Lowry's Pass", "Caledon", "Swellendam", "Riversdale", "Mossel Bay", "George", "Wilderness", "Sedgefield", "Knysna"],
   summary: "No tolls, one big mountain pass, and holiday traffic in the Garden Route towns.",
@@ -972,7 +981,7 @@ window.HKR_ROUTES = [
   ]
 },
 /* 36 */ {
-  id: "durban-stlucia", a: ["durban"], b: ["stlucia"],
+  id: "durban-stlucia", a: ["durban"], b: ["stlucia", "hipark"],
   title: "Durban to St Lucia", route: "N2 north via Ballito and Empangeni, then the R618 from Mtubatuba", distanceKm: 250, driveTime: "2½–3 hours",
   roads: ["N2", "R618"], places: ["Umhlanga", "King Shaka", "Tongaat", "oThongathi", "Ballito", "KwaDukuza", "Stanger", "Gingindlovu", "Mtunzini", "Empangeni", "Richards Bay", "Mtubatuba", "St Lucia"],
   summary: "The N2 North Coast toll road, then sugar-cane country and a short run to the estuary.",
@@ -1583,6 +1592,366 @@ window.HKR_ROUTES = [
       { kind: "tip", title: "Arrive in daylight", detail: "Coffee Bay's roads are unlit, and some places to stay are up steep gravel tracks." }
     ]}
   ]
+},
+/* ---------- Added for January 2027. Their return wording is in the "New guides" group further down. ---------- */
+/* 55 */ {
+  id: "joburg-george", a: ["joburg", "pretoria"], b: ["george", "gardenroute", "mosselbay"],
+  title: "Johannesburg to George (Garden Route)", route: "N1 to Colesberg, then the N9 via Graaff-Reinet, Willowmore and Uniondale", distanceKm: 1160, driveTime: "12½–13½ hours",
+  roads: ["N1", "N9", "N12"], places: ["Grasmere", "Parys", "Kroonstad", "Winburg", "Bloemfontein", "Colesberg", "Noupoort", "Middelburg", "Graaff-Reinet", "Aberdeen", "Willowmore", "Uniondale", "Outeniqua Pass", "George"],
+  summary: "The N1 through the Free State, then the quiet N9 across the Karoo and over the Outeniqua Mountains into the Garden Route. Best split over two days.",
+  before: [
+    "Have a card or cash ready for Grasmere, Vaal and Verkeerdevlei toll plazas. There are no tolls after Bloemfontein.",
+    "Think about splitting it over two days, with a night in Colesberg or Graaff-Reinet.",
+    "Refuel at Colesberg and Graaff-Reinet. The Karoo towns after that are small and far apart.",
+    "In winter, check for snow on the N9 before you leave. It can close Lootsberg Pass."
+  ],
+  legs: [
+    { name: "Johannesburg to Bloemfontein", items: [
+      { kind: "toll", title: "Three N1 toll plazas", detail: "Grasmere (south of Joburg), Vaal (near Parys) and Verkeerdevlei (near Brandfort)." },
+      { kind: "fuel", title: "Kroonstad", detail: "Main fuel stop on the way to Bloemfontein." },
+      { kind: "lane", title: "Bloemfontein western bypass", detail: "The N1 skirts the city to the west. Stay on the N1 unless you're stopping in town." }
+    ]},
+    { name: "Bloemfontein to Graaff-Reinet", items: [
+      { kind: "fuel", title: "Colesberg", detail: "Fill up here before you turn onto the N9. It's also the usual overnight stop." },
+      { kind: "lane", title: "N9 turn-off", detail: "The N9 leaves the N1 just southwest of Colesberg. Follow the signs for Noupoort and Middelburg." },
+      { kind: "lane", title: "Past Middelburg", detail: "The N9 and N10 share the road around Middelburg, then split. Follow the N9 signs for Graaff-Reinet, not the N10 to Cradock." },
+      { kind: "weather", title: "Lootsberg Pass", detail: "High mountain pass between Middelburg and Graaff-Reinet. Mist is common, and snow and ice can close it in winter." },
+      { kind: "safety", title: "Buck on the road at night", detail: "Kudu and smaller buck cross the N9, and there are no lights. Be off it before sunset if you can." }
+    ]},
+    { name: "Graaff-Reinet to Uniondale", items: [
+      { kind: "fuel", title: "Graaff-Reinet", detail: "The biggest town on the N9, with fuel, food and places to stay. The N9 goes through the middle of town, so slow down. Some maps show its new name, Robert Sobukwe Town." },
+      { kind: "hazard", title: "Aberdeen to Willowmore", detail: "Long, empty and very straight. Fatigue is the main risk; stop if you feel drowsy." },
+      { kind: "fuel", title: "Willowmore and Uniondale", detail: "Small towns with fuel, but don't count on everything being open late or on Sundays." }
+    ]},
+    { name: "Uniondale to George", items: [
+      { kind: "hazard", title: "Potjiesberg Pass", detail: "Winding pass just west of Uniondale. Take the bends slowly." },
+      { kind: "lane", title: "Where the N9 meets the N12", detail: "Just before the Outeniqua Pass, turn left onto the N12 for George. Right goes to Oudtshoorn." },
+      { kind: "hazard", title: "Outeniqua Pass", detail: "Steep, winding descent into George with trucks and frequent mist. Use a low gear and pull off only at the viewpoints." },
+      { kind: "tip", title: "Going on from George", detail: "The N2 runs west to Mossel Bay and east to Wilderness, Knysna and Plettenberg Bay. Knysna's main road is slow in the holidays." }
+    ]}
+  ]
+},
+/* 56 */ {
+  id: "joburg-hazyview", a: ["joburg", "pretoria"], b: ["hazyview"],
+  title: "Johannesburg to Hazyview (Kruger)", route: "N12 and N4 to Mbombela, then the R40 through White River", distanceKm: 400, driveTime: "4½–5½ hours",
+  roads: ["N12", "N4", "R40", "R536"], places: ["eMalahleni", "Witbank", "Middelburg", "Belfast", "Machadodorp", "eNtokozweni", "Schoemanskloof", "Mbombela", "Nelspruit", "White River", "Hazyview", "Skukuza"],
+  summary: "The N4 down into the Lowveld, then the R40 through White River to Hazyview, close to the Phabeni and Paul Kruger gates.",
+  before: [
+    "Have a card or cash ready for two toll plazas: Middelburg and Machado.",
+    "Check Kruger's gate times for your month and aim to be there well before closing. Phabeni Gate lets nobody in late.",
+    "Fill up in Mbombela, White River or Hazyview.",
+    "Take ID for everyone in the car for the park gate."
+  ],
+  legs: [
+    { name: "Johannesburg to eMalahleni", items: [
+      { kind: "lane", title: "N12 out of Joburg", detail: "Head east on the N12 past the East Rand. It joins the N4 at eMalahleni (Witbank)." },
+      { kind: "hazard", title: "Coal trucks", detail: "Slow, heavy trucks around Ogies and eMalahleni. Watch for potholes in the left lane." }
+    ]},
+    { name: "eMalahleni to Mbombela", items: [
+      { kind: "toll", title: "Middelburg Toll Plaza", detail: "Mainline plaza just before the first Middelburg off-ramp." },
+      { kind: "weather", title: "Highveld mist around Belfast", detail: "Mist can come down quickly around Belfast (eMakhazeni). Lights on, slow down and leave a big gap." },
+      { kind: "toll", title: "Machado Toll Plaza", detail: "Mainline plaza near eNtokozweni (Machadodorp)." },
+      { kind: "tip", title: "Two ways down", detail: "After the Machado plaza the N4 splits. Schoemanskloof is usually quicker and quieter; the Elands River valley goes via Waterval Boven. They meet again near Montrose." }
+    ]},
+    { name: "Mbombela to Hazyview", items: [
+      { kind: "lane", title: "Onto the R40", detail: "Leave the N4 at Mbombela for the R40 north to White River, then carry on through town to Hazyview." },
+      { kind: "hazard", title: "R40 to Hazyview", detail: "Hilly road through plantations and villages, with timber trucks, taxis and people walking. Overtake only where you can see far ahead." },
+      { kind: "safety", title: "Stay on the R40", detail: "Maps may suggest the R538 past Numbi Gate. That road has a history of robberies, so stick to the R40, and use the Numbi road in daylight only." },
+      { kind: "tip", title: "Which Kruger gate?", detail: "From Hazyview, take the R536 east. Phabeni Gate is the closest; Paul Kruger Gate is further along the same road and closest to Skukuza." }
+    ]}
+  ]
+},
+/* 57 */ {
+  id: "joburg-hoedspruit", a: ["joburg", "pretoria"], b: ["hoedspruit"],
+  title: "Johannesburg to Hoedspruit", route: "N12 and N4 to Belfast, then Dullstroom, Mashishing and the Abel Erasmus Pass", distanceKm: 450, driveTime: "About 6 hours",
+  roads: ["N12", "N4", "R540", "R36", "R527"], places: ["eMalahleni", "Middelburg", "Belfast", "eMakhazeni", "Dullstroom", "Lydenburg", "Mashishing", "Ohrigstad", "Abel Erasmus", "Strijdom Tunnel", "Hoedspruit"],
+  summary: "Highveld freeway to Belfast, mountain roads through Dullstroom and Mashishing, then down the Abel Erasmus Pass into the bushveld.",
+  before: [
+    "Have a card or cash ready for the Middelburg toll plaza. Coming from Pretoria, add Diamond Hill.",
+    "Leave early enough to do the pass and the bushveld roads in daylight.",
+    "Fill up in Dullstroom or Mashishing; there's little fuel between Ohrigstad and Hoedspruit.",
+    "Staying in a reserve? Check its gate times: most don't let you in after dark."
+  ],
+  legs: [
+    { name: "Johannesburg to Belfast", items: [
+      { kind: "lane", title: "N12 out of Joburg", detail: "Head east on the N12 past the East Rand. It joins the N4 at eMalahleni (Witbank)." },
+      { kind: "toll", title: "Middelburg Toll Plaza", detail: "On the N4 just before Middelburg. It's the only plaza from Joburg." },
+      { kind: "lane", title: "Off the N4 at Belfast", detail: "Leave the N4 at Belfast (eMakhazeni) for the R540 to Dullstroom." }
+    ]},
+    { name: "Belfast to Mashishing", items: [
+      { kind: "weather", title: "Mist around Dullstroom", detail: "Common early and late in the day, and it's cold up here even in summer. Lights on, speed down." },
+      { kind: "hazard", title: "R540 rural road", detail: "Single carriageway with potholes in places. Slow down and keep a gap so you can see them." },
+      { kind: "tip", title: "Watch your maps app", detail: "It may send you down the R36 straight from the N4 to Mashishing (Lydenburg). Lodges in the area say to go through Dullstroom instead." }
+    ]},
+    { name: "Mashishing to Hoedspruit", items: [
+      { kind: "hazard", title: "R36 to Ohrigstad", detail: "Rough and patched in places, with slow trucks and big speed humps in Ohrigstad. Roadworks can bring stop-go delays." },
+      { kind: "hazard", title: "Abel Erasmus Pass and the Strijdom Tunnel", detail: "Steep, winding descent into the Lowveld with a short tunnel. Use a low gear, lights on, and watch for animals and stalls at the roadside." },
+      { kind: "lane", title: "Onto the R527", detail: "After the tunnel, turn right onto the R527 for Hoedspruit. The R36 carries on to Tzaneen." },
+      { kind: "safety", title: "Wild animals and livestock", detail: "Kudu, warthog and cattle cross the last stretch, most of all at dusk. Slow down." }
+    ]}
+  ]
+},
+/* 58 */ {
+  id: "joburg-sodwana", a: ["joburg", "pretoria"], b: ["sodwana", "hipark"],
+  title: "Johannesburg to Sodwana Bay", route: "N17 to Ermelo, the N2 via Piet Retief and Pongola to Hluhluwe, then the R22", distanceKm: 625, driveTime: "7½–8½ hours",
+  roads: ["N17", "N2", "R22"], places: ["Springs", "Leandra", "Trichardt", "Bethal", "Ermelo", "Piet Retief", "eMkhondo", "Pongola", "Mkuze", "Hluhluwe", "Mbazwana", "Sodwana Bay"],
+  summary: "The N17 across the highveld, the N2 through timber country and Pongola, then a slow rural road from Hluhluwe to the coast.",
+  before: [
+    "Have a card or cash ready for five N17 toll plazas: Gosforth, Dalpark, Leandra, Trichardt and Ermelo.",
+    "Leave by 05:00. You want the last stretch from Hluhluwe in daylight: cattle, people and speed humps.",
+    "Fill up and draw cash in Hluhluwe. There's less choice after that.",
+    "There's an entry fee at the park gate. This is a malaria area, so ask a pharmacist before you go."
+  ],
+  legs: [
+    { name: "Johannesburg to Ermelo", items: [
+      { kind: "toll", title: "Gosforth Toll Plaza", detail: "The first plaza, near Germiston." },
+      { kind: "toll", title: "Dalpark Toll Plaza", detail: "Near Brakpan." },
+      { kind: "hazard", title: "Dual carriageway ends at Springs", detail: "After Springs the N17 has passing lanes instead. Wait for them; coal trucks are slow and hard to see past." },
+      { kind: "toll", title: "Leandra Toll Plaza", detail: "Near Leandra." },
+      { kind: "toll", title: "Trichardt Toll Plaza", detail: "Between Trichardt and Bethal." },
+      { kind: "toll", title: "Ermelo Toll Plaza", detail: "The last plaza, about 13 km before Ermelo." }
+    ]},
+    { name: "Ermelo to Pongola", items: [
+      { kind: "fuel", title: "Ermelo and Piet Retief", detail: "Plenty of fuel and food in Ermelo. Piet Retief (eMkhondo) is the next good stop." },
+      { kind: "roadworks", title: "N2 roadworks", detail: "SANRAL is rebuilding parts of the N2 between Ermelo and Pongola. Expect stop-go delays and check before you leave." },
+      { kind: "hazard", title: "Timber trucks", detail: "Heavy trucks and long bends through the plantations around Piet Retief. Overtake only where you can see far ahead." }
+    ]},
+    { name: "Pongola to Hluhluwe", items: [
+      { kind: "safety", title: "Livestock and pedestrians", detail: "Cattle, goats and people on the N2 past Mkuze, especially at dusk. Slow down near settlements." },
+      { kind: "lane", title: "Off the N2 at Hluhluwe", detail: "Take the R22 off-ramp into Hluhluwe. In town, follow the R22 signs for Mbazwana and Sodwana Bay." }
+    ]},
+    { name: "Hluhluwe to Sodwana Bay", items: [
+      { kind: "hazard", title: "R22 to Mbazwana", detail: "About 80 km of tar with speed humps and animals on the road. It takes longer than it looks." },
+      { kind: "lane", title: "Turn at Mbazwana", detail: "In Mbazwana, turn off the R22 for Sodwana Bay. The park gate is about 15 km on." },
+      { kind: "safety", title: "After dark", detail: "There are no lights and cattle sleep on the warm tar. If you're running late, stop in Hluhluwe for the night." }
+    ]}
+  ]
+},
+/* 59 */ {
+  id: "joburg-eswatini", a: ["joburg", "pretoria"], b: ["eswatini"],
+  title: "Johannesburg to Oshoek (Eswatini border)", route: "N17 via Bethal, Ermelo and Chrissiesmeer", distanceKm: 335, driveTime: "About 4 hours, plus the border",
+  roads: ["N17"], places: ["Springs", "Leandra", "Trichardt", "Bethal", "Ermelo", "Chrissiesmeer", "Warburton", "Lochiel", "Oshoek", "Ngwenya"],
+  summary: "The N17 the whole way: five toll plazas to Ermelo, then quieter lake and forest country to the busiest border with Eswatini.",
+  before: [
+    "Have a card or cash ready for five toll plazas: Gosforth, Dalpark, Leandra, Trichardt and Ermelo.",
+    "Take your passport, the car's registration papers, and a letter from the bank or owner if the car isn't fully yours.",
+    "Plan to reach the border between 07:00 and 22:00. Some sources list it as open 24 hours, others don't, so check before a late trip.",
+    "Take some cash in rand: you pay a road fee for a South African car on the Eswatini side. Check whether you need SARS's online traveller declaration too."
+  ],
+  legs: [
+    { name: "Johannesburg to Ermelo", items: [
+      { kind: "toll", title: "Gosforth Toll Plaza", detail: "The first plaza, near Germiston." },
+      { kind: "toll", title: "Dalpark Toll Plaza", detail: "Near Brakpan." },
+      { kind: "hazard", title: "Dual carriageway ends at Springs", detail: "After Springs the N17 has passing lanes instead. Wait for them; coal trucks are slow and hard to see past." },
+      { kind: "toll", title: "Leandra Toll Plaza", detail: "Near Leandra." },
+      { kind: "toll", title: "Trichardt Toll Plaza", detail: "Between Trichardt and Bethal." },
+      { kind: "toll", title: "Ermelo Toll Plaza", detail: "The last plaza, about 13 km before Ermelo." }
+    ]},
+    { name: "Ermelo to Oshoek", items: [
+      { kind: "lane", title: "Through Ermelo", detail: "The N17 goes through town and shares a short stretch with the N11. Follow the N17 signs for Chrissiesmeer and Oshoek." },
+      { kind: "fuel", title: "Fill up in Ermelo", detail: "The last big town, with fuel, food and cash. There's little after it." },
+      { kind: "weather", title: "Mist around Chrissiesmeer", detail: "Thick mist sits over the lakes and plantations, mostly early in the morning. Lights on, speed down." },
+      { kind: "hazard", title: "Timber trucks and livestock", detail: "Slow trucks from the plantations and cattle near the villages before the border. Take care at dusk." }
+    ]},
+    { name: "Oshoek to the Eswatini border", items: [
+      { kind: "hazard", title: "Border queues", detail: "Longest on the Friday before a long weekend, before Easter and before Christmas. Go early in the day if you can." },
+      { kind: "safety", title: "At the border", detail: "Lock the car, keep valuables out of sight and only deal with officials in uniform." },
+      { kind: "tip", title: "On to Mbabane", detail: "The Eswatini side is called Ngwenya. The MR3 from there is a good road down to Mbabane." }
+    ]}
+  ]
+},
+/* 60 */ {
+  id: "joburg-upington", a: ["joburg", "pretoria"], b: ["upington"],
+  title: "Johannesburg to Upington", route: "N14 via Ventersdorp, Vryburg, Kuruman and Kathu", distanceKm: 790, driveTime: "8½–9½ hours",
+  roads: ["N14"], places: ["Krugersdorp", "Tarlton", "Ventersdorp", "Coligny", "Sannieshof", "Delareyville", "Vryburg", "Kuruman", "Kathu", "Olifantshoek", "Upington"],
+  summary: "The N14 all the way west, with no tolls: maize country to Vryburg, then the edge of the Kalahari.",
+  before: [
+    "No toll plazas on the N14.",
+    "Fill up in Vryburg and Kuruman or Kathu. After Kathu there's little before Upington.",
+    "Carry water. Summer afternoons near Upington are often over 35 degrees.",
+    "Check your tyres, including the spare. Help is far away on the last stretch."
+  ],
+  legs: [
+    { name: "Johannesburg to Ventersdorp", items: [
+      { kind: "lane", title: "Out of Joburg", detail: "Pick up the N14 at Krugersdorp and head west through Tarlton. It's slow through the West Rand at weekday peaks." },
+      { kind: "hazard", title: "Trucks and crossroads", detail: "Single carriageway with farm vehicles and trucks turning. Keep a gap and watch the side roads." }
+    ]},
+    { name: "Ventersdorp to Vryburg", items: [
+      { kind: "hazard", title: "Potholes and broken edges", detail: "Parts of the N14 through North West are patched or rough. Slow down where the surface breaks up." },
+      { kind: "safety", title: "Small towns", detail: "The road runs through or past Sannieshof and Delareyville. Slow down for the town limits and speed humps." },
+      { kind: "lane", title: "Through Vryburg", detail: "The N14 crosses the N18 in the middle of town. Follow the N14 signs for Kuruman." }
+    ]},
+    { name: "Vryburg to Kathu", items: [
+      { kind: "fuel", title: "Vryburg, Kuruman and Kathu", detail: "The three main stops for fuel, food and a bed. Kuruman is roughly two thirds of the way." },
+      { kind: "hazard", title: "Mine traffic near Kathu", detail: "Buses, bakkies and trucks around the mines, busiest when shifts change." }
+    ]},
+    { name: "Kathu to Upington", items: [
+      { kind: "safety", title: "Long, hot and empty", detail: "About 200 km with only Olifantshoek on the way. Take a break before you start it." },
+      { kind: "safety", title: "Kudu at dusk", detail: "Buck jump out from the bush along this road, most of all at sunset and at night. Finish in daylight." },
+      { kind: "tip", title: "Going further", detail: "From Upington, the N14 carries on to Kakamas, Augrabies Falls and Springbok, and the R360 goes to the Kgalagadi park." }
+    ]}
+  ]
+},
+/* 61 */ {
+  id: "durban-mthatha", a: ["durban"], b: ["mthatha"],
+  title: "Durban to Mthatha", route: "N2 via Port Shepstone, Harding and Kokstad", distanceKm: 425, driveTime: "5½–6½ hours",
+  roads: ["N2"], places: ["Amanzimtoti", "Scottburgh", "Port Shepstone", "Oribi", "Harding", "Kokstad", "Mount Ayliff", "Mount Frere", "KwaBhaca", "Qumbu", "Mthatha"],
+  summary: "The N2 down the South Coast, inland over the hills to Kokstad, then through the former Transkei to Mthatha.",
+  before: [
+    "Drive in daylight only; livestock on the road is the biggest danger.",
+    "Have a card or cash for the Oribi Toll Plaza near Port Shepstone. It's the only toll on this route.",
+    "Fill up at Port Shepstone or Kokstad.",
+    "Check for roadworks before you go: work around KwaBhaca (Mount Frere) can bring stop-go delays and short closures."
+  ],
+  legs: [
+    { name: "Durban to Port Shepstone", items: [
+      { kind: "hazard", title: "Amanzimtoti and Kingsburgh", detail: "The busiest part of the N2 south of Durban. Queues at peak hours and on holiday weekends." },
+      { kind: "hazard", title: "Single-carriageway sections", detail: "The N2 narrows in places south of Scottburgh. Overtake only on the passing lanes." },
+      { kind: "toll", title: "Oribi Toll Plaza", detail: "Near Port Shepstone, where the N2 turns inland." }
+    ]},
+    { name: "Port Shepstone to Kokstad", items: [
+      { kind: "lane", title: "N2 inland", detail: "At Port Shepstone, follow the N2 signs for Kokstad. The R61 carries on down the coast to Margate." },
+      { kind: "hazard", title: "Hills around Harding", detail: "Long climbs and bends with timber and cane trucks. Mist is common, so keep your lights on." },
+      { kind: "fuel", title: "Kokstad", detail: "The N2 goes around the town, with fuel and food just off it. The last good stop before the Eastern Cape." }
+    ]},
+    { name: "Kokstad to Mthatha", items: [
+      { kind: "hazard", title: "Brook's Nek", detail: "Steep pass just south of Kokstad with slow trucks. Use a low gear going down." },
+      { kind: "safety", title: "Stray cattle, goats and sheep", detail: "Animals wander onto the road day and night. Slow down near villages and never drive this stretch after dark if you can avoid it." },
+      { kind: "roadworks", title: "KwaBhaca (Mount Frere)", detail: "Work on the N2 brings stop-go sections and short closures for blasting. The town itself is slow too." },
+      { kind: "hazard", title: "Mthatha town traffic", detail: "The N2 runs through Mthatha with traffic lights, taxis and pedestrians. Expect delays, especially at month-end." }
+    ]}
+  ]
+},
+/* 62 */ {
+  id: "capetown-eastlondon", a: ["capetown"], b: ["eastlondon"],
+  title: "Cape Town to East London", route: "N2 along the Garden Route to Gqeberha, then Makhanda and Qonce", distanceKm: 1050, driveTime: "12½–13½ hours",
+  roads: ["N2", "R72"], places: ["Somerset West", "Sir Lowry's Pass", "Caledon", "Swellendam", "Riversdale", "Mossel Bay", "George", "Knysna", "Plettenberg Bay", "Tsitsikamma", "Storms River", "Humansdorp", "Gqeberha", "Makhanda", "Port Alfred", "Peddie", "Qonce", "East London"],
+  summary: "The N2 from one end to the other: the Overberg, the whole Garden Route, then the Eastern Cape. Plan it as two days.",
+  before: [
+    "Split it over two days. Knysna, Plettenberg Bay or Storms River is roughly halfway.",
+    "Have a card or cash for the Tsitsikamma Toll Plaza near Nature's Valley. It's the only toll on this route.",
+    "Leave Cape Town early to miss N2 traffic through Somerset West.",
+    "Do the stretch after Gqeberha in daylight: livestock and trucks on single carriageway."
+  ],
+  legs: [
+    { name: "Cape Town to Mossel Bay", items: [
+      { kind: "safety", title: "N2 past the airport", detail: "Stay on the N2, keep doors locked and don't stop on the shoulder." },
+      { kind: "weather", title: "Sir Lowry's Pass wind and fog", detail: "Strong southeasterly gusts in summer and mist in winter. Slow down, especially towing." },
+      { kind: "hazard", title: "Long overtaking stretches", detail: "Mostly single carriageway with trucks through the Overberg. Use the passing lanes rather than risking it." },
+      { kind: "fuel", title: "Swellendam and Riversdale", detail: "Good fuel and food stops on the way to Mossel Bay." }
+    ]},
+    { name: "Mossel Bay to Plettenberg Bay", items: [
+      { kind: "hazard", title: "Kaaimans Pass", detail: "Winding section between George and Wilderness, with roadworks in the area. Slow down on the bends." },
+      { kind: "hazard", title: "Knysna holiday traffic", detail: "The N2 runs through Knysna and backs up in December and Easter holidays." }
+    ]},
+    { name: "Plettenberg Bay to Gqeberha", items: [
+      { kind: "toll", title: "Tsitsikamma Toll Plaza", detail: "Near Nature's Valley, on the toll road over the Bloukrans Bridge." },
+      { kind: "tip", title: "Storms River", detail: "Good rest stop just off the N2 in the Tsitsikamma." },
+      { kind: "fuel", title: "Gqeberha", detail: "The biggest stop after George. Fill up before you carry on." }
+    ]},
+    { name: "Gqeberha to East London", items: [
+      { kind: "hazard", title: "Single carriageway with trucks", detail: "One lane each way for most of the way after the Addo turn-off. Overtake only with a clear view." },
+      { kind: "tip", title: "R72 coast road", detail: "The R72 via Alexandria and Port Alfred is a little shorter and quieter. Fill up in Port Alfred; there's little after it." },
+      { kind: "safety", title: "Livestock near Peddie", detail: "Animals on the road, especially at dusk. Slow down near villages." },
+      { kind: "hazard", title: "Traffic lights in Qonce", detail: "Several sets of robots through Qonce (King William's Town), then dual carriageway and freeway into East London." }
+    ]}
+  ]
+},
+/* 63 */ {
+  id: "capetown-springbok", a: ["capetown"], b: ["springbok"],
+  title: "Cape Town to Springbok", route: "N7 via Malmesbury, Clanwilliam and Vanrhynsdorp", distanceKm: 560, driveTime: "About 6 hours",
+  roads: ["N7"], places: ["Malmesbury", "Moorreesburg", "Piketberg", "Piekenierskloof", "Citrusdal", "Clanwilliam", "Klawer", "Vanrhynsdorp", "Bitterfontein", "Garies", "Kamieskroon", "Springbok"],
+  summary: "The N7 north all the way: Swartland wheat, the Olifants River valley, then wide open Namaqualand. It's also the road to Namibia.",
+  before: [
+    "No toll plazas on the N7.",
+    "Fill up in Vanrhynsdorp. The towns after it are small and far apart.",
+    "Carry water, and check your tyres and spare before you leave.",
+    "Coming for the flowers (around August and September)? Book early, and expect slow traffic and people parked on the verge."
+  ],
+  legs: [
+    { name: "Cape Town to Piketberg", items: [
+      { kind: "safety", title: "N7 past Dunoon", detail: "People cross the freeway here and near Malmesbury. Watch the shoulders, especially in the dark." },
+      { kind: "hazard", title: "Freeway ends after Malmesbury", detail: "From there it's mostly single carriageway with trucks. Wait for the passing lanes." }
+    ]},
+    { name: "Piketberg to Clanwilliam", items: [
+      { kind: "hazard", title: "Piekenierskloof Pass", detail: "Long, winding pass between Piketberg and Citrusdal, with slow trucks. Roadworks here can bring stop-go delays." },
+      { kind: "fuel", title: "Citrusdal and Clanwilliam", detail: "Fuel, padstals and food just off the N7. Good places for a first break." }
+    ]},
+    { name: "Clanwilliam to Vanrhynsdorp", items: [
+      { kind: "hazard", title: "No shoulder", detail: "From around Klawer the N7 has no tarred shoulder for long stretches. Keep left without dropping a wheel off the edge." },
+      { kind: "fuel", title: "Vanrhynsdorp", detail: "Roughly halfway, and the last bigger stop before Springbok. Fill up here." }
+    ]},
+    { name: "Vanrhynsdorp to Springbok", items: [
+      { kind: "safety", title: "Long, empty stretches", detail: "More than 250 km with only Bitterfontein, Garies and Kamieskroon on the way. Fatigue is the main risk, so stop and stretch." },
+      { kind: "safety", title: "Animals and no lights", detail: "Buck and livestock cross at night and there's little signal. Finish in daylight." },
+      { kind: "tip", title: "On to Namibia", detail: "The Vioolsdrif border is about 120 km past Springbok on the N7. Fill up in Springbok first." }
+    ]}
+  ]
+},
+/* 64 */ {
+  id: "bloem-capetown", a: ["bloem"], b: ["capetown"],
+  title: "Bloemfontein to Cape Town", route: "N1 via Colesberg, Beaufort West and Worcester", distanceKm: 1000, driveTime: "10–11 hours",
+  roads: ["N1"], places: ["Reddersburg", "Edenburg", "Trompsburg", "Springfontein", "Colesberg", "Hanover", "Richmond", "Three Sisters", "Beaufort West", "Leeu-Gamka", "Laingsburg", "Touws River", "De Doorns", "Worcester", "Paarl"],
+  summary: "The N1 across the whole Karoo, with one toll at the very end. Doable in a long day with two drivers, easier over two.",
+  before: [
+    "Have a card or cash ready for the Huguenot Tunnel. It's the only toll on this route.",
+    "Beaufort West is just over halfway, and the usual overnight stop.",
+    "Refuel when you're at half a tank. Karoo towns are far apart.",
+    "Pack water, snacks and a warm layer, and check all your tyres."
+  ],
+  legs: [
+    { name: "Bloemfontein to Colesberg", items: [
+      { kind: "lane", title: "Leaving Bloemfontein", detail: "Join the N1 on the western side of the city and follow the signs for Colesberg." },
+      { kind: "fuel", title: "Small Free State towns", detail: "Edenburg, Trompsburg and Springfontein have fuel, but fill up before your tank runs low." },
+      { kind: "fuel", title: "Colesberg", detail: "Popular fuel and overnight stop, about 35 km after you cross the Orange River." }
+    ]},
+    { name: "Colesberg to Beaufort West", items: [
+      { kind: "hazard", title: "Empty Karoo stretches", detail: "Long gaps between Hanover, Richmond and Three Sisters. Stop before you get tired, not after." },
+      { kind: "weather", title: "Karoo extremes", detail: "Very hot summer afternoons and freezing winter nights. Carry water and a warm layer." },
+      { kind: "lane", title: "Three Sisters junction", detail: "The N12 from Kimberley joins here, and brings more trucks. Beaufort West is about 75 km further." }
+    ]},
+    { name: "Beaufort West to Worcester", items: [
+      { kind: "hazard", title: "Beaufort West to Laingsburg", detail: "About 200 km with few stops, known for fatigue-related crashes. Rest before you start it." },
+      { kind: "safety", title: "Average-speed cameras", detail: "Parts of this road time you between two points, so slowing down at the camera doesn't help. Keep to the limit." },
+      { kind: "hazard", title: "Hex River Pass", detail: "Long, steep way down into the Hex River Valley before De Doorns. Use a lower gear and keep well back from trucks." }
+    ]},
+    { name: "Worcester to Cape Town", items: [
+      { kind: "hazard", title: "Robots in Worcester", detail: "The N1 has traffic lights at Worcester, a surprise after hours of open road. Slow down in time." },
+      { kind: "toll", title: "Huguenot Tunnel", detail: "Tolled tunnel before Paarl. The free Du Toitskloof Pass (R101) goes over the mountain instead but is slower and steep." },
+      { kind: "lane", title: "Cape Town end", detail: "Traffic is heavy between Paarl and Cape Town through Bellville. Avoid the morning and late-afternoon peaks if you can." }
+    ]}
+  ]
+},
+/* 65 */ {
+  id: "richardsbay-hluhluwe", a: ["richardsbay"], b: ["hipark"],
+  title: "Richards Bay to Hluhluwe-iMfolozi Park", route: "N2 north to Mtubatuba, then the R618 west to Nyalazi Gate", distanceKm: 75, driveTime: "About 1¼ hours",
+  roads: ["N2", "R618", "R34"], places: ["Richards Bay", "Empangeni", "KwaMbonambi", "Mtubatuba", "KwaMsane", "Nyalazi", "Hluhluwe", "Hilltop"],
+  summary: "A short run up the N2 through timber country, then a rural road to the park's Nyalazi Gate. No tolls.",
+  before: [
+    "Take your ID or passport. South Africans pay the lower daily conservation fee only if they show it.",
+    "Fill up in Richards Bay, Empangeni or Mtubatuba. In the park, fuel is sold only at Hilltop Camp.",
+    "The park is a low-risk malaria area. Ask a pharmacist before you go, and pack insect repellent.",
+    "No pets are allowed in the park."
+  ],
+  legs: [
+    { name: "Richards Bay to Mtubatuba", items: [
+      { kind: "lane", title: "Onto the N2 north", detail: "Take the John Ross Parkway (R34) or the northern road out to the N2, and head north for Mtubatuba." },
+      { kind: "hazard", title: "Single carriageway from the R34", detail: "North of the R34 the N2 becomes one lane each way. There have been deadly head-on crashes between KwaMbonambi and Mtubatuba, so don't overtake on rises or near junctions." },
+      { kind: "hazard", title: "Cane and timber trucks", detail: "Slow, heavy trucks join from farm and plantation roads, especially around KwaMbonambi. Keep a big gap." },
+      { kind: "safety", title: "Protests near Mtubatuba", detail: "Protests have closed the N2 near Mtubatuba before. If the road ahead is blocked, turn back rather than drive through a crowd." }
+    ]},
+    { name: "Mtubatuba to Nyalazi Gate", items: [
+      { kind: "lane", title: "R618 west at Mtubatuba", detail: "Leave the N2 at Mtubatuba and take the R618 west towards Nongoma. (East goes to St Lucia.) Nyalazi Gate is about 26 km on, on the left." },
+      { kind: "fuel", title: "Last town for fuel", detail: "Mtubatuba is the last town with fuel and shops before Nyalazi Gate." },
+      { kind: "hazard", title: "People, cattle and wild animals", detail: "The R618 runs through villages and along the reserve. Watch for pedestrians, livestock and game on the road, and slow down at dusk." },
+      { kind: "tip", title: "Staying at Hilltop Camp?", detail: "Memorial Gate is closer to Hilltop. Stay on the N2 past Mtubatuba to the Hluhluwe turn-off; the gate is about 13 km on. It adds roughly half an hour." }
+    ]},
+    { name: "Nyalazi Gate to Hilltop Camp", items: [
+      { kind: "safety", title: "Go slowly and stay in your car", detail: "Rhino and elephant have right of way; give them space and only get out at marked spots. The speed limit is low, so distances take longer than you'd think." },
+      { kind: "safety", title: "Gate times are strict", detail: "Gates open 05:00 to 19:00 in summer and 06:00 to 18:00 in winter. Check which applies in March and October. Be at your camp or out of the gate before closing." },
+      { kind: "fuel", title: "Fuel at Hilltop Camp", detail: "Petrol and diesel during the day. Nowhere else in the park." }
+    ]}
+  ]
 }
 ];
 
@@ -1657,7 +2026,17 @@ window.HKR_ROUTE_PATHS = (() => {
     bulwer: [-29.80, 29.77], underberg: [-29.79, 29.50],
     viedgesville: [-31.72, 28.76], coffeebay: [-31.98, 29.15],
     lamercy: [-29.64, 31.15], bizana: [-30.86, 29.85], flagstaff: [-31.08, 29.49], lusikisiki: [-31.37, 29.57], portstjohns: [-31.63, 29.54],
-    senekal: [-28.32, 27.62], paulroux: [-28.30, 27.95], bethlehem: [-28.23, 28.31], kestell: [-28.31, 28.70]
+    senekal: [-28.32, 27.62], paulroux: [-28.30, 27.95], bethlehem: [-28.23, 28.31], kestell: [-28.31, 28.70],
+    graaffreinet: [-32.25, 24.53], aberdeen: [-32.48, 24.07], willowmore: [-33.29, 23.49], uniondale: [-33.66, 23.13],
+    whiteriver: [-25.33, 31.01], hazyview: [-25.04, 31.13], ohrigstad: [-24.75, 30.56], strijdom: [-24.45, 30.61], hoedspruit: [-24.35, 30.95],
+    springs: [-26.25, 28.44], leandra: [-26.37, 28.92], trichardt: [-26.49, 29.23], bethal: [-26.45, 29.46], ermelo: [-26.52, 29.98],
+    pietretief: [-27.01, 30.81], pongola: [-27.38, 31.62], mkuze: [-27.62, 32.04], hluhluwe: [-28.02, 32.27], mbazwana: [-27.49, 32.59], sodwana: [-27.54, 32.65],
+    chrissiesmeer: [-26.28, 30.21], warburton: [-26.23, 30.47], oshoek: [-26.213, 30.986], eswatini: [-26.213, 30.986],
+    ventersdorp: [-26.32, 26.82], coligny: [-26.33, 26.32], sannieshof: [-26.53, 25.81], delareyville: [-26.69, 25.46], vryburg: [-26.96, 24.73],
+    kuruman: [-27.45, 23.43], kathu: [-27.70, 23.05], olifantshoek: [-27.94, 22.74], upington: [-28.455, 21.242],
+    malmesbury: [-33.46, 18.73], moorreesburg: [-33.15, 18.66], piketberg: [-32.90, 18.76], citrusdal: [-32.59, 19.01], clanwilliam: [-32.18, 18.89],
+    vanrhynsdorp: [-31.61, 18.74], bitterfontein: [-31.04, 18.27], garies: [-30.56, 17.99], kamieskroon: [-30.21, 17.93], springbok: [-29.664, 17.886],
+    kwambonambi: [-28.60, 32.08], nyalazi: [-28.2505, 31.989], hipark: [-28.2505, 31.989], hilltop: [-28.08, 32.04], portalfred: [-33.59, 26.89], alexandria: [-33.65, 26.41]
   };
   window.HKR_POINTS = P;
   const path = (...k) => k.map(x => { if (!P[x]) throw new Error("No coordinates for " + x); return P[x]; });
@@ -1716,7 +2095,18 @@ window.HKR_ROUTE_PATHS = (() => {
     "joburg-ballito": { tol: LONG, paths: [path("pretoria", "joburg", "heidelberg", "villiers", "harrismith", "vanreenen", "ladysmith", "estcourt", "mooi", "howick", "pmb", "pinetown", "westville", "durbannorth", "umhlanga", "kingshaka", "tongaat", "ballito")] },
     "joburg-jbay": { tol: LONG, paths: [path("pretoria", "joburg", "grasmere", "parys", "kroonstad", "winburg", "bloem", "colesberg", "noupoort", "middelburgec", "cradock", "cookhouse", "paterson", "gqeberha", "jbay")] },
     "durban-coffeebay": { tol: LONG, paths: [path("durban", "amanzimtoti", "scottburgh", "portshepstone", "harding", "kokstad", "mountayliff", "mountfrere", "qumbu", "mthatha", "viedgesville", "coffeebay")] },
-    "bloem-durban": { tol: LONG, paths: [path("bloem", "brandfort", "winburg", "senekal", "paulroux", "bethlehem", "kestell", "harrismith", "vanreenen", "ladysmith", "estcourt", "mooi", "howick", "pmb", "pinetown", "durban")] }
+    "bloem-durban": { tol: LONG, paths: [path("bloem", "brandfort", "winburg", "senekal", "paulroux", "bethlehem", "kestell", "harrismith", "vanreenen", "ladysmith", "estcourt", "mooi", "howick", "pmb", "pinetown", "durban")] },
+    "joburg-george": { tol: LONG, paths: [path("pretoria", "joburg", "grasmere", "parys", "kroonstad", "winburg", "bloem", "colesberg", "noupoort", "middelburgec", "graaffreinet", "aberdeen", "willowmore", "uniondale", "george")] },
+    "joburg-hazyview": { tol: LONG, paths: [path("joburg", "benoni", "ogies", "emalahleni", "middelburg", "belfast", "machadodorp", "watervalboven", "ngodwana", "mbombela", "whiteriver", "hazyview"), path("pretoria", "bronkhorstspruit", "emalahleni")] },
+    "joburg-hoedspruit": { tol: 15, paths: [path("joburg", "benoni", "ogies", "emalahleni", "middelburg", "belfast", "dullstroom", "lydenburg", "ohrigstad", "strijdom", "hoedspruit"), path("pretoria", "bronkhorstspruit", "emalahleni")] },
+    "joburg-sodwana": { tol: LONG, paths: [path("joburg", "germiston", "springs", "leandra", "trichardt", "bethal", "ermelo", "pietretief", "pongola", "mkuze", "hluhluwe", "mbazwana", "sodwana")] },
+    "joburg-eswatini": { tol: LONG, paths: [path("joburg", "germiston", "springs", "leandra", "trichardt", "bethal", "ermelo", "chrissiesmeer", "warburton", "oshoek")] },
+    "joburg-upington": { tol: LONG, paths: [path("joburg", "krugersdorp", "ventersdorp", "coligny", "sannieshof", "delareyville", "vryburg", "kuruman", "kathu", "olifantshoek", "upington")] },
+    "durban-mthatha": { tol: LONG, paths: [path("durban", "amanzimtoti", "scottburgh", "portshepstone", "harding", "kokstad", "mountayliff", "mountfrere", "qumbu", "mthatha")] },
+    "capetown-eastlondon": { tol: LONG, paths: [path("capetown", "somersetwest", "sirlowrys", "caledon", "riviersonderend", "swellendam", "riversdale", "mosselbay", "george", "wilderness", "sedgefield", "knysna", "plett", "stormsriver", "humansdorp", "jbay", "gqeberha", "colchester", "makhanda", "peddie", "qonce", "berlin", "eastlondon"), path("colchester", "alexandria", "portalfred", "eastlondon")] },
+    "capetown-springbok": { tol: LONG, paths: [path("capetown", "malmesbury", "moorreesburg", "piketberg", "citrusdal", "clanwilliam", "vanrhynsdorp", "bitterfontein", "garies", "kamieskroon", "springbok")] },
+    "bloem-capetown": { tol: LONG, paths: [path("bloem", "colesberg", "hanover", "richmond", "threesisters", "beaufortwest", "laingsburg", "touwsriver", "dedoorns", "worcester", "paarl", "capetown")] },
+    "richardsbay-hluhluwe": { tol: 15, paths: [path("richardsbay", "kwambonambi", "mtubatuba", "nyalazi", "hilltop")] }
   };
 })();
 
@@ -1771,7 +2161,19 @@ window.HKR_ROUTE_PATHS = (() => {
     "joburg-ballito": ["Leave Gauteng early so Van Reenen's Pass is in daylight and you reach Durban's N2 before the afternoon peak, which builds from about 15:30.", dec("the coast", "Gauteng"), VANREENEN, "Friday afternoons bring queues at the toll plazas, especially Mooi and Mariannhill, and at oThongathi on holiday weekends."],
     "joburg-jbay": ["Leave by 04:00 or 05:00, or split the drive over two days: you want the single-lane Karoo roads in daylight.", "Avoid the N9 and N10 at night: animals on the road, few lights and long gaps between towns.", dec("the coast", "Gauteng"), "J-Bay itself is busiest from mid-December to New Year, so expect queues at the N2 turn-offs."],
     "durban-coffeebay": ["Drive in daylight only: livestock, potholes and few streetlights after Kokstad.", "Leave Durban by 06:00 so you reach the coast with daylight to spare.", "Allow extra time through Mthatha, especially at month-end and on Friday afternoons.", "December: very busy into the Eastern Cape before Christmas, and back towards KZN and Gauteng in early January."],
-    "bloem-durban": ["Leave early so the two-lane farm roads to Harrismith, and Van Reenen's Pass, are in daylight.", VANREENEN, "Friday afternoons and long weekends bring queues at the Tugela, Mooi and Mariannhill toll plazas.", dec("the coast", "the Free State and Gauteng")]
+    "bloem-durban": ["Leave early so the two-lane farm roads to Harrismith, and Van Reenen's Pass, are in daylight.", VANREENEN, "Friday afternoons and long weekends bring queues at the Tugela, Mooi and Mariannhill toll plazas.", dec("the coast", "the Free State and Gauteng")],
+    /* The guides added for January 2027 leave out exact dates, so these don't need a yearly update. */
+    "joburg-george": ["Leave by 04:00 or 05:00, or split the drive over two days.", "Do the N9 in daylight: buck on the road, no lights and long gaps between towns.", "Busiest heading to the coast when schools close in December and before Easter. Heading back to Gauteng, it's 2 to 10 January.", "Snow can close the N9 between Middelburg and Graaff-Reinet in winter. Check before you go."],
+    "joburg-hazyview": ["Leave Joburg by 05:00 or 06:00 to miss the N12 peak and reach the park gate with time to spare.", "Do the descent after eNtokozweni and the R40 in daylight: winding roads, heavy trucks and people walking.", "Friday afternoons and the start of long weekends bring queues at the Middelburg and Machado toll plazas.", "December and Easter: busiest heading to the Lowveld at the start of the holidays and back to Gauteng at the end."],
+    "joburg-hoedspruit": ["Leave Joburg before 06:00, or after 09:00 on a weekday, to miss the N12 peak.", "Aim to be off the Abel Erasmus Pass and into Hoedspruit before sunset: animals, bends and slow trucks.", "Friday afternoons are the slowest time to reach Dullstroom, and long weekends fill the town.", "December and Easter: busiest heading to the Lowveld at the start of the holidays and back to Gauteng at the end."],
+    "joburg-sodwana": ["Leave by 05:00 so you do the last stretch from Hluhluwe in daylight.", "Get past Springs before 06:00 on a weekday, or after 09:00.", "Busiest when schools close in December, over New Year and at Easter, when Sodwana's campsites fill up.", "Mist is common on the highveld and around Piet Retief early in the morning."],
+    "joburg-eswatini": ["Get past Springs before 06:00 on a weekday, or after 09:00.", "The border is busiest on Fridays before long weekends, before Easter and before Christmas. Early mornings are quieter.", "Do the stretch after Ermelo in daylight: mist, timber trucks and cattle."],
+    "joburg-upington": ["Leave Joburg by 05:00 to miss the West Rand traffic and finish in daylight.", "Avoid the road between Kathu and Upington at dusk and at night, when kudu are about.", "Summer afternoons are very hot. Do as much as you can in the morning.", "Busiest heading west when schools close in December and before Easter, and back to Gauteng from 2 to 10 January."],
+    "durban-mthatha": ["Leave Durban by 06:00 so the whole Eastern Cape part is in daylight.", "Avoid Amanzimtoti at weekday peaks, roughly 06:30 to 08:30 and 15:30 to 18:00.", "Reach Mthatha before mid-afternoon if you can, especially at month-end and on Fridays.", "Very busy into the Eastern Cape in the two weeks before Christmas and before Easter."],
+    "capetown-eastlondon": ["Leave Cape Town before 06:00 and stop for the night in Knysna or the Tsitsikamma.", SIRLOWRY, "The Garden Route is busiest from when schools close in December to New Year, especially around Knysna and Plettenberg Bay.", "Plan the second day so you're past Peddie well before dark."],
+    "capetown-springbok": ["Get out of Cape Town before 06:30 or after 09:00 on a weekday, and avoid Friday afternoons.", "Finish in daylight: buck and livestock on the road, no lights and little phone signal.", "Summer afternoons in Namaqualand are very hot. Start early.", "Flower season (around August and September) brings a lot of slow traffic, most of all on weekends."],
+    "bloem-capetown": ["Leave by 04:00 or 05:00, or split the drive with a night in Beaufort West.", "Plan to do the Karoo in daylight. At night there are long dark stretches, animals on the road and tired truck drivers.", "Busiest heading to Cape Town when schools close in December and before Easter.", "Avoid reaching Paarl and Bellville between 06:00 and 09:00 on a weekday."],
+    "richardsbay-hluhluwe": ["Leave Richards Bay about 1½ hours before the gate opens. Animals are most active in the first few hours.", "Drive the N2 and R618 in daylight. People, cattle and wild animals use the road, and there's little lighting.", "Gate closing times are strictly enforced. Start back from the far side of the park well before closing.", "December and Easter: the N2 north is busiest at the start of the holidays."]
   };
   /* The same tips for the return trip, for guides with their own return wording (see "back" in the guides). */
   const W_BACK = {
@@ -2834,6 +3236,292 @@ window.HKR_ROUTE_PATHS = (() => {
         "Into town": { title: "Out of town", detail: "From the CBD and Waterfront, take the N1 to the R27 turn-off at Paarden Eiland, then follow Marine Drive." }
       }
     }
+  } },
+
+  { group: "8. New guides", live: true, newPages: true, guides: {
+    "joburg-george": {
+      route: "N9 via Uniondale, Willowmore and Graaff-Reinet to Colesberg, then the N1",
+      summary: "Over the Outeniqua Mountains and across the Karoo on the quiet N9, then the N1 through the Free State. Best split over two days.",
+      before: [
+        "Have a card or cash ready for Verkeerdevlei, Vaal and Grasmere toll plazas. All three are on the N1 between Bloemfontein and Joburg; there are none before that.",
+        "Think about splitting it over two days, with a night in Graaff-Reinet or Colesberg.",
+        "Fill up in George, then at Graaff-Reinet and Colesberg. The other Karoo towns are small and far apart.",
+        "In winter, check for snow on the N9 before you leave. It can close Lootsberg Pass."
+      ],
+      when: [
+        "Leave George by 04:00 or 05:00, or split the drive over two days.",
+        "Do the N9 in daylight: buck on the road, no lights and long gaps between towns.",
+        TO_GAUTENG,
+        "Joburg is slow on weekdays from 06:00 to 09:00 and 15:30 to 18:30. Time your arrival around it."
+      ],
+      items: {
+        "Three N1 toll plazas": { detail: N1_TOLLS },
+        "Kroonstad": { detail: "Main fuel stop between Bloemfontein and Joburg." },
+        "Colesberg": { detail: "Fill up here before the N1 stretch to Bloemfontein. It's also the usual overnight stop." },
+        "N9 turn-off": { title: "N9 to the N1", detail: "The N9 ends at the N1 just southwest of Colesberg. Take the N1 north towards Bloemfontein." },
+        "Past Middelburg": { detail: "The N10 from Cradock joins before Middelburg and splits off again towards De Aar. Follow the N9 signs for Noupoort and Colesberg." },
+        "Aberdeen to Willowmore": { title: "Willowmore to Aberdeen" },
+        "Willowmore and Uniondale": { title: "Uniondale and Willowmore" },
+        "Potjiesberg Pass": { detail: "Winding pass just before Uniondale. Take the bends slowly." },
+        "Where the N9 meets the N12": { title: "Where the N9 leaves the N12", detail: "Just past the top of the Outeniqua Pass, turn right onto the N9 for Uniondale. Straight on, the N12 goes to Oudtshoorn." },
+        "Outeniqua Pass": { detail: "Steep, winding climb out of George with trucks and frequent mist. Pull off only at the viewpoints." },
+        "Going on from George": { title: "Coming from the coast", detail: "From Mossel Bay or Knysna, take the N2 to George first. Knysna's main road is slow in the holidays, so allow extra time." }
+      }
+    },
+    "joburg-hazyview": {
+      route: "R40 through White River to Mbombela, then the N4 and N12",
+      summary: "The R40 through White River, then the N4 up out of the Lowveld and the N12 into Joburg.",
+      before: [
+        "Have a card or cash ready for two toll plazas: Machado and Middelburg.",
+        "Planning a last game drive? Be out of the park in time to reach the N4 in daylight.",
+        "Fill up in Hazyview, White River or Mbombela.",
+        "Check the weather around Belfast. Thick mist is common, especially early and late in the day."
+      ],
+      when: [
+        "Leave by mid-morning, so the R40 and the climb to eNtokozweni are in daylight.",
+        "Reach the East Rand before 15:30 or after 18:30 on a weekday: the N12 into Joburg jams at peak.",
+        "Sunday afternoons and the end of long weekends bring queues at the Machado and Middelburg toll plazas.",
+        TO_GAUTENG
+      ],
+      items: {
+        "N12 out of Joburg": { title: "N12 into Joburg", detail: "At eMalahleni (Witbank), leave the N4 for the N12. It runs past the East Rand into Joburg." },
+        "Middelburg Toll Plaza": { detail: "Mainline plaza just past Middelburg." },
+        "Two ways down": TWO_WAYS_UP,
+        "Onto the R40": { title: "Onto the N4", detail: "Follow the R40 through White River to Mbombela, then take the N4 west." },
+        "R40 to Hazyview": { title: "R40 to White River" },
+        "Which Kruger gate?": { title: "Coming out of Kruger", detail: "From Paul Kruger Gate or Phabeni Gate, take the R536 west to Hazyview, then the R40 south." }
+      }
+    },
+    "joburg-hoedspruit": {
+      route: "R527 and the Abel Erasmus Pass to Mashishing, Dullstroom and Belfast, then the N4 and N12",
+      summary: "Out of the bushveld and up the Abel Erasmus Pass, mountain roads through Mashishing and Dullstroom, then highveld freeway from Belfast.",
+      before: [
+        "Have a card or cash ready for the Middelburg toll plaza. Going to Pretoria, add Diamond Hill.",
+        "Leave early enough to do the bushveld roads and the pass in daylight.",
+        "Fill up in Hoedspruit; there's little fuel before Ohrigstad.",
+        "Keep a warm layer in the car: Dullstroom is cold after the Lowveld."
+      ],
+      when: [
+        "Leave by mid-morning, so you're over the pass and past Dullstroom before the afternoon mist and storms.",
+        "Drive the R527 and R36 in daylight: animals, slow trucks and rough patches.",
+        "Sunday afternoons and the end of long weekends are the slowest, on the N4 and into Joburg on the N12.",
+        TO_GAUTENG
+      ],
+      items: {
+        "N12 out of Joburg": { title: "N12 into Joburg", detail: "At eMalahleni (Witbank), leave the N4 for the N12. It runs past the East Rand into Joburg." },
+        "Middelburg Toll Plaza": { detail: "On the N4 just past Middelburg. It's the only plaza on the way to Joburg." },
+        "Off the N4 at Belfast": { title: "Onto the N4 at Belfast", detail: "The R540 from Dullstroom meets the N4 at Belfast (eMakhazeni). Take the N4 west for Middelburg." },
+        "Watch your maps app": { detail: "It may send you down the R36 from Mashishing (Lydenburg) straight to the N4. Lodges in the area say to go through Dullstroom instead." },
+        "R36 to Ohrigstad": { title: "R36 past Ohrigstad" },
+        "Abel Erasmus Pass and the Strijdom Tunnel": { title: "Strijdom Tunnel and the Abel Erasmus Pass", detail: "A short tunnel, then a steep, winding climb out of the Lowveld. Lights on, be patient behind trucks, and watch for animals and stalls at the roadside." },
+        "Onto the R527": { title: "Onto the R36", detail: "The R527 from Hoedspruit ends at the R36. Turn left for the Strijdom Tunnel and Ohrigstad." },
+        "Wild animals and livestock": { detail: "Kudu, warthog and cattle cross the first stretch, most of all early in the morning. Slow down." }
+      }
+    },
+    "joburg-sodwana": {
+      route: "R22 to Hluhluwe, the N2 via Pongola and Piet Retief to Ermelo, then the N17",
+      summary: "A slow rural road from the coast to Hluhluwe, the N2 through Pongola and timber country, then the N17 across the highveld.",
+      before: [
+        "Have a card or cash ready for five N17 toll plazas: Ermelo, Trichardt, Leandra, Dalpark and Gosforth.",
+        "Leave after sunrise. You want the stretch to Hluhluwe in daylight: cattle, people and speed humps.",
+        "Fill up in Hluhluwe, then at Pongola, Piet Retief or Ermelo.",
+        "Check for roadworks on the N2 between Pongola and Ermelo before you go."
+      ],
+      when: [
+        "Leave soon after sunrise, so the R22 is in daylight and you reach Joburg before dark.",
+        "The N17 into Joburg is slow from 15:30 to 18:30 on weekdays, from Springs onwards.",
+        TO_GAUTENG,
+        "Mist is common on the N2 around Piet Retief and on the highveld, early in the morning."
+      ],
+      items: {
+        "Gosforth Toll Plaza": { detail: "The last plaza, near Germiston." },
+        "Dual carriageway ends at Springs": { title: "Dual carriageway starts at Springs", detail: "Until Springs the N17 has passing lanes instead. Wait for them; coal trucks are slow and hard to see past." },
+        "Trichardt Toll Plaza": { detail: "Between Bethal and Trichardt." },
+        "Ermelo Toll Plaza": { detail: "The first plaza, about 13 km past Ermelo." },
+        "Ermelo and Piet Retief": { title: "Piet Retief and Ermelo", detail: "Piet Retief (eMkhondo) is a good stop after Pongola. Ermelo has plenty of fuel and food before the N17." },
+        "Livestock and pedestrians": { detail: "Cattle, goats and people on the N2 before and after Mkuze, especially at dusk. Slow down near settlements." },
+        "Off the N2 at Hluhluwe": { title: "Onto the N2 at Hluhluwe", detail: "Follow the R22 through Hluhluwe to the N2, then head north for Mkuze and Pongola." },
+        "R22 to Mbazwana": { title: "R22 to Hluhluwe" },
+        "Turn at Mbazwana": { title: "Onto the R22 at Mbazwana", detail: "Mbazwana is about 15 km from the park gate. Take the R22 south for Hluhluwe." },
+        "After dark": { detail: "There are no lights and cattle sleep on the warm tar, so don't start this stretch before sunrise." }
+      }
+    },
+    "joburg-eswatini": {
+      route: "N17 via Chrissiesmeer, Ermelo and Bethal",
+      summary: "The N17 the whole way: forest and lake country from the border to Ermelo, then five toll plazas on the way into Joburg.",
+      before: [
+        "Have a card or cash ready for five toll plazas: Ermelo, Trichardt, Leandra, Dalpark and Gosforth.",
+        "At the border, have your passport, the car's registration papers, and a letter from the bank or owner if the car isn't fully yours.",
+        "Plan to cross between 07:00 and 22:00. Some sources list it as open 24 hours, others don't, so check before a late trip.",
+        "Fill up in Ermelo; there's little between the border and town."
+      ],
+      when: [
+        "Cross the border in the morning, so you're past Ermelo and its trucks in daylight.",
+        "Queues are longest coming back into South Africa on the last day of a long weekend, after Easter and in early January.",
+        "Mist is common between the border and Ermelo, mostly early in the morning.",
+        "The N17 into Joburg is slow from 15:30 to 18:30 on weekdays, from Springs onwards."
+      ],
+      items: {
+        "Gosforth Toll Plaza": { detail: "The last plaza, near Germiston." },
+        "Dual carriageway ends at Springs": { title: "Dual carriageway starts at Springs", detail: "Until Springs the N17 has passing lanes instead. Wait for them; coal trucks are slow and hard to see past." },
+        "Trichardt Toll Plaza": { detail: "Between Bethal and Trichardt." },
+        "Ermelo Toll Plaza": { detail: "The first plaza, about 13 km past Ermelo." },
+        "Through Ermelo": { detail: "The N17 goes through town and shares a short stretch with the N11. Follow the N17 signs for Bethal." },
+        "Fill up in Ermelo": { detail: "The first big town after the border, with fuel, food and cash." },
+        "Timber trucks and livestock": { detail: "Slow trucks from the plantations and cattle near the villages after the border. Take care at dusk." },
+        "Border queues": { detail: "Longest on the last day of a long weekend, after Easter and in early January. Go early in the day if you can." },
+        "On to Mbabane": { title: "Coming from Mbabane", detail: "The MR3 brings you to the border. The Eswatini side is called Ngwenya." }
+      }
+    },
+    "joburg-upington": {
+      route: "N14 via Kathu, Kuruman, Vryburg and Ventersdorp",
+      summary: "The N14 all the way east, with no tolls: the edge of the Kalahari to Vryburg, then maize country to Krugersdorp.",
+      before: [
+        "No toll plazas on the N14.",
+        "Fill up in Upington, then at Kathu or Kuruman and in Vryburg.",
+        "Carry water. Summer afternoons near Upington are often over 35 degrees.",
+        "Check your tyres, including the spare. Help is far away on the first stretch."
+      ],
+      when: [
+        "Leave Upington at first light: it's cooler, and you have the whole day to reach Joburg.",
+        "Avoid the road between Upington and Kathu at dusk and at night, when kudu are about.",
+        "The West Rand is slow on weekdays from 15:30 to 18:30, so aim to arrive before or after that.",
+        TO_GAUTENG
+      ],
+      items: {
+        "Out of Joburg": { title: "Into Joburg", detail: "The N14 comes in through Tarlton to Krugersdorp. It's slow through the West Rand at weekday peaks." },
+        "Small towns": { detail: "The road runs through or past Delareyville and Sannieshof. Slow down for the town limits and speed humps." },
+        "Through Vryburg": { detail: "The N14 crosses the N18 in the middle of town. Follow the N14 signs for Delareyville." },
+        "Vryburg, Kuruman and Kathu": { title: "Kathu, Kuruman and Vryburg", detail: "The three main stops for fuel, food and a bed. Kuruman is roughly a third of the way." },
+        "Kudu at dusk": { detail: "Buck jump out from the bush along this road, most of all at sunset and at night. Start in daylight." },
+        "Going further": { title: "Coming from further west", detail: "The N14 from Springbok, Augrabies Falls and Kakamas and the R360 from the Kgalagadi park both come into Upington. Rest here before you carry on." }
+      }
+    },
+    "durban-mthatha": {
+      route: "N2 via Kokstad, Harding and Port Shepstone",
+      summary: "The N2 through the former Transkei to Kokstad, over the hills past Harding, then up the South Coast.",
+      before: [
+        "Drive in daylight only; livestock on the road is the biggest danger.",
+        "Have a card or cash for the Oribi Toll Plaza near Port Shepstone. It's the only toll on this route.",
+        "Fill up at Mthatha or Kokstad.",
+        "Check for roadworks before you go: work around KwaBhaca (Mount Frere) can bring stop-go delays and short closures."
+      ],
+      when: [
+        "Leave after sunrise and drive in daylight only: livestock, potholes and few streetlights until Kokstad.",
+        "Get out of Mthatha early, especially at month-end and on Fridays.",
+        "Avoid Amanzimtoti at weekday peaks, roughly 06:30 to 08:30 and 15:30 to 18:00.",
+        "Heading back towards KZN and Gauteng, the road is busiest in early January and after Easter."
+      ],
+      items: {
+        "Single-carriageway sections": { detail: "The N2 is narrow in places before Scottburgh. Overtake only on the passing lanes." },
+        "Oribi Toll Plaza": { detail: "Near Port Shepstone, where the N2 comes back to the coast." },
+        "N2 inland": { title: "N2 up the coast", detail: "At Port Shepstone, follow the N2 signs for Durban. The R61 goes the other way, to Margate." },
+        "Kokstad": { detail: "The N2 goes around the town, with fuel and food just off it. A good stop as you leave the Eastern Cape." },
+        "Brook's Nek": { detail: "Steep pass just before Kokstad with slow trucks. Be patient on the climb." }
+      }
+    },
+    "capetown-eastlondon": {
+      route: "N2 via Qonce and Makhanda to Gqeberha, then the Garden Route",
+      summary: "The N2 through the Eastern Cape, then the whole Garden Route and the Overberg to Cape Town. Plan it as two days.",
+      before: [
+        "Split it over two days. Storms River, Plettenberg Bay or Knysna is roughly halfway.",
+        "Have a card or cash for the Tsitsikamma Toll Plaza near Nature's Valley. It's the only toll on this route.",
+        "Do the stretch to Gqeberha in daylight: livestock and trucks on single carriageway.",
+        "Plan your arrival: the N2 through Somerset West is slow at peak times."
+      ],
+      when: [
+        "Leave East London at first light and stop for the night in the Tsitsikamma or Knysna.",
+        CT_PEAK,
+        SIRLOWRY,
+        "Traffic back to Cape Town is busiest in the first half of January and at the end of long weekends."
+      ],
+      items: {
+        "Sir Lowry's Pass wind and fog": { detail: "Strong southeasterly gusts in summer and mist in winter. It's a steep way down, so use a lower gear, especially towing." },
+        "Swellendam and Riversdale": { title: "Riversdale and Swellendam", detail: "Good fuel and food stops after Mossel Bay." },
+        "Kaaimans Pass": { detail: "Winding section between Wilderness and George, with roadworks in the area. Slow down on the bends." },
+        "Tsitsikamma Toll Plaza": { detail: "Near Nature's Valley, after the Bloukrans Bridge." },
+        "Gqeberha": { detail: "The biggest stop before George. Fill up before you carry on." },
+        "Single carriageway with trucks": { detail: "One lane each way for most of the way until the Addo turn-off. Overtake only with a clear view." },
+        "R72 coast road": { detail: "The R72 via Port Alfred and Alexandria is a little shorter and quieter. Fill up in East London; there's little before Port Alfred." },
+        "Traffic lights in Qonce": { detail: "Freeway and dual carriageway out of East London, then several sets of robots through Qonce (King William's Town)." }
+      }
+    },
+    "capetown-springbok": {
+      route: "N7 via Vanrhynsdorp, Clanwilliam and Malmesbury",
+      summary: "The N7 south all the way: wide open Namaqualand, the Olifants River valley, then Swartland wheat fields into Cape Town.",
+      before: [
+        "No toll plazas on the N7.",
+        "Fill up in Springbok. The towns before Vanrhynsdorp are small and far apart.",
+        "Carry water, and check your tyres and spare before you leave.",
+        "In flower season (around August and September), expect slow traffic and people parked on the verge."
+      ],
+      when: [
+        "Leave by mid-morning so you reach Cape Town in daylight.",
+        "Avoid the N7 into Cape Town from 06:00 to 09:00 on weekdays, and the N1 out of town from 15:30.",
+        "Summer afternoons in Namaqualand are very hot. Start early.",
+        "Traffic towards Cape Town is busiest on Sunday afternoons and at the end of school holidays."
+      ],
+      items: {
+        "Freeway ends after Malmesbury": { title: "Freeway starts at Malmesbury", detail: "Until there it's mostly single carriageway with trucks. Wait for the passing lanes." },
+        "Piekenierskloof Pass": { detail: "Long, winding pass between Citrusdal and Piketberg, with slow trucks. Roadworks here can bring stop-go delays." },
+        "Citrusdal and Clanwilliam": { title: "Clanwilliam and Citrusdal", detail: "Fuel, padstals and food just off the N7. Good places for a last break." },
+        "No shoulder": { detail: "The N7 has no tarred shoulder for long stretches until around Klawer. Keep left without dropping a wheel off the edge." },
+        "Vanrhynsdorp": { detail: "Roughly halfway, and the first bigger stop after Springbok." },
+        "Long, empty stretches": { detail: "More than 250 km with only Kamieskroon, Garies and Bitterfontein on the way. Fatigue is the main risk, so stop and stretch." },
+        "Animals and no lights": { detail: "Buck and livestock cross at night and there's little signal. Start in daylight." },
+        "On to Namibia": { title: "Coming from Namibia", detail: "Springbok is about 120 km from the Vioolsdrif border. Fill up and rest here before the long stretch south." }
+      }
+    },
+    "bloem-capetown": {
+      route: "N1 via Worcester, Beaufort West and Colesberg",
+      summary: "The N1 across the whole Karoo, with one toll at the start. Doable in a long day with two drivers, easier over two.",
+      before: [
+        "Have a card or cash ready for the Huguenot Tunnel. It's the only toll on this route.",
+        "Beaufort West is just under halfway, and the usual overnight stop.",
+        "Refuel when you're at half a tank. Karoo towns are far apart.",
+        "Pack water, snacks and a warm layer, and check all your tyres."
+      ],
+      when: [
+        "Leave Cape Town by 05:00, or split the drive with a night in Beaufort West.",
+        "Plan to do the Karoo in daylight. At night there are long dark stretches, animals on the road and tired truck drivers.",
+        "The N1 out of Cape Town jams on weekday afternoons from about 15:30.",
+        "The N1 north is busiest from 2 to 10 January and at the end of school holidays."
+      ],
+      items: {
+        "Leaving Bloemfontein": { title: "Into Bloemfontein", detail: "The N1 skirts the city to the west. Take the right exit for your suburb." },
+        "Small Free State towns": { detail: "Springfontein, Trompsburg and Edenburg have fuel, but fill up before your tank runs low." },
+        "Colesberg": { detail: "Popular fuel and overnight stop, about 35 km before you cross the Orange River." },
+        "Empty Karoo stretches": { detail: "Long gaps between Three Sisters, Richmond and Hanover. Stop before you get tired, not after." },
+        "Three Sisters junction": { detail: "About 75 km after Beaufort West, the N12 to Kimberley splits off. Stay on the N1 for Colesberg." },
+        "Beaufort West to Laingsburg": { title: "Laingsburg to Beaufort West" },
+        "Hex River Pass": { detail: "Long, steep climb out of the Hex River Valley after De Doorns. Expect slow trucks on the way up, and be patient behind them." },
+        "Robots in Worcester": { detail: "The N1 has traffic lights at Worcester. The freeway ends before it, so slow down in time." },
+        "Huguenot Tunnel": { detail: "Tolled tunnel just past Paarl. The free Du Toitskloof Pass (R101) goes over the mountain instead but is slower and steep." },
+        "Cape Town end": { title: "Leaving Cape Town", detail: "The N1 out past Bellville to Paarl jams on weekday afternoons from about 15:30. An early start misses it." }
+      }
+    },
+    "richardsbay-hluhluwe": {
+      route: "R618 from Nyalazi Gate to Mtubatuba, then the N2 south",
+      summary: "A rural road from the park's Nyalazi Gate to Mtubatuba, then a short run down the N2 through timber country. No tolls.",
+      before: [
+        "Be out of the gate before closing time. It's strictly enforced.",
+        "Fill up in Mtubatuba if you're low. In the park, fuel is sold only at Hilltop Camp.",
+        "Leave with daylight to spare: people, cattle and game use the R618.",
+        "Check Mtubatuba on the traffic news before you go. Protests have closed the N2 there before."
+      ],
+      when: [
+        "Gate closing times are strictly enforced. Start back from the far side of the park well before closing.",
+        "Drive the R618 and N2 in daylight. People, cattle and wild animals use the road, and there's little lighting.",
+        "December and Easter: the N2 south is busiest at the end of the holidays and on Sunday afternoons."
+      ],
+      items: {
+        "Onto the N2 north": { title: "Into Richards Bay", detail: "Turn off the N2 at the signs for Richards Bay. Empangeni is on the other side of the N2." },
+        "Single carriageway from the R34": { title: "Single carriageway to the R34", detail: "The N2 is one lane each way until the R34. There have been deadly head-on crashes between Mtubatuba and KwaMbonambi, so don't overtake on rises or near junctions." },
+        "R618 west at Mtubatuba": { title: "Onto the N2 at Mtubatuba", detail: "From Nyalazi Gate, take the R618 east for about 26 km to the N2, then head south for Richards Bay." },
+        "Last town for fuel": { title: "First town for fuel", detail: "Mtubatuba is the first town with fuel and shops after Nyalazi Gate." },
+        "Staying at Hilltop Camp?": { title: "Coming from Hilltop Camp?", detail: "Memorial Gate is closer. It brings you to the N2 at Hluhluwe, further north. It's a longer drive, but with less of it at park speed." }
+      }
+    }
   } }
   ];
 
@@ -2850,6 +3538,7 @@ window.HKR_ROUTE_PATHS = (() => {
     for (const [title, words] of Object.entries(items)) { const it = find(title); if (g.live) it.back = words; }
     for (const [title, words] of Object.entries(fixes)) { const it = find(title); if (g.live) Object.assign(it, words); }
     if (g.live) r.back = back;
+    if (g.newPages) r.newPages = true;   // Google hasn't listed these before, so build-guides.js gives the return page its own description
   }
   window.HKR_RETURN_GROUPS = RETURNS.map(g => ({ group: g.group, live: g.live, guides: Object.keys(g.guides) }));
 })();
@@ -2864,7 +3553,8 @@ window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2
     "Pumulani Toll Plaza": 16.5, "Carousel Toll Plaza": 75, "Kranskop Toll Plaza": 61.5, "Nyl Toll Plaza": 79.5,
     "Diamond Hill Toll Plaza": 51, "Middelburg Toll Plaza": 84, "Machado Toll Plaza": 126, "Nkomazi Toll Plaza": 95,
     "King Shaka ramp toll": 8.5, "oThongathi Toll Plaza": 15.5, "Mvoti Toll Plaza": 18.5, "Mtunzini Toll Plaza": 63.5,
-    "Oribi Toll Plaza": 41, "Tsitsikamma Toll Plaza": 73, "Ladysmith (N11) ramp toll": 62, "Capricorn Toll Plaza": 63.5, "Baobab Toll Plaza": 61.5
+    "Oribi Toll Plaza": 41, "Tsitsikamma Toll Plaza": 73, "Ladysmith (N11) ramp toll": 62, "Capricorn Toll Plaza": 63.5, "Baobab Toll Plaza": 61.5,
+    "Gosforth Toll Plaza": 17, "Dalpark Toll Plaza": 15.5, "Leandra Toll Plaza": 50.5, "Trichardt Toll Plaza": 25, "Ermelo Toll Plaza": 45
   };
   const TEXT = {
     "Three N1 toll plazas": "R197.50 for all three",
@@ -2878,7 +3568,9 @@ window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2
     "capetown-gqeberha": 73, "pmb-durban": 16.5, "dundee-durban": 148.5, "durban-stlucia": 97.5, "joburg-eastlondon": 197.5,
     "bloem-durban": 265, "joburg-mbombela": 210, "joburg-clarens": 67,
     "joburg-beitbridge": 357.5, "joburg-mthatha": 331, "durban-richardsbay": 97.5, "joburg-lebombo": 305, "durban-underberg": 16.5,
-    "umhlanga-ballito": 15.5, "joburg-ballito": 363, "joburg-jbay": 197.5, "durban-coffeebay": 41
+    "umhlanga-ballito": 15.5, "joburg-ballito": 363, "joburg-jbay": 197.5, "durban-coffeebay": 41,
+    "joburg-george": 197.5, "joburg-hazyview": 210, "joburg-hoedspruit": 84, "joburg-sodwana": 153, "joburg-eswatini": 153,
+    "durban-mthatha": 41, "capetown-eastlondon": 73, "bloem-capetown": 54.5
   };
   const rand = n => "R" + n.toFixed(2);
   for (const r of window.HKR_ROUTES) {
@@ -2896,9 +3588,9 @@ window.HKR_TOLL_PAGES = {
   "n3-toll-fees-johannesburg-to-durban": { label: "Every N3 toll gate and fee, Johannesburg to Durban",
     guides: ["durban-joburg", "joburg-ballito", "joburg-southcoast", "joburg-mthatha", "bloem-durban", "dundee-durban", "durban-drakensberg", "joburg-clarens"] },
   "n1-toll-fees-johannesburg-to-cape-town": { label: "Every N1 toll gate and fee, Johannesburg to Cape Town",
-    guides: ["joburg-capetown", "joburg-bloem", "joburg-gqeberha", "joburg-jbay", "joburg-eastlondon"] },
+    guides: ["joburg-capetown", "joburg-bloem", "joburg-gqeberha", "joburg-jbay", "joburg-eastlondon", "joburg-george", "bloem-capetown"] },
   "n1-toll-fees-pretoria-to-polokwane-and-beitbridge": { label: "Every N1 North toll gate and fee, Pretoria to Beitbridge",
     guides: ["pretoria-polokwane", "joburg-beitbridge"] },
   "n4-toll-fees-pretoria-to-mbombela-and-kruger": { label: "Every N4 toll gate and fee, Pretoria to Kruger",
-    guides: ["pretoria-kruger", "joburg-mbombela", "joburg-lebombo", "joburg-panorama"] }
+    guides: ["pretoria-kruger", "joburg-mbombela", "joburg-lebombo", "joburg-panorama", "joburg-hazyview", "joburg-hoedspruit"] }
 };

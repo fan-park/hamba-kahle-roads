@@ -2,7 +2,7 @@
 
 *Hamba kahle* means "go well". Drivers type their trip ("Durban to Joburg") and get a route guide of what to look out for, plus live reports from other drivers. They can report potholes and hazards with one tap.
 
-This version runs **free**: 54 route guides (42 trips and 12 daily commutes) are written into the site, so no AI service is needed.
+This version runs **free**: 65 route guides (53 trips and 12 daily commutes) are written into the site, so no AI service is needed.
 
 Toll fee pages (`tolls/`, linked from the footer) are built from the same fees in `routes.js` by `node tools/build-guides.js`, so updating FEES each March updates the guides and the toll pages together.
 
@@ -12,7 +12,7 @@ Toll fee pages (`tolls/`, linked from the footer) are built from the same fees i
 |---|---|
 | `index.html`, `road.css`, `app.js` | The website itself, in the Road look |
 | `tools/old-look.html`, `styles.css` | The old look, for guides and toll pages that haven't been switched to Road yet |
-| `routes.js` | The 54 route guides. Edit this file to change or add guides |
+| `routes.js` | The 65 route guides. Edit this file to change or add guides |
 | `guide-render.js` | How a guide is drawn. Used by the live site and by the builder, so change a guide's layout here once |
 | `config.js` | Where you paste your database address and public key |
 | `supabase/schema.sql` | Creates the database tables and security rules |
