@@ -303,7 +303,7 @@ window.HKR_ROUTES = [
   summary: "A short weekend drive. Traffic around Hartbeespoort and the toll plazas on the N4 are the main things to plan for.",
   before: [
     "Have a card or cash for the Bakwena toll plazas on the N4.",
-    "Leave before 9:00 on Saturday to beat weekend traffic.",
+    "Leave before 08:00 on Saturday to beat weekend traffic.",
     "Check Pilanesberg gate times if you're doing a game drive."
   ],
   legs: [
