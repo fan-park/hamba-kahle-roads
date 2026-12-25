@@ -903,7 +903,8 @@ document.addEventListener("click", e => { if (e.target.closest("#tiles button, #
 const guideStats = (() => {
   try { if (/[?&]nostats=1/.test(location.search)) store.set("hkr-nostats", "1"); } catch (_) {}
   const off = () => store.get("hkr-nostats") === "1" || !CONNECTED;
-  let cur = null, observer = null;
+  // cur is the reading record: sent once, then cleared, when the page is hidden. open is the guide on screen: it stays, so votes still work afterwards.
+  let cur = null, open = null, observer = null;
   const DEPTHS = ["top", "when to drive", "middle", "end"];
   function band(ms) { return ms < 10000 ? "under 10s" : ms < 60000 ? "10-60s" : ms < 180000 ? "1-3 min" : "over 3 min"; }
   function send() {
@@ -935,10 +936,11 @@ const guideStats = (() => {
   });
   window.addEventListener("pagehide", send);
   return {
-    get current() { return cur; },
+    get current() { return open; },
     start(route, reversed, here) {
       send();
       cur = { route_id: route.id, reversed: !!reversed, key: route.id + (reversed ? ":r" : ""), here, t0: Date.now(), hiddenMs: 0, depth: 0, actions: new Set(), sent: false };
+      open = { route_id: cur.route_id, reversed: cur.reversed, key: cur.key };
       if (here) cur.actions.add("use my location");
       setTimeout(watch, 0);
     },
