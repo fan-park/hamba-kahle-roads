@@ -61,9 +61,9 @@
   </nav>
   <p>Hamba Kahle Roads, a Superfan project<br>officialsuperfanhq@gmail.com</p>
 </div></footer>
-<script>/* Visitor stats (Vercel). Skipped on devices that opened the site with ?nostats=1, so our own visits don't count. */
+<script>/* Visitor stats (Vercel). Skipped on devices that opened the site with ?nostats=1, so our own visits don't count, and on test copies. */
 (function () { var off = false;
-  try { off = /[?&]nostats=1/.test(location.search) || localStorage.getItem("hkr-nostats") === "1"; } catch (e) {}
+  try { off = /\.vercel\.app$/.test(location.hostname) || /[?&]nostats=1/.test(location.search) || localStorage.getItem("hkr-nostats") === "1"; } catch (e) {}
   if (off) return; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); })();</script>
 </body>
 </html>
