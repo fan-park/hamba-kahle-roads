@@ -25,10 +25,12 @@ function swapName(name) {
 function orient(route, reversed) {
   if (!reversed) return route;
   // Guides with their own return wording (route.back, and item.back on single lines) use it here.
+  // It lives at the end of routes.js, and goes live in groups.
+  const leg = name => route.back ? swapName(name).replace(/^E([A-Z])/, "e$1").replace(/ to The /, " to the ") : swapName(name);
   return { ...route, ...route.back, reversed: true, title: swapName(route.title),
     // The rest are written one way; say so, so exits and lane tips aren't taken literally on the return trip.
     reverseNote: route.back ? "" : "This guide was written for " + route.title + ". The same roads apply on your trip, but read exits, merges and lane tips the other way round.",
-    legs: route.legs.slice().reverse().map(l => ({ name: swapName(l.name), items: l.items.slice().reverse().map(it => ({ ...it, ...it.back })) })) };
+    legs: route.legs.slice().reverse().map(l => ({ name: leg(l.name), items: l.items.slice().reverse().map(it => ({ ...it, ...it.back })) })) };
 }
 
 /* The toll plazas on a guide, when their fees add up to its total. */
