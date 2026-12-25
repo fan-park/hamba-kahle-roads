@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" class="road">
 <head>
+<base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hamba Kahle Roads | South African Road Tips &amp; Reports</title>
@@ -20,89 +21,51 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=Overpass+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="road.css">
 </head>
-<body>
+<body data-view="home">
 
-<header class="mast">
+<header class="bar"><div class="wrap">
+  <h1 class="brand-h1"><a class="logo" href="./"><img src="icons/logo-mark.svg" alt="" width="36" height="36"><span>Hamba Kahle <b>Roads</b></span></a></h1>
+  <div class="home-only" id="account"></div>
+  <button class="bar-btn guide-only" id="share-open" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M8 11H5.500v9.500h13V11H16"/></svg>Share</button>
+</div></header>
+
+<section class="hero home-only"><svg class="scene" viewBox="0 0 390 560" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><circle class="sun" cx="300" cy="172" r="62"/><path class="ground" d="M233 150h134v5H233zM233 161h134v4H233zM-900 172h2400v900H-900z"/><path class="tar" d="M297 172h6l327 448H-30Z"/><path class="edge" d="M297 172-30 620M303 172l327 448"/><path class="sun" d="M298.6 180.0H301.4L301.6 185.0H298.4ZM298.3 188.8H301.7L302.1 201.2H297.9ZM297.6 210.6H302.4L303.0 230.6H297.0ZM296.6 245.6H303.4L304.2 273.1H295.8ZM295.1 293.8H304.9L305.9 328.8H294.1ZM293.3 355.0H306.7L308.0 397.5H292.0ZM291.1 429.4H308.9L310.4 479.4H289.6ZM288.5 516.9H311.5L313.3 574.4H286.7ZM285.4 617.5H314.6L316.5 682.5H283.5Z"/></svg>
   <div class="wrap">
-    <div class="topbar">
-      <h1 class="brand-h1"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></h1>
-      <div class="account" id="account"></div>
-    </div>
-    <p class="tag"><em>Hamba kahle</em> means "go well". Tell us where you're driving and we'll show you what to watch for on the way.</p>
-    <section class="mytrips" id="mytrips" aria-labelledby="mytrips-title" hidden>
-      <div class="mytrips-head"><h2 id="mytrips-title">Your trips</h2><span class="mytrips-note">Saved on this device</span></div>
-      <div class="mytrips-list" id="mytrips-list"></div>
-    </section>
-    <section class="welcome" id="welcome" aria-labelledby="welcome-title" hidden>
-      <div class="welcome-head">
-        <h2 id="welcome-title">New here?</h2>
-        <button class="welcome-x" id="welcome-close" type="button" aria-label="Close">×</button>
-      </div>
-      <p class="welcome-text">Pick a trip and you'll see the potholes, risky stretches, tolls, fuel stops and best lanes, plus anything other drivers have spotted lately. Seen something yourself? One tap tells the next driver.</p>
-      <p class="welcome-note">No app needed: <button class="linkbtn welcome-link" type="button" data-install>add it to your home screen</button>.</p>
-      <div class="welcome-actions">
-        <button class="btn small" id="welcome-try" type="button">Try Durban to Joburg</button>
-        <button class="welcome-ok" id="welcome-ok" type="button">Got it</button>
-      </div>
-    </section>
+    <h2 class="ask">Where are you driving?</h2>
     <form class="planner" id="planner" novalidate>
-      <div class="field sg-wrap"><div class="label-row"><label for="p-from">From</label><button class="linkbtn here-btn" id="p-here" type="button">Use my location</button></div><input type="text" id="p-from" placeholder="Durban" autocomplete="off" maxlength="60" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg-from"><div class="suggest" id="sg-from" role="listbox" hidden></div></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="field sg-wrap"><label for="p-to">To</label><input type="text" id="p-to" placeholder="Johannesburg" autocomplete="off" maxlength="60" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg-to"><div class="suggest" id="sg-to" role="listbox" hidden></div></div>
-      <button class="btn" id="p-go" type="submit">What to look out for</button>
+      <div class="f sg-wrap"><label for="p-from">From</label><input type="text" id="p-from" placeholder="Durban" autocomplete="off" maxlength="60" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg-from"><button class="loc" id="p-here" type="button" aria-label="Use my location"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.300"/></svg></button><div class="suggest" id="sg-from" role="listbox" hidden></div></div>
+      <div class="f sg-wrap"><label for="p-to">To</label><input type="text" id="p-to" placeholder="Johannesburg" autocomplete="off" maxlength="60" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg-to"><div class="suggest" id="sg-to" role="listbox" hidden></div></div>
+      <button class="btn main" id="p-go" type="submit">Show my route</button>
     </form>
-    <div class="popular" id="popular"><span class="eyebrow">Popular</span></div>
-    <label class="guides"><span class="eyebrow" id="guides-label">All route guides</span>
-      <select id="p-guides"><option value="">Choose a route…</option></select>
-    </label>
-  </div>
-</header>
-
-<div class="setup-banner" id="setup-banner" hidden>
-  <div class="wrap">This site isn't connected to its database yet, so you're seeing an example report. Follow step 2 in README.md to connect it.</div>
-</div>
-
-<section class="briefing-band" id="briefing" hidden aria-live="polite">
-  <div class="wrap" id="briefing-body"></div>
-</section>
-
-<section class="quick-band">
-  <div class="wrap">
-    <div class="quick-head">
-      <div>
-        <h2 class="quick-title">Spotted something on the road?</h2>
-        <p class="note">Passengers, or once you've stopped. Never while driving. Locations are rounded to about 100 m.</p>
-      </div>
-      <label class="field road-field"><span>Road you're on</span>
-        <span class="inline">
-          <input type="text" id="qk-road" placeholder="e.g. N3 Northbound" maxlength="40">
-          <button class="btn ghost small" id="qk-locate" type="button">Use my location</button>
-        </span>
-      </label>
-    </div>
-    <div class="tiles" id="tiles"></div>
-    <p class="note" id="qk-status" hidden></p>
   </div>
 </section>
 
-<section class="map-band" hidden>
-  <div class="wrap">
-    <div class="map-head">
-      <h2>Reports on the map</h2>
-      <span class="note">Tap a pin for details.</span>
-    </div>
-    <div id="map" role="region" aria-label="Map of road reports"></div>
-  </div>
+<div class="setup-banner" id="setup-banner" hidden><div class="wrap">This site isn't connected to its database yet, so you're seeing an example report. Follow step 2 in README.md to connect it.</div></div>
+
+<section id="briefing" hidden>
+  <div id="briefing-body"></div>
 </section>
 
-<div class="search-band">
-  <div class="wrap">
-    <label for="q">Search reports</label>
-    <input type="text" id="q" placeholder="Road or area, e.g. N1, M1 North, William Nicol" autocomplete="off">
+<main class="home-only"><div class="wrap">
+  <section class="mytrips sec" id="mytrips" aria-labelledby="mytrips-title" hidden>
+    <h2 id="mytrips-title">Your trips</h2>
+    <div class="rows" id="mytrips-list"></div>
+    <p class="note">Saved on this device</p>
+  </section>
+  <p class="tag"><em>Hamba kahle</em> means "go well". Tell us where you're driving and we'll show you what to watch for on the way.</p>
+  <section class="sec" id="check"></section>
+  <details class="fold" id="all-guides"><summary id="guides-label">All route guides</summary><div id="guide-list"></div></details>
+</div></main>
+
+<!-- Shown once drivers have reported something -->
+<section class="reports home-only" id="reports" hidden><div class="wrap">
+  <h2 id="feed-title">Latest from the road</h2>
+  <div class="search-band">
+    <label class="field" for="q">Search reports<input type="text" id="q" placeholder="Road or area, e.g. N1, M1 North, William Nicol" autocomplete="off"></label>
     <div class="chips" id="age-chips" role="group" aria-label="How recent">
       <button class="chip" data-age="1" aria-pressed="false" type="button">Today</button>
       <button class="chip" data-age="3" aria-pressed="true" type="button">3 days</button>
@@ -110,13 +73,19 @@
       <button class="chip" id="near-me" aria-pressed="false" type="button">Near me</button>
     </div>
   </div>
-</div>
+  <div id="stats" aria-live="polite"></div>
+  <div class="map-band" hidden><div id="map" role="region" aria-label="Map of road reports"></div></div>
+  <div class="feed" id="feed"></div>
+</div></section>
 
-<main>
-  <div class="wrap">
-    <div class="side">
-      <details class="panel more" id="detail-panel">
-        <summary>Add a detailed report</summary>
+<section class="report quick-band"><div class="wrap">
+  <h2>Spotted something on the road?</h2>
+  <p>Passengers, or once you've stopped. <b>Never while driving.</b></p>
+  <div class="road-in"><label class="field" for="qk-road">Road you're on<input type="text" id="qk-road" placeholder="e.g. N3 Northbound" maxlength="40"></label><button class="btn" id="qk-locate" type="button">Use my location</button></div>
+  <div class="tiles" id="tiles"></div>
+  <p class="note" id="qk-status" hidden></p>
+  <p class="note">Locations are rounded to about 100 m.<span class="home-only" id="no-reports" hidden> No driver reports in the last few days.</span></p>
+  <details class="fold" id="detail-panel"><summary>Add a detailed report</summary>
         <form id="form" novalidate>
           <div class="row2">
             <label class="field"><span>Road</span><input type="text" id="f-road" placeholder="N1" maxlength="40" required></label>
@@ -138,48 +107,45 @@
           <button class="btn" id="f-submit" type="submit">Post report</button>
           <div class="msg" id="f-msg" hidden></div>
         </form>
-      </details>
+  </details>
+</div></section>
 
-      <div class="panel official">
-        <div><div class="eyebrow">Official sources</div><h2>Check before you go</h2></div>
-        <ul>
-          <li><a href="https://www.nra.co.za" target="_blank" rel="noopener">SANRAL traffic advisories</a><span class="note">National road closures and major incidents.</span></li>
-          <li><a href="https://x.com/N3Route" target="_blank" rel="noopener">@N3Route on X</a><span class="note">Live N3 updates, Durban to Joburg.</span></li>
-          <li><span>N3 Helpline (24h): <a class="num" href="tel:0800634357">0800 63 43 57</a></span><span class="note">Breakdowns or problems on the N3 toll route.</span></li>
-          <li><span>Emergency from a cellphone: <a class="num" href="tel:112">112</a></span><span class="note">Police <a href="tel:10111">10111</a> · Ambulance <a href="tel:10177">10177</a></span></li>
-        </ul>
-      </div>
-    </div>
+<section class="sec sources"><div class="wrap two">
+  <div><h2>Check before you go</h2>
+    <ul class="src">
+      <li><a href="tel:112"><b>Emergency from a cellphone</b><i>112</i></a></li>
+      <li><a href="tel:10111"><b>Police</b><i>10111</i></a></li>
+      <li><a href="tel:10177"><b>Ambulance</b><i>10177</i></a></li>
+      <li><a href="tel:0800634357"><b>N3 Helpline (24h)</b><i>0800 63 43 57</i><small>Breakdowns or problems on the N3 toll route.</small></a></li>
+      <li><a href="https://www.nra.co.za" target="_blank" rel="noopener"><b>SANRAL traffic advisories</b><i class="chev"></i><small>National road closures and major incidents.</small></a></li>
+      <li><a href="https://x.com/N3Route" target="_blank" rel="noopener"><b>@N3Route on X</b><i class="chev"></i><small>Live N3 updates, Durban to Joburg.</small></a></li>
+    </ul></div>
+  <div class="follow home-only"><h2>WhatsApp road updates</h2><p>Follow Road Watch for roadworks, closures and fuel prices every Thursday. Free, and no one sees your number.</p><a class="btn wa-follow" href="https://whatsapp.com/channel/0029Vb9aVQIFCCoRCOsyE62f" target="_blank" rel="noopener">Follow Road Watch</a></div>
+</div></section>
 
-    <section class="feed-col">
-      <div class="check" id="check" aria-live="polite"></div>
-      <div class="feed-head">
-        <h2 id="feed-title">Latest from the road</h2>
-        <span class="eyebrow" id="feed-count"></span>
-      </div>
-      <div class="feed" id="feed"></div>
-    </section>
+<footer class="foot"><div class="wrap">
+  <p>Reports come from drivers and may be out of date. Always obey road signs and officials.</p>
+  <nav class="foot-links" aria-label="Site information">
+    <a href="tolls/">Toll fees 2026</a>
+    <a class="wa-follow" href="https://whatsapp.com/channel/0029Vb9aVQIFCCoRCOsyE62f" target="_blank" rel="noopener">WhatsApp road updates</a>
+    <a href="https://www.facebook.com/hambakahleroads" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/hambakahleroads" target="_blank" rel="noopener">Instagram</a>
+    <button class="linkbtn" id="feedback-open" type="button">Send feedback</button>
+    <button class="linkbtn" id="install" type="button" data-install hidden>Add to home screen</button>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+  <p>Hamba Kahle Roads, a Superfan project<br>officialsuperfanhq@gmail.com</p>
+</div></footer>
+
+<dialog id="share">
+  <div class="dialog-body">
+    <h2>Share this guide</h2>
+    <div id="share-body"></div>
+    <div class="dialog-actions"><button class="btn ghost" type="button" id="share-close">Close</button></div>
   </div>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <span>Hamba Kahle Roads, a Superfan project · <span class="num">officialsuperfanhq@gmail.com</span> · Reports come from drivers and may be out of date. Always obey road signs and officials.</span>
-    <nav class="foot-links" aria-label="Site information">
-      <a class="wa-follow" href="https://whatsapp.com/channel/0029Vb9aVQIFCCoRCOsyE62f" target="_blank" rel="noopener">WhatsApp road updates</a>
-      <a href="tolls/">Toll fees 2026</a>
-      <a href="https://www.facebook.com/hambakahleroads" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/hambakahleroads" target="_blank" rel="noopener">Instagram</a>
-      <button class="linkbtn" id="feedback-open" type="button">Send feedback</button>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <button class="linkbtn" id="install" type="button" data-install hidden>Add to home screen</button>
-    </nav>
-  </div>
-</footer>
-
-<button class="feedback-tab" id="feedback-tab" type="button">Feedback</button>
+</dialog>
 
 <dialog id="feedback">
   <form method="dialog" id="feedback-form" class="dialog-body">

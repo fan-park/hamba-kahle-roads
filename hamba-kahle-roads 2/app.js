@@ -22,11 +22,14 @@ if (sb && TEST_COPY) {
   };
 }
 
+/* The page's own look: Road (index.html) or the old one (tools/old-look.html). See ROAD in guide-render.js. */
+const ROAD = document.documentElement.classList.contains("road");
+
 /* ---------- Vocabulary ---------- */
 const TYPES = [
   ["pothole","Pothole"],["lane","Lane closed"],["works","Roadworks"],["robots","Robots out"],
-  ["flood","Flooding"],["debris","Debris / loose gravel"],["crash","Crash"],["hotspot","Smash-and-grab spot"],
-  ["slow","Bottleneck"],["fog","Fog / low visibility"],["tip","Local tip"]
+  ["flood","Flooding"],["debris",ROAD ? "Debris or loose gravel" : "Debris / loose gravel"],["crash","Crash"],["hotspot","Smash-and-grab spot"],
+  ["slow","Bottleneck"],["fog",ROAD ? "Fog or low visibility" : "Fog / low visibility"],["tip","Local tip"]
 ];
 const QUICK = ["pothole","crash","slow","robots","works","debris","flood","fog"];
 const LANES = [["left","Keep left"],["middle","Middle lane"],["right","Keep right"],["any","Any lane"]];
@@ -37,9 +40,14 @@ const label = (list, k) => (list.find(x => x[0] === k) || [k, k])[1];
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
+/* The planner, search, map and feed are on the homepage only in the Road look, so check a part is there first. */
+const on = (id, type, fn) => { const el = $(id); if (el) el.addEventListener(type, fn); };
+const icon = body => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+const GO = icon('<path d="M20.500 3.500 3.500 10.700l7.300 2.500 2.500 7.300Z"/>');   // the direction arrow
 const norm = s => (s || "").toLowerCase().replace(/\s+/g, " ").trim();
 // How a guide is drawn lives in guide-render.js, which also makes the saved pages Google reads.
-const { esc, slug, orient, item: itemHtml, guide: guideHtml } = window.HKR_GUIDE;
+const { esc, slug, orient, isRoad } = window.HKR_GUIDE;
+const itemHtml = ROAD ? window.HKR_GUIDE.roadItem : window.HKR_GUIDE.item, guideHtml = ROAD ? window.HKR_GUIDE.roadGuide : window.HKR_GUIDE.guide;
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
@@ -124,12 +132,13 @@ function displayName() {
 }
 function renderAccount() {
   const el = $("account");
+  if (!el) return;
   if (!CONNECTED) { el.innerHTML = ""; return; }
   if (state.user) {
-    el.innerHTML = `<span>Signed in${displayName() ? " as " + esc(displayName()) : ""}</span><button type="button" id="signout">Sign out</button>`;
+    el.innerHTML = `<span>Signed in${displayName() ? " as " + esc(displayName()) : ""}</span><button type="button" class="bar-btn" id="signout">Sign out</button>`;
     $("signout").onclick = signOutHere;
   } else {
-    el.innerHTML = `<button type="button" id="signin-open">Sign in to post</button>`;
+    el.innerHTML = `<button type="button" class="bar-btn" id="signin-open">${ROAD ? "Sign in" : "Sign in to post"}</button>`;
     $("signin-open").onclick = openSignIn;
   }
 }
@@ -317,7 +326,7 @@ async function quickReport(type, btn) {
 
 /* ---------- Map ---------- */
 let map = null, layer = null, didFit = false;
-if (window.L) {
+if (window.L && $("map")) {
   map = L.map("map", { scrollWheelZoom: false }).setView([-28.6, 25.5], 5);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -338,7 +347,7 @@ function renderMap(list) {
     const stale = r.cleared > r.confirms;
     const m = L.circleMarker([r.lat, r.lng], {
       radius: 9, weight: 3, color: "#262c2a", fillColor: SEV_COLOR[r.sev] || SEV_COLOR[""], fillOpacity: stale ? 0.35 : 0.95
-    }).bindPopup(`<b>${esc(r.road)}${r.dir ? " " + esc(r.dir) : ""}</b><br>${esc(label(TYPES, r.type))}${r.sev ? " · " + esc(label(SEVS, r.sev)) : ""}${r.lane ? " · " + esc(label(LANES, r.lane)) : ""}<br>${r.note ? esc(r.note) + "<br>" : ""}<small>${r.example ? "Example" : esc(ago(r.createdAt))}</small>`);
+    }).bindPopup(`<b>${esc(r.road)}${r.dir ? " " + esc(r.dir) : ""}</b><br>${esc(label(TYPES, r.type))}${r.sev ? (ROAD ? ", " : " · ") + esc(label(SEVS, r.sev)) : ""}${r.lane ? (ROAD ? ", " : " · ") + esc(label(LANES, r.lane)) : ""}<br>${r.note ? esc(r.note) + "<br>" : ""}<small>${r.example ? "Example" : esc(ago(r.createdAt))}</small>`);
     m.addTo(layer); pts.push([r.lat, r.lng]);
   });
   if (state.near) {
@@ -363,6 +372,14 @@ function visible() {
 /* Until drivers are reporting, the homepage leads with the busiest holiday guides instead of an empty feed. */
 const PLAN_ROUTES = [["durban-joburg", true], ["joburg-mthatha", false], ["joburg-ballito", false], ["joburg-capetown", false], ["durban-portstjohns", false], ["joburg-beitbridge", false]];
 function renderPlan(el) {
+  if (ROAD) {   // the same list, drawn once: it doesn't depend on driver reports
+    if (el.innerHTML) return;
+    el.innerHTML = `<h2>Planning a long drive?</h2><ul class="rows">${PLAN_ROUTES.map(([id, rev]) => {
+      const r = ROUTES.find(x => x.id === id); if (!r) return "";
+      return `<li><a href="${esc(guidePath(r, rev))}" data-g="${esc(id)}" data-rev="${rev ? 1 : ""}"><b>${esc(orient(r, rev).title)}</b><span>${esc(Math.round(r.distanceKm).toLocaleString("en-ZA"))} km, ${esc(r.driveTime.replace(/^About/, "about"))}</span><i class="fee${r.tollTotal ? "" : " word"}">${esc(r.tollTotal || "Tolls vary")}</i><i class="chev"></i></a></li>`;
+    }).join("")}</ul><p class="more"><a href="tolls/">All toll fees 2026</a></p>`;
+    return;
+  }
   const rows = PLAN_ROUTES.map(([id, rev]) => {
     const r = ROUTES.find(x => x.id === id); if (!r) return "";
     const g = orient(r, rev);
@@ -384,7 +401,20 @@ function renderPlan(el) {
     setTimeout(() => qkRoad.focus({ preventScroll: true }), 400);
   };
 }
+/* Road: search, map and reports only show once drivers have reported something (or the reports couldn't be loaded). */
+function renderReports(list) {
+  const any = state.reports.some(r => !r.example), real = list.filter(r => !r.example);
+  const noReports = $("no-reports"); if (noReports) noReports.hidden = any || !state.loaded || state.loadError;
+  if (!$("reports")) return;
+  renderPlan($("check"));
+  $("reports").hidden = !any && !state.loadError;
+  const n = real.filter(r => r.type !== "tip").length, avoid = real.filter(r => r.sev === "avoid").length, lanes = {};
+  real.forEach(r => { if (r.lane && r.lane !== "any") lanes[r.lane] = (lanes[r.lane] || 0) + 1; });
+  const top = Object.entries(lanes).sort((a, b) => b[1] - a[1])[0];
+  $("stats").innerHTML = real.length ? `<p>${n} hazard${n === 1 ? "" : "s"} reported${avoid ? `, ${avoid} marked "avoid"` : ""}.${top ? ` <b>${esc(label(LANES, top[0]))}</b> is recommended by ${top[1]} driver${top[1] === 1 ? "" : "s"}.` : ""}</p>` : "";
+}
 function renderCheck(list) {
+  if (ROAD) { renderReports(list); return; }
   const el = $("check");
   const where = state.near ? "Within 30 km of you" : state.q ? esc(state.q) : "All roads";
   const real = list.filter(r => !r.example);
@@ -424,6 +454,8 @@ function renderCheck(list) {
     ${topLane ? `<div><span class="lane-sign">${esc(label(LANES, topLane[0]))}</span><span class="lane-note">${topLane[1]} driver${topLane[1] === 1 ? "" : "s"} recommend it</span></div>` : ""}`;
 }
 
+const SEP = ROAD ? ", " : " · ";
+const voteCount = n => ROAD ? ` (${n})` : ` · ${n}`;
 function card(r) {
   const stale = r.cleared > r.confirms;
   const mine = !!state.user && state.myReports.has(r.id);
@@ -440,11 +472,11 @@ function card(r) {
     ${r.where ? `<div class="where">${esc(r.where)}</div>` : ""}
     ${r.note ? `<p class="body-text">${esc(r.note)}</p>` : ""}
     <div class="meta">
-      <span>${esc(r.authorName || "A driver")} · ${r.example ? "2h ago" : ago(r.createdAt)}${r.quick ? " · quick report" : ""}${typeof r.lat === "number" ? ` · <button class="linkbtn" data-act="map" data-id="${esc(r.id)}">on map</button>` : ""}${r.trip ? " · trip: " + esc(label(TRIPS, r.trip).toLowerCase()) : ""}${stale ? " · probably cleared" : ""}</span>
+      <span>${esc(r.authorName || "A driver")}${SEP}${r.example ? "2h ago" : ago(r.createdAt)}${r.quick ? SEP + "quick report" : ""}${typeof r.lat === "number" ? `${SEP}<button class="linkbtn" data-act="map" data-id="${esc(r.id)}">on map</button>` : ""}${r.trip ? SEP + "trip: " + esc(label(TRIPS, r.trip).toLowerCase()) : ""}${stale ? SEP + "probably cleared" : ""}</span>
       <span class="votes">
-        ${canVote ? `<button class="vote" type="button" data-act="confirm" data-id="${esc(r.id)}" aria-pressed="${myVote === "confirm"}">Still there · ${r.confirms}</button>
-        <button class="vote" type="button" data-act="clear" data-id="${esc(r.id)}" aria-pressed="${myVote === "clear"}">Gone now · ${r.cleared}</button>`
-        : `<span>${r.confirms} still there · ${r.cleared} gone</span>`}
+        ${canVote ? `<button class="vote" type="button" data-act="confirm" data-id="${esc(r.id)}" aria-pressed="${myVote === "confirm"}">Still there${voteCount(r.confirms)}</button>
+        <button class="vote" type="button" data-act="clear" data-id="${esc(r.id)}" aria-pressed="${myVote === "clear"}">Gone now${voteCount(r.cleared)}</button>`
+        : `<span>${r.confirms} still there${SEP}${r.cleared} gone</span>`}
         ${r.example ? "" : `<a class="wa-link" href="${esc(waLink(reportShareText(r)))}" target="_blank" rel="noopener">Share on WhatsApp</a>`}
         ${mine ? `<button class="linkbtn" type="button" data-act="delete" data-id="${esc(r.id)}">Delete</button>` : ""}
         ${canVote && !mine ? `<button class="linkbtn" type="button" data-act="flag" data-id="${esc(r.id)}">Flag</button>` : ""}
@@ -459,9 +491,10 @@ function render() {
   renderMap(list);
   refreshGuideLive();
   renderMyTrips();
+  if (!$("feed")) return;
   $("feed-title").textContent = state.near ? "Reports near you" : state.q ? "Reports matching " + state.q : "Latest from the road";
   const realCount = list.filter(r => !r.example).length;
-  $("feed-count").textContent = realCount ? realCount + " report" + (realCount === 1 ? "" : "s") : "";
+  if ($("feed-count")) $("feed-count").textContent = realCount ? realCount + " report" + (realCount === 1 ? "" : "s") : "";
   const feed = $("feed");
   if (realCount) { feed.innerHTML = list.map(card).join(""); return; }
   if (state.loadError && !state.reports.some(r => !r.example)) {
@@ -479,7 +512,7 @@ function render() {
   feed.innerHTML = `<div class="empty"><p class="note" style="color:var(--ink)">${why}</p>${state.reports.some(r => !r.example) ? "" : card(EXAMPLE)}</div>`;
 }
 
-$("feed").addEventListener("click", async e => {
+on("feed", "click", async e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const r = state.reports.find(x => x.id === b.dataset.id) || (b.dataset.id === "example" ? EXAMPLE : null);
   if (!r) return;
@@ -507,8 +540,8 @@ $("feed").addEventListener("click", async e => {
 });
 
 /* ---------- Filters ---------- */
-$("q").addEventListener("input", e => { state.q = e.target.value; render(); });
-$("age-chips").addEventListener("click", async e => {
+on("q", "input", e => { state.q = e.target.value; render(); });
+on("age-chips", "click", async e => {
   const b = e.target.closest(".chip"); if (!b) return;
   if (b.id === "near-me") {
     if (state.near) { state.near = null; b.setAttribute("aria-pressed", "false"); render(); return; }
@@ -651,7 +684,7 @@ function reportsOnRoute(route) {
 
 /* Planner controls */
 const POPULAR_IDS = ["durban-joburg", "joburg-capetown", "pretoria-kruger", "pretoria-joburg", "capetown-gardenroute", "durban-ballito"];
-POPULAR_IDS.map(id => ROUTES.find(r => r.id === id)).filter(Boolean).forEach(r => {
+if ($("popular")) POPULAR_IDS.map(id => ROUTES.find(r => r.id === id)).filter(Boolean).forEach(r => {
   const c = document.createElement("a");
   c.className = "pchip"; c.href = guidePath(r, false); c.textContent = r.title.replace(" to ", " → ");
   c.onclick = e => { e.preventDefault(); openGuide(r, false); };
@@ -659,11 +692,21 @@ POPULAR_IDS.map(id => ROUTES.find(r => r.id === id)).filter(Boolean).forEach(r =
 });
 const sel = $("p-guides");
 if ($("guides-label")) $("guides-label").textContent = "All " + ROUTES.length + " route guides";
-ROUTES.slice().sort((x, y) => x.title.localeCompare(y.title)).forEach(r => {
-  const o = document.createElement("option"); o.value = r.id; o.textContent = r.title; sel.appendChild(o);
+if (sel) {
+  ROUTES.slice().sort((x, y) => x.title.localeCompare(y.title)).forEach(r => {
+    const o = document.createElement("option"); o.value = r.id; o.textContent = r.title; sel.appendChild(o);
+  });
+  sel.addEventListener("change", () => { const r = ROUTES.find(x => x.id === sel.value); if (r) openGuide(r, false); sel.value = ""; });
+}
+/* Road's full list: every guide, both directions. */
+if ($("guide-list")) $("guide-list").innerHTML = `<ul>${ROUTES.flatMap(r => [false, true].map(rev => ({ r, rev, t: orient(r, rev).title })))
+  .sort((x, y) => x.t.localeCompare(y.t)).map(({ r, rev, t }) => `<li><a href="${esc(guidePath(r, rev))}" data-g="${esc(r.id)}" data-rev="${rev ? 1 : ""}">${esc(t)}</a></li>`).join("")}</ul>`;
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-g]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const r = ROUTES.find(x => x.id === a.dataset.g); if (!r) return;
+  e.preventDefault(); openGuide(r, !!a.dataset.rev);
 });
-sel.addEventListener("change", () => { const r = ROUTES.find(x => x.id === sel.value); if (r) openGuide(r, false); sel.value = ""; });
-$("planner").addEventListener("submit", e => { e.preventDefault(); getBriefing(false); });
+on("planner", "submit", e => { e.preventDefault(); getBriefing(false); });
 
 /* ---------- Your trips: guides you've opened, remembered on this device only ---------- */
 const TRIPS_KEY = "hkr-trips", TRIPS_MAX = 4;
@@ -688,7 +731,7 @@ function renderMyTrips() {
   box.hidden = false;
   list.innerHTML = trips.map((t, i) => {
     const route = ROUTES.find(r => r.id === t.id);
-    const title = orient(route, t.rev).title.replace(" to ", " → ");
+    const title = ROAD ? orient(route, t.rev).title : orient(route, t.rev).title.replace(" to ", " → ");
     let status;
     if (!CONNECTED) status = "";
     else if (state.loadError && !state.reports.some(r => !r.example)) status = `<span class="trip-status">Reports unavailable</span>`;
@@ -703,7 +746,7 @@ function renderMyTrips() {
     return `<div class="trip"><button class="trip-open" type="button" data-trip="${i}"><span class="trip-title">${esc(title)}</span>${status}</button><button class="trip-x" type="button" data-forget="${i}" aria-label="Remove ${esc(title)}">×</button></div>`;
   }).join("");
 }
-$("mytrips-list").addEventListener("click", e => {
+on("mytrips-list", "click", e => {
   const f = e.target.closest("[data-forget]");
   if (f) { forgetTrip(+f.dataset.forget); return; }
   const o = e.target.closest("[data-trip]"); if (!o) return;
@@ -711,12 +754,35 @@ $("mytrips-list").addEventListener("click", e => {
   if (route) openGuide(route, t.rev, false);
 });
 
-function openGuide(route, reversed, keepInputs, here) {
+/* Guides in the same look open on this page. One in the other look has its own page, so go there. */
+const HERE_KEY = "hkr-here";
+function goToGuide(route, reversed, here) {
+  if (here) { try { sessionStorage.setItem(HERE_KEY, JSON.stringify({ id: route.id, reversed: !!reversed, here })); } catch (_) {} }
+  location.href = guidePath(route, reversed);
+}
+/* Road: the homepage and a guide are two views of one page. */
+const homeTitle = document.title;
+let homeScroll = 0;
+function showHome() {
+  document.body.dataset.view = "home";
+  document.title = homeTitle;
+  briefBand.hidden = true; state.guide = null;
+  guideStats.stop();
+  window.scrollTo(0, homeScroll);
+}
+if (ROAD) window.addEventListener("popstate", () => {
+  if (/^#(g|r)-/.test(location.hash) || !$("planner")) return;
+  const p = guideFromPath(location.pathname);
+  if (p) openGuide(p.route, p.reversed, false, null, true); else if (document.body.dataset.view === "guide") showHome();
+});
+function openGuide(route, reversed, keepInputs, here, landed) {
+  // landed: the address already points at this guide, so draw it here whatever its look (e.g. offline).
+  if (!landed && isRoad(slug(orient(route, reversed).title)) !== ROAD) { rememberTrip(route, reversed); goToGuide(route, reversed, here); return; }
   if (briefCtl) { briefCtl.abort(); briefCtl = null; }
   rememberTrip(route, reversed);
   const g = orient(route, reversed);
   if (here) markProgress(g, here);
-  if (!keepInputs) {
+  if (!keepInputs && $("p-from")) {
     const a = placeLabel(route.a[0]), b = placeLabel(route.b[0]);
     $("p-from").value = reversed ? b : a; $("p-to").value = reversed ? a : b;
   }
@@ -724,6 +790,13 @@ function openGuide(route, reversed, keepInputs, here) {
   g.shareHash = guidePath(route, reversed);
   guideStats.start(route, reversed, !!here);
   renderGuide(g, route);
+  if (ROAD) {
+    const fromHome = document.body.dataset.view !== "guide";
+    if (fromHome) { homeScroll = window.scrollY || 0; document.body.dataset.view = "guide"; document.title = g.title + " | Hamba Kahle Roads"; }
+    try { if (fromHome && !landed) history.pushState(null, "", g.shareHash); else history.replaceState(null, "", g.shareHash); } catch (_) {}
+    if (fromHome) { window.scrollTo(0, 0); $("g-title").focus({ preventScroll: true }); }
+    return;
+  }
   try { history.replaceState(null, "", g.shareHash); } catch (_) {}
   briefBand.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -828,18 +901,20 @@ function tripFromHere(here, to) {
   renderNoGuide(here.town || "Where you are", to);
   briefBand.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-$("p-here").onclick = async () => {
-  const btn = $("p-here"), label = btn.textContent;
-  btn.disabled = true; btn.textContent = "Finding you…";
+on("p-here", "click", async () => {
+  const btn = $("p-here"), label = btn.textContent, from = $("p-from"), hint = from.placeholder;
+  // Road's button is a pin with no words, so the box itself says it's looking.
+  const busy = yes => { btn.disabled = yes; if (ROAD) { from.placeholder = yes ? "Finding you…" : hint; if (yes) from.value = ""; } else btn.textContent = yes ? "Finding you…" : label; };
+  busy(true);
   const pos = await getPosition(10000);
-  if (!pos) { btn.disabled = false; btn.textContent = label; toast("Couldn't find your location. Allow location for this site, or type where you are."); return; }
+  if (!pos) { busy(false); toast("Couldn't find your location. Allow location for this site, or type where you are."); return; }
   const town = await townNear(pos);
   state.here = { ...pos, town };
-  $("p-from").value = town ? `My location (near ${town})` : "My location";
-  btn.disabled = false; btn.textContent = label;
+  from.value = town ? `My location (near ${town})` : "My location";
+  busy(false);
   if ($("p-to").value.trim()) getBriefing(); else $("p-to").focus();
-};
-$("p-from").addEventListener("input", () => { state.here = null; });
+});
+on("p-from", "input", () => { state.here = null; });
 
 
 /* ---------- Guide stats: "Was this useful?" and anonymous reading stats ----------
@@ -854,6 +929,7 @@ function voteHtml(where) {
   const s = guideStats.current; if (!s) return "";
   const done = votedOn(s.key);
   if (done) return where === "end" ? `<div class="vote vote-end"><p class="vote-thanks">Thanks for telling us whether this guide helped.</p></div>` : "";
+  if (ROAD) return `<div class="vote vote-end" data-vote-box><p class="t">Was this guide useful?</p><div class="pair"><button class="btn" type="button" data-vote="yes">Yes</button><button class="btn" type="button" data-vote="no">No</button></div></div>`;
   return `<div class="vote vote-${where}" data-vote-box>
     <span class="vote-q">Was this guide useful?</span>
     <span class="vote-btns"><button class="chip" type="button" data-vote="yes">👍 Yes</button><button class="chip" type="button" data-vote="no">👎 No</button></span>
@@ -890,13 +966,16 @@ briefBody.addEventListener("click", async e => {
     if (box) box.outerHTML = `<div class="vote"><p class="vote-thanks">Thanks. We'll use that to fix the guide.</p></div>`;
     return;
   }
+  countTap(e);
+});
+function countTap(e) {
   if (e.target.closest(".wa-cta a")) guideStats.act("road watch");
   else if (e.target.closest("a.wa")) guideStats.act("whatsapp");
-  else if (e.target.closest("#g-copy")) guideStats.act("copy link");
+  else if (e.target.closest("#g-copy, [data-copy]")) guideStats.act("copy link");
   else if (e.target.closest("[data-tollpage]")) guideStats.act("toll page");
   else if (e.target.closest("[data-maps]")) guideStats.act("maps " + e.target.closest("[data-maps]").dataset.maps);
   else if (e.target.closest("[data-road]")) guideStats.act("see reports");
-});
+}
 document.addEventListener("click", e => { if (e.target.closest("#tiles button, #f-submit")) guideStats.act("report"); });
 
 const guideStats = (() => {
@@ -922,7 +1001,7 @@ const guideStats = (() => {
     if (observer) observer.disconnect();
     if (!cur || !("IntersectionObserver" in window)) return;
     const legs = briefBody.querySelectorAll(".leg");
-    const marks = [[briefBody.querySelector(".when") || briefBody.querySelector(".live"), 1],
+    const marks = [[briefBody.querySelector(".when") || briefBody.querySelector(ROAD ? ".before" : ".live"), 1],
       [legs[Math.floor(legs.length / 2)], 2], [briefBody.querySelector(".vote-end") || legs[legs.length - 1], 3]];
     observer = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting && cur) cur.depth = Math.max(cur.depth, +en.target.dataset.depth);
@@ -993,12 +1072,17 @@ function guideLiveHtml(live) {
     kind: REPORT_KIND[r.type] || "hazard",
     title: `${label(TYPES, r.type)} on ${r.road}${r.dir ? " " + r.dir : ""}`,
     detail: [r.where, r.note, r.lane ? label(LANES, r.lane) : "", "reported " + ago(r.createdAt),
-      unpinned ? "no location pinned, so it may be elsewhere on the " + r.road : ""].filter(Boolean).join(" · ")
+      unpinned ? "no location pinned, so it may be elsewhere on the " + r.road : ""].filter(Boolean).join(SEP)
   }));
   return `<h3>From drivers, last 3 days</h3>
-    ${items.length ? `<div class="items">${items.map(it => itemHtml(it, true)).join("")}</div>
-      ${live.length > GUIDE_SHOW ? `<p class="note">Showing the newest ${GUIDE_SHOW} of ${live.length}. Search the road below to see them all.</p>` : ""}`
+    ${items.length ? `<div class="items${ROAD ? " loose" : ""}">${items.map(it => itemHtml(it, true)).join("")}</div>
+      ${live.length > GUIDE_SHOW ? `<p class="note">Showing the newest ${GUIDE_SHOW} of ${live.length}. ${ROAD ? `<a href="./">See them all on the homepage</a>.` : "Search the road below to see them all."}</p>` : ""}`
       : `<p class="note">No driver reports on these roads in the last 3 days. That doesn't mean there are no hazards, only that nobody has reported any. Driven it recently? Add a quick report below so the next driver knows.</p>`}`;
+}
+/* Road: reports from drivers sit above the route when there are any, and by the report buttons when there aren't. */
+function placeLive(live) {
+  const box = $("g-live"), spot = $(live.length ? "live-top" : "live-end");
+  if (box && spot && box.parentNode !== spot) spot.appendChild(box);
 }
 /* Keep an open guide's driver section in step with the latest reports, votes and flags. */
 function refreshGuideLive() {
@@ -1006,6 +1090,7 @@ function refreshGuideLive() {
   const live = reportsOnRoute(state.guide.original);
   const box = $("g-live"), count = $("g-live-count");
   if (box) box.innerHTML = guideLiveHtml(live);
+  placeLive(live);
   if (count) count.innerHTML = guideCountText(live);
 }
 /* ---------- Hand off to a maps app ----------
@@ -1026,7 +1111,7 @@ function mapsEnd(key, fallback) {
 function mapsHtml(g, route) {
   const corridor = ROUTE_PATHS[route.id], path = corridor && corridor.paths && corridor.paths[0];
   if (!path || path.length < 2) return "";
-  const rev = !!g.reversed, typed = k => placeKey($("p-" + k).value || "");
+  const rev = !!g.reversed, typed = k => placeKey(($("p-" + k) || {}).value || "");
   const pick = (list, typedKey) => list.includes(typedKey) ? typedKey : list[0];
   let from = mapsEnd(pick(route.a, typed(rev ? "to" : "from")), path[0]);
   let to = mapsEnd(pick(route.b, typed(rev ? "from" : "to")), path[path.length - 1]);
@@ -1040,16 +1125,20 @@ function mapsHtml(g, route) {
     "&destination=" + encodeURIComponent(to.q) + (stops.length ? "&waypoints=" + encodeURIComponent(stops.join("|")) : "") + "&travelmode=driving";
   const am = "https://maps.apple.com/?" + (here ? "" : "saddr=" + encodeURIComponent(from.q) + "&") + "daddr=" + encodeURIComponent(to.q) + "&dirflg=d";
   const wz = "https://waze.com/ul?ll=" + encodeURIComponent(to.ll) + "&navigate=yes";
+  const note = `Maps apps sometimes suggest shortcuts off the main road. Stick to the route in this guide, especially at night, and check before you follow a detour.${stops.length ? ` Google Maps adds a stop at ${esc(stops.map(x => x.replace(", South Africa", "")).join(" and "))} to keep you on the guide's route.` : ""}`;
+  if (ROAD) return `<div class="maps-row"><p class="t">Navigate with</p><div class="trio">${[["google", "Google Maps", gm], ["apple", "Apple Maps", am], ["waze", "Waze", wz]]
+    .map(([k, name, href]) => `<a class="btn" data-maps="${k}" href="${esc(href)}" target="_blank" rel="noopener">${GO}${name}</a>`).join("")}</div><p class="note">${note}</p></div>`;
   return `<div class="maps-row"><span class="maps-label">Navigate with</span>
     <a class="chip" data-maps="google" href="${esc(gm)}" target="_blank" rel="noopener">Google Maps</a>
     <a class="chip" data-maps="apple" href="${esc(am)}" target="_blank" rel="noopener">Apple Maps</a>
     <a class="chip" data-maps="waze" href="${esc(wz)}" target="_blank" rel="noopener">Waze</a>
-    <p class="note">Maps apps sometimes suggest shortcuts off the main road. Stick to the route in this guide, especially at night, and check before you follow a detour.${stops.length ? ` Google Maps adds a stop at ${esc(stops.map(x => x.replace(", South Africa", "")).join(" and "))} to keep you on the guide's route.` : ""}</p></div>`;
+    <p class="note">${note}</p></div>`;
 }
 function renderGuide(g, original) {
   state.guide = { original };
   const live = reportsOnRoute(original);
   const ours = !!original.id;   // a written guide, not an AI briefing
+  if (ROAD) { renderRoadGuide(g, original, live, ours); return; }
   briefBody.innerHTML = guideHtml(g, original.id, {
     count: `<span id="g-live-count">${guideCountText(live)}</span>`,
     share: `<div class="share-row">${g.shareHash ? `<a class="btn wa" href="${esc(waLink(guideShareText(g, g.shareHash)))}" target="_blank" rel="noopener">Share on WhatsApp</a>
@@ -1070,8 +1159,47 @@ function renderGuide(g, original) {
   if (cp) cp.onclick = () => copyText(location.origin + g.shareHash, cp);
 }
 
+/* Road's guide: the same words and links, in driving order. */
+const shareHtml = g => `<a class="btn wa" href="${esc(waLink(guideShareText(g, g.shareHash)))}" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn" type="button" data-copy="${esc(g.shareHash)}">Copy link</button>`;
+function renderRoadGuide(g, original, live, ours) {
+  const share = g.shareHash ? shareHtml(g) : "";
+  briefBody.innerHTML = guideHtml(g, original.id, {
+    maps: ours ? mapsHtml(g, original) : "",
+    live: guideLiveHtml(live),
+    end: `${ours ? voteHtml("end") : ""}${share ? `<div class="share-row"><p class="t">Share this guide</p><div class="pair">${share}</div></div>` : ""}
+      ${CFG.WHATSAPP_CHANNEL ? `<div class="wa-cta follow"><p class="t">Driving ${esc(g.title)} soon?</p><p>Follow Road Watch on WhatsApp for roadworks, closures and fuel prices every Thursday. Free, and no one sees your number.</p><a class="btn" href="${esc(CFG.WHATSAPP_CHANNEL)}" target="_blank" rel="noopener">Follow Road Watch</a></div>` : ""}`
+  });
+  placeLive(live);
+  if ($("share-body")) $("share-body").innerHTML = share;
+  if ($("share-open")) $("share-open").hidden = !share;
+}
+if (ROAD) {
+  document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copyText(location.origin + b.dataset.copy, b); });
+  const d = $("share");
+  on("share", "click", e => { countTap(e); if (e.target === d || e.target.closest("a")) d.close(); });
+  on("share-open", "click", () => { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); });
+  on("share-close", "click", () => d.close());
+}
+
+/* Guides that start or end where this trip does, to offer when there's no guide for the trip itself. */
+function nearestGuides(from, to) {
+  const f = placeKey(from), t = placeKey(to), out = [];
+  const has = (list, k) => k && withParents(k).some(x => list.includes(x));
+  for (const test of [r => has(r.a, f) ? [false] : has(r.b, f) ? [true] : 0, r => has(r.b, t) ? [false] : has(r.a, t) ? [true] : 0]) {
+    let n = 0;
+    ROUTES.forEach(r => { const hit = test(r); if (hit && n < 3 && !out.some(o => o.r === r)) { out.push({ r, rev: hit[0] }); n++; } });
+  }
+  return out;
+}
 function renderNoGuide(from, to) {
   state.guide = null;
+  if (ROAD) {
+    const near = nearestGuides(from, to);
+    document.body.dataset.view = "home";
+    briefBody.innerHTML = `<div class="wrap sec"><h2 id="g-title" tabindex="-1">No guide yet for ${esc(from)} to ${esc(to)}</h2>
+      ${near.length ? `<p>These start or end in the same place:</p><ul class="rows">${near.map(({ r, rev }) => `<li><a href="${esc(guidePath(r, rev))}" data-g="${esc(r.id)}" data-rev="${rev ? 1 : ""}"><b>${esc(orient(r, rev).title)}</b><span>${esc(Math.round(r.distanceKm).toLocaleString("en-ZA"))} km, ${esc(r.driveTime.replace(/^About/, "about"))}</span><i class="chev"></i></a></li>`).join("")}</ul>` : `<p>Check the spelling, or pick a route from the full list below.</p>`}</div>`;
+    return;
+  }
   briefBody.innerHTML = `
     <div><div class="eyebrow">Route guide</div><h2>${esc(from)} → ${esc(to)}</h2></div>
     <p style="margin:0;max-width:62ch">We don't have a guide for this trip yet. You can search driver reports by road name (like N3 or R61) below, or pick one of our guides:</p>
@@ -1127,7 +1255,7 @@ function openFeedback() {
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
 $("feedback-open").onclick = openFeedback;
-$("feedback-tab").onclick = openFeedback;
+on("feedback-tab", "click", openFeedback);
 $("fb-cancel").onclick = () => $("feedback").close();
 $("feedback-form").addEventListener("submit", async e => {
   e.preventDefault();
@@ -1193,7 +1321,7 @@ $("flag-form").addEventListener("submit", async e => {
 /* ---------- First-visit welcome ---------- */
 (() => {
   const el = $("welcome");
-  if (store.get("hkr-welcomed")) return;
+  if (!el || store.get("hkr-welcomed")) return;
   el.hidden = false;
   const done = () => { el.hidden = true; store.set("hkr-welcomed", "1"); };
   $("welcome-close").onclick = done;
@@ -1263,6 +1391,7 @@ function suggestFor(input, which) {
 }
 function setupSuggest(inputId, listId, which) {
   const input = $(inputId), list = $(listId);
+  if (!input) return;
   let items = [], active = -1;
   const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; };
   const paint = () => {
@@ -1305,7 +1434,7 @@ function handleHash() {
     const reversed = h.endsWith("-r");
     const id = reversed ? h.slice(2, -2) : h.slice(2);
     const route = ROUTES.find(r => r.id === id);
-    if (route) openGuide(route, reversed, false);
+    if (route) openGuide(route, reversed, false, null, isRoad(slug(orient(route, reversed).title)) === ROAD);
   } else if (h.startsWith("r-")) {
     state.pendingReport = h.slice(2);
     focusPendingReport();
@@ -1313,7 +1442,7 @@ function handleHash() {
 }
 function focusPendingReport() {
   const id = state.pendingReport;
-  if (!id || !state.loaded) return;
+  if (!id || !state.loaded || !$("feed")) return;
   const r = state.reports.find(x => x.id === id);
   if (!r) {
     if (!CONNECTED || state.loadError) return;
@@ -1403,6 +1532,17 @@ if (!CONNECTED) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) loadReports(); });
 }
 if (/^#(g|r)-/.test(location.hash)) handleHash();
-else { const fromPath = guideFromPath(location.pathname); if (fromPath) openGuide(fromPath.route, fromPath.reversed, false); }
+else {
+  const fromPath = guideFromPath(location.pathname);
+  if (fromPath) {
+    // Coming from "Use my location" on a page with the other look: carry on from where the driver is.
+    let here = null;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(HERE_KEY) || "null"); sessionStorage.removeItem(HERE_KEY);
+      if (saved && saved.id === fromPath.route.id && saved.reversed === fromPath.reversed) here = saved.here;
+    } catch (_) {}
+    openGuide(fromPath.route, fromPath.reversed, false, here, true);
+  }
+}
 try { if (sessionStorage.getItem("hkr-signed-out")) { sessionStorage.removeItem("hkr-signed-out"); toast("Signed out."); } } catch (_) {}
 })();

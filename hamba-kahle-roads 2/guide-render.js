@@ -3,6 +3,13 @@
    - tools/build-guides.js draws the saved pages in guides/ with it, which Google reads
    Change a guide's layout here, then run: node tools/build-guides.js */
 (() => {
+/* Which pages have the new look ("Road"). The rest keep the old look: styles.css and tools/old-look.html.
+   To switch more on, add their addresses (or use guides: "all"), run node tools/build-guides.js and commit.
+   Once everything is on, the old look can go: styles.css, tools/old-look.html, guide() below and the
+   parts of app.js that check ROAD. */
+const ROAD = { guides: ["johannesburg-to-durban"], tolls: false };
+const isRoad = address => ROAD.guides === "all" || ROAD.guides.includes(address);
+
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* The guide's address: "Durban to Johannesburg" is /guides/durban-to-johannesburg. */
 const slug = title => title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -78,5 +85,29 @@ function guide(g, id, x = {}) {
       <div class="strip">${g.legs.map(leg).join("")}</div></div>${x.end || ""}`;
 }
 
-window.HKR_GUIDE = { esc, slug, KINDS, swapName, orient, tollList, kmText, item, guide };
+/* ---------- The Road look: the guide hangs on one road, in driving order ---------- */
+const lines = fee => String(fee).split(" · ");
+const roadItem = it => `<div class="item k-${esc(it.kind)}"><span class="k" aria-hidden="true"></span><div class="item-top"><span class="item-title">${esc(it.title)}</span><span class="vh">${esc(KINDS[it.kind] || "Note")}</span>${it.fee ? `<span class="fee${/^R[\d.]+$/.test(it.fee) ? "" : " long"}">${lines(it.fee).map(f => `<span>${esc(f)}</span>`).join(" ")}</span>` : ""}</div>${it.detail ? `<p>${esc(it.detail)}</p>` : ""}</div>`;
+const roadLeg = l => `<div class="leg${l.passed ? " passed" : ""}"><h3>${esc(l.name)}${l.here ? ` <span class="here-pill">You're here</span>` : ""}${l.passed ? ` <span class="behind">behind you</span>` : ""}</h3>${l.items.map(roadItem).join("")}</div>`;
+function roadGuide(g, id, x = {}) {
+  const tp = id && Object.keys(window.HKR_TOLL_PAGES || {}).find(k => window.HKR_TOLL_PAGES[k].guides.includes(id));
+  const toll = g.tollTotal && (tp ? `<a href="tolls/${esc(tp)}" data-tollpage>${esc(g.tollTotal)}</a>` : esc(g.tollTotal));
+  const end = String(g.title).split(" to ").slice(1).join(" to ");
+  const fees = g.legs.some(l => l.items.some(it => it.fee)) && window.HKR_TOLL_NOTE;
+  const main = `${g.hereNote ? "" : `${when(g)}
+      <div class="before"><h3>Before you leave</h3><ul>${g.before.map((b, i) => `<li><label><input type="checkbox" id="pre-${i}"><span>${esc(b)}</span></label></li>`).join("")}</ul></div>`}`;
+  return `
+    <div class="hero"><div class="wrap"><h2 id="g-title" tabindex="-1">${esc(g.title)}</h2>
+      <div class="facts">${g.distanceKm ? `<span><b>${Math.round(g.distanceKm).toLocaleString("en-ZA")} km</b> by road</span>` : ""}${g.driveTime ? `<span><b>${esc(g.driveTime)}</b> driving</span>` : ""}${toll ? `<span><b>${toll}</b> tolls, one way</span>` : ""}</div>
+      ${g.route ? `<p class="via">${esc(g.route)}</p>` : ""}${g.summary ? `<p>${esc(g.summary)}</p>` : ""}${g.hereNote ? `<p class="here-note">${esc(g.hereNote)}</p>` : ""}</div><div class="lane"></div></div>
+    <div class="wrap"><div id="live-top"></div>
+    <div class="cols${main ? "" : " one"}">${main ? `<div class="aside">${main}</div>` : ""}
+      <div class="route" id="route"><p class="t">The route</p>${g.reverseNote ? `<p class="note reverse-note">${esc(g.reverseNote)}</p>` : ""}
+        <div class="way">${g.legs.map(roadLeg).join("")}${end ? `<p class="way-end">${esc(end)}</p>` : ""}</div>
+        <p class="note">This is general guidance and isn't live. Check the official sources for closures before you leave.${fees ? " " + esc(window.HKR_TOLL_NOTE) : ""}</p></div></div>
+    <div class="two">${g.hereNote || !id ? "" : answers(g, id)}${x.maps || ""}${x.end || ""}</div>
+    <div id="live-end"><div class="live" id="g-live">${x.live || `<h3>From drivers, last 3 days</h3><p class="note">Loading driver reports…</p>`}</div></div></div>`;
+}
+
+window.HKR_GUIDE = { esc, slug, KINDS, swapName, orient, tollList, kmText, item, guide, roadItem, roadGuide, ROAD, isRoad };
 })();
