@@ -1098,11 +1098,12 @@ function refreshGuideLive() {
    (e.g. Ixopo, so Joburg to Mthatha follows the R56). Apple Maps and Waze only take a destination, so a note asks drivers
    to stick to the guide's route. Nothing is sent to us; these are plain links to the person's own app. */
 const MAPS_NAME = { kruger: "Malelane Gate, Kruger National Park", gqeberha: "Gqeberha", southcoast: "Margate", gardenroute: "Knysna",
-  mbombela: "Mbombela", beitbridge: "Beitbridge Border Post", lebombo: "Lebombo Border Post", langebaan: "Langebaan",
+  mbombela: "Mbombela", beitbridge: "Beitbridge Border Post", lebombo: "Lebombo Border Post", langebaan: "Langebaan", hipark: "Nyalazi Gate", eswatini: "Oshoek Border Post",
   panorama: null, khayelitsha: null, eastrand: null, westrand: null, southern: null, drakensberg: null };
 const MAPS_STOPS = { "joburg-mthatha": ["Ixopo"], "joburg-gqeberha": ["Cradock"], "joburg-jbay": ["Cradock"], "joburg-eastlondon": ["Aliwal North"],
   "bloem-durban": ["Bethlehem"], "joburg-clarens": ["Reitz"], "durban-drakensberg": ["Winterton"], "durban-underberg": ["Bulwer"],
-  "dundee-durban": ["Ladysmith"], "durban-portstjohns": ["Bizana"], "joburg-panorama": ["Belfast"] };
+  "dundee-durban": ["Ladysmith"], "durban-portstjohns": ["Bizana"], "joburg-panorama": ["Belfast"],
+  "joburg-george": ["Graaff-Reinet"], "joburg-hoedspruit": ["Dullstroom"], "joburg-sodwana": ["Piet Retief", "Hluhluwe"], "joburg-upington": ["Vryburg"], "capetown-eastlondon": ["Makhanda"] };
 function mapsEnd(key, fallback) {
   const pt = POINTS[key] || fallback;
   const label = key in MAPS_NAME ? MAPS_NAME[key] : placeLabel(key);

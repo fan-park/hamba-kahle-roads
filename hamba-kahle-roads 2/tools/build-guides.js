@@ -55,7 +55,9 @@ function pageTitle(g, r) {
 function pageDesc(g, r) {
   if (r && NUMBERS_FIRST.has(slug(g.title))) return numbersDesc(g, r);
   // r.summary and r.driveTime, not g's: return pages with their own wording keep the search description they've always had.
-  const d = `${g.title}: ${r.summary} About ${g.distanceKm} km, ${r.driveTime}${g.tollTotal ? `, ${g.tollTotal} in tolls for a car (2026)` : ""}. Tolls, risky stretches, best lanes, fuel stops and recent driver reports.`;
+  // Guides added since then (newPages) use the return wording in the description too.
+  const from = r.newPages ? g : r;
+  const d = `${g.title}: ${from.summary} About ${g.distanceKm} km, ${from.driveTime}${g.tollTotal ? `, ${g.tollTotal} in tolls for a car (2026)` : ""}. Tolls, risky stretches, best lanes, fuel stops and recent driver reports.`;
   return d.length > 300 ? d.slice(0, 297) + "…" : d;
 }
 
