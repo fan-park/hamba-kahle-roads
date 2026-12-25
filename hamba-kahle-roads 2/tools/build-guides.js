@@ -23,7 +23,7 @@ const roadTemplate = [/\s*<div class="home-only" id="account"><\/div>/, /<sectio
   .replace('<body data-view="home">', '<body data-view="guide">')
   .replace(/<section id="briefing" hidden>\s*<div id="briefing-body"><\/div>\s*<\/section>/, '<main id="briefing">\n  <div id="briefing-body"><!-- guide --></div>\n</main>');
 if (!roadTemplate.includes("<!-- guide -->") || /home-only/.test(roadTemplate)) throw new Error("Template changed; update build-guides.js (Road)");
-const oldTemplate = fs.readFileSync(path.join(__dirname, "old-look.html"), "utf8").replace("<head>", '<head>\n<base href="/">')
+const oldTemplate = fs.readFileSync(path.join(__dirname, "old-look.html"), "utf8")
   .replace(/<section class="briefing-band" id="briefing" hidden aria-live="polite">\s*<div class="wrap" id="briefing-body"><\/div>/,
     '<section class="briefing-band" id="briefing" aria-live="polite">\n  <div class="wrap" id="briefing-body"><!-- guide --></div>');
 /* Search listing test (started 30 Nov 2026): these pages get short, number-first titles and
