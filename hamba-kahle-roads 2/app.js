@@ -355,7 +355,7 @@ function renderPlan(el) {
     return `<li><a href="${esc(guidePath(r, rev))}" data-plan="${esc(id)}" data-rev="${rev ? 1 : ""}"><b>${esc(g.title)}</b><span>${esc(Math.round(r.distanceKm).toLocaleString("en-ZA"))} km, ${esc(r.driveTime)}</span><i>${esc(r.tollTotal || "Tolls vary")}</i></a></li>`;
   }).join("");
   el.innerHTML = `<div class="plan"><h2>Planning a long drive?</h2>
-    <p class="note">The busiest holiday routes, with 2026 tolls and the best time to leave.</p>
+    <p class="note">Popular long routes, with toll fees and the best time to leave.</p>
     <ul class="plan-list">${rows}</ul>
     <div class="plan-foot"><a href="tolls/">All toll fees 2026</a><a href="#p-guides" id="plan-all">All ${ROUTES.length} route guides</a></div>
     <p class="note">No driver reports in the last few days. Driven a road lately? <button class="linkbtn" type="button" id="check-report">Tell the next driver</button></p></div>`;
