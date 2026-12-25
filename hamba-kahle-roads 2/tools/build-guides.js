@@ -117,7 +117,6 @@ for (const r of ROUTES) for (const rev of [false, true]) {
   const g = orient(r, rev), s = slug(g.title), url = `${SITE}/guides/${s}`;
   const title = pageTitle(g, r), desc = pageDesc(g, r);
   let html = template
-    .replace("<head>", '<head>\n<base href="/">')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(g.title)} | Hamba Kahle Roads">`)
