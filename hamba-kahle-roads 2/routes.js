@@ -2244,7 +2244,7 @@ window.HKR_ROUTE_PATHS = (() => {
     }
   } },
 
-  { group: "2. N1 and Karoo", live: false, guides: {
+  { group: "2. N1 and Karoo", live: true, guides: {
     "joburg-gqeberha": {
       route: "N10 via Nxuba (Cradock) to Middelburg, N9 to Colesberg, then the N1",
       summary: "A long day: single-lane roads up from the coast and through the Karoo to Colesberg, then the N1 through the Free State.",
@@ -2349,7 +2349,7 @@ window.HKR_ROUTE_PATHS = (() => {
     }
   } },
 
-  { group: "3. N3 trips", live: false, guides: {
+  { group: "3. N3 trips", live: true, guides: {
     "joburg-ballito": {
       route: "N2 south past Umhlanga, then the N3 from Durban's outskirts",
       summary: "A short run down the N2 from the North Coast, then the N3 all the way up to Gauteng without going through Durban's city centre.",
@@ -2546,7 +2546,7 @@ window.HKR_ROUTE_PATHS = (() => {
     }
   } },
 
-  { group: "4. N1 North, N4 and N12", live: false, guides: {
+  { group: "4. N1 North, N4 and N12", live: true, guides: {
     "pretoria-polokwane": {
       route: "N1 via Mokopane, Modimolle and Bela-Bela",
       summary: "Mostly single carriageway as far as Modimolle, then freeway to Pretoria, with four toll plazas in total.",
@@ -2720,7 +2720,7 @@ window.HKR_ROUTE_PATHS = (() => {
     }
   } },
 
-  { group: "5. KZN coast and Eastern Cape", live: false, guides: {
+  { group: "5. KZN coast and Eastern Cape", live: true, guides: {
     "durban-ballito": {
       route: "N2 via King Shaka Airport and Umhlanga",
       summary: "A short run down the N2, with weekend and holiday traffic as the main headache.",
@@ -2922,7 +2922,7 @@ window.HKR_ROUTE_PATHS = (() => {
     }
   } },
 
-  { group: "6. Western Cape", live: false, guides: {
+  { group: "6. Western Cape", live: true, guides: {
     "capetown-gqeberha": {
       route: "N2 Garden Route via Tsitsikamma, Knysna, George and Swellendam",
       summary: "The full Garden Route on the N2: the Tsitsikamma toll road, then forests and lagoons, open Overberg farmland and Sir Lowry's Pass down into Cape Town.",
@@ -3064,7 +3064,7 @@ window.HKR_ROUTE_PATHS = (() => {
     }
   } },
 
-  { group: "7. Daily commutes", live: false, guides: {
+  { group: "7. Daily commutes", live: true, guides: {
     "soweto-joburg": {
       route: "Soweto Highway (M70) from the CBD, or the N1 Western Bypass from Sandton",
       summary: "Two different commutes: the Soweto Highway straight out of town from the CBD, or the N1 Western Bypass south from Sandton and the northern suburbs.",

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" class="road">
 <head>
 <base href="/">
 <meta charset="utf-8">
@@ -21,112 +21,41 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=Overpass+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="road.css">
 </head>
-<body>
+<body data-view="guide">
 
-<header class="mast">
-  <div class="wrap">
-    <div class="topbar">
-      <h1 class="brand-h1"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></h1>
-      <div class="account" id="account"></div>
-    </div>
-    <p class="tag"><em>Hamba kahle</em> means "go well". Tell us where you're driving and we'll show you what to watch for on the way.</p>
-    <section class="mytrips" id="mytrips" aria-labelledby="mytrips-title" hidden>
-      <div class="mytrips-head"><h2 id="mytrips-title">Your trips</h2><span class="mytrips-note">Saved on this device</span></div>
-      <div class="mytrips-list" id="mytrips-list"></div>
-    </section>
-    <section class="welcome" id="welcome" aria-labelledby="welcome-title" hidden>
-      <div class="welcome-head">
-        <h2 id="welcome-title">New here?</h2>
-        <button class="welcome-x" id="welcome-close" type="button" aria-label="Close">×</button>
-      </div>
-      <p class="welcome-text">Pick a trip and you'll see the potholes, risky stretches, tolls, fuel stops and best lanes, plus anything other drivers have spotted lately. Seen something yourself? One tap tells the next driver.</p>
-      <p class="welcome-note">No app needed: <button class="linkbtn welcome-link" type="button" data-install>add it to your home screen</button>.</p>
-      <div class="welcome-actions">
-        <button class="btn small" id="welcome-try" type="button">Try Durban to Joburg</button>
-        <button class="welcome-ok" id="welcome-ok" type="button">Got it</button>
-      </div>
-    </section>
-    <form class="planner" id="planner" novalidate>
-      <div class="field sg-wrap"><div class="label-row"><label for="p-from">From</label><button class="linkbtn here-btn" id="p-here" type="button">Use my location</button></div><input type="text" id="p-from" placeholder="Durban" autocomplete="off" maxlength="60" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg-from"><div class="suggest" id="sg-from" role="listbox" hidden></div></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="field sg-wrap"><label for="p-to">To</label><input type="text" id="p-to" placeholder="Johannesburg" autocomplete="off" maxlength="60" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sg-to"><div class="suggest" id="sg-to" role="listbox" hidden></div></div>
-      <button class="btn" id="p-go" type="submit">What to look out for</button>
-    </form>
-    <div class="popular" id="popular"><span class="eyebrow">Popular</span></div>
-    <label class="guides"><span class="eyebrow" id="guides-label">All route guides</span>
-      <select id="p-guides"><option value="">Choose a route…</option></select>
-    </label>
-  </div>
-</header>
+<header class="bar"><div class="wrap">
+  <h1 class="brand-h1"><a class="logo" href="./"><img src="icons/logo-mark.svg" alt="" width="36" height="36"><span>Hamba Kahle <b>Roads</b></span></a></h1>
+  <button class="bar-btn guide-only" id="share-open" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M8 11H5.500v9.500h13V11H16"/></svg>Share</button>
+</div></header>
 
-<div class="setup-banner" id="setup-banner" hidden>
-  <div class="wrap">This site isn't connected to its database yet, so you're seeing an example report. Follow step 2 in README.md to connect it.</div>
-</div>
+<div class="setup-banner" id="setup-banner" hidden><div class="wrap">This site isn't connected to its database yet, so you're seeing an example report. Follow step 2 in README.md to connect it.</div></div>
 
-<section class="briefing-band" id="briefing" aria-live="polite">
-  <div class="wrap" id="briefing-body">
-    <div class="brief-head"><div style="display:grid;gap:6px;min-width:0"><h2>Durban to the Drakensberg</h2>
-      <div class="facts"><span>Route <b>N3 to Estcourt, then Winterton and the R600 (Central Berg)</b></span><span>About <b>230 km</b></span><span>Drive <b>2½–3 hours</b></span><span>Tolls <b>R86.50</b> one way</span></div></div></div>
-    <p style="margin:0;max-width:70ch">N3 toll road up through the Midlands, then rural roads into the mountains.</p>
-    <div class="answers"><h3>Quick answers</h3><dl><dt>How far is it from Durban to the Drakensberg?</dt><dd>About 230 km by road, usually 2½–3 hours.</dd><dt>How much are the tolls from Durban to the Drakensberg?</dt><dd>R86.50 for a car one way (2026 fees), at 2 toll plazas: Mariannhill and Mooi. <a href="tolls/n3-toll-fees-johannesburg-to-durban" data-tollpage>Every N3 toll gate and fee, Johannesburg to Durban</a></dd></dl></div>
-    
-    <div class="when"><h3>When to drive</h3><ul><li>Afternoon thunderstorms are common in summer (October to March), so aim to be off the mountain roads by early afternoon.</li><li>Do the rural roads after the N3 in daylight: livestock, pedestrians and potholes.</li><li>Friday afternoons and long weekends bring queues at the Mariannhill and Mooi toll plazas.</li><li>December and Easter: busiest heading to the Berg at the start of the holidays and back to Durban at the end.</li></ul><p class="note">Typical patterns, not guarantees. Check official sources before you go.</p></div>
-    <div class="live"><h3>From drivers, last 3 days</h3><p class="note">Loading driver reports…</p></div>
-    <div class="brief-grid"><div class="before"><h3>Before you leave</h3><ul><li>Have a card or cash for Mariannhill and Mooi toll plazas.</li><li>Fill up at Estcourt or Winterton; there&#39;s little fuel in the valleys.</li><li>Summer afternoons bring heavy thunderstorms; winter can bring snow higher up.</li><li>Arrive in daylight; resort roads are dark and have animals.</li></ul></div>
-      <div class="strip"><div class="leg"><h3>Durban to Mooi River</h3><div class="items"><div class="item k-toll"><div class="item-top"><span class="item-title">Mariannhill Toll Plaza</span><span class="pill">Toll</span><span class="pill fee">R16.50</span><span class="src src-general">Road know-how</span></div><p>First plaza, near Pinetown.</p></div><div class="item k-hazard"><div class="item-top"><span class="item-title">Town Hill climb</span><span class="pill">Hazard</span><span class="src src-general">Road know-how</span></div><p>Steep, busy climb north of Pietermaritzburg. Slow trucks and morning mist.</p></div><div class="item k-toll"><div class="item-top"><span class="item-title">Mooi Toll Plaza</span><span class="pill">Toll</span><span class="pill fee">R70.00</span><span class="src src-general">Road know-how</span></div><p>Near Mooi River.</p></div></div></div><div class="leg"><h3>Mooi River to Champagne Valley</h3><div class="items"><div class="item k-lane"><div class="item-top"><span class="item-title">Turning off the N3</span><span class="pill">Lane advice</span><span class="src src-general">Road know-how</span></div><p>For Central Berg resorts, head for Winterton then the R600 into Champagne Valley. For the Northern Berg, go via Bergville (the Bergville N3 exit is tolled).</p></div><div class="item k-hazard"><div class="item-top"><span class="item-title">Rural roads</span><span class="pill">Hazard</span><span class="src src-general">Road know-how</span></div><p>Potholes, cattle and goats on the road. Slow down, especially near villages.</p></div><div class="item k-weather"><div class="item-top"><span class="item-title">Afternoon storms</span><span class="pill">Weather</span><span class="src src-general">Road know-how</span></div><p>Summer thunderstorms bring heavy rain and hail. Pull over safely if visibility drops.</p></div></div></div></div></div></div>
-</section>
+<main id="briefing">
+  <div id="briefing-body">
+    <div class="hero"><div class="wrap"><h2 id="g-title" tabindex="-1">Durban to the Drakensberg</h2>
+      <div class="facts"><span><b>230 km</b> by road</span><span><b>2½–3 hours</b> driving</span><span><b><a href="tolls/n3-toll-fees-johannesburg-to-durban" data-tollpage>R86.50</a></b> tolls, one way</span></div>
+      <p class="via">N3 to Estcourt, then Winterton and the R600 (Central Berg)</p><p>N3 toll road up through the Midlands, then rural roads into the mountains.</p></div><div class="lane"></div></div>
+    <div class="wrap"><div id="live-top"></div>
+    <div class="cols"><div class="aside"><div class="when"><h3>When to drive</h3><ul><li>Afternoon thunderstorms are common in summer (October to March), so aim to be off the mountain roads by early afternoon.</li><li>Do the rural roads after the N3 in daylight: livestock, pedestrians and potholes.</li><li>Friday afternoons and long weekends bring queues at the Mariannhill and Mooi toll plazas.</li><li>December and Easter: busiest heading to the Berg at the start of the holidays and back to Durban at the end.</li></ul><p class="note">Typical patterns, not guarantees. Check official sources before you go.</p></div>
+      <div class="before"><h3>Before you leave</h3><ul><li><label><input type="checkbox" id="pre-0"><span>Have a card or cash for Mariannhill and Mooi toll plazas.</span></label></li><li><label><input type="checkbox" id="pre-1"><span>Fill up at Estcourt or Winterton; there&#39;s little fuel in the valleys.</span></label></li><li><label><input type="checkbox" id="pre-2"><span>Summer afternoons bring heavy thunderstorms; winter can bring snow higher up.</span></label></li><li><label><input type="checkbox" id="pre-3"><span>Arrive in daylight; resort roads are dark and have animals.</span></label></li></ul></div></div>
+      <div class="route" id="route"><p class="t">The route</p>
+        <div class="way"><div class="leg"><h3>Durban to Mooi River</h3><div class="item k-toll"><span class="k" aria-hidden="true"></span><div class="item-top"><span class="item-title">Mariannhill Toll Plaza</span><span class="vh">Toll</span><span class="fee"><span>R16.50</span></span></div><p>First plaza, near Pinetown.</p></div><div class="item k-hazard"><span class="k" aria-hidden="true"></span><div class="item-top"><span class="item-title">Town Hill climb</span><span class="vh">Hazard</span></div><p>Steep, busy climb north of Pietermaritzburg. Slow trucks and morning mist.</p></div><div class="item k-toll"><span class="k" aria-hidden="true"></span><div class="item-top"><span class="item-title">Mooi Toll Plaza</span><span class="vh">Toll</span><span class="fee"><span>R70.00</span></span></div><p>Near Mooi River.</p></div></div><div class="leg"><h3>Mooi River to Champagne Valley</h3><div class="item k-lane"><span class="k" aria-hidden="true"></span><div class="item-top"><span class="item-title">Turning off the N3</span><span class="vh">Lane advice</span></div><p>For Central Berg resorts, head for Winterton then the R600 into Champagne Valley. For the Northern Berg, go via Bergville (the Bergville N3 exit is tolled).</p></div><div class="item k-hazard"><span class="k" aria-hidden="true"></span><div class="item-top"><span class="item-title">Rural roads</span><span class="vh">Hazard</span></div><p>Potholes, cattle and goats on the road. Slow down, especially near villages.</p></div><div class="item k-weather"><span class="k" aria-hidden="true"></span><div class="item-top"><span class="item-title">Afternoon storms</span><span class="vh">Weather</span></div><p>Summer thunderstorms bring heavy rain and hail. Pull over safely if visibility drops.</p></div></div><p class="way-end">the Drakensberg</p></div>
+        <p class="note">This is general guidance and isn't live. Check the official sources for closures before you leave. Toll fees are for a normal car (Class 1), from 1 March 2026. They usually go up every March.</p></div></div>
+    <div class="two"><div class="answers"><h3>Quick answers</h3><dl><dt>How far is it from Durban to the Drakensberg?</dt><dd>About 230 km by road, usually 2½–3 hours.</dd><dt>How much are the tolls from Durban to the Drakensberg?</dt><dd>R86.50 for a car one way (2026 fees), at 2 toll plazas: Mariannhill and Mooi. <a href="tolls/n3-toll-fees-johannesburg-to-durban" data-tollpage>Every N3 toll gate and fee, Johannesburg to Durban</a></dd></dl></div></div>
+    <div id="live-end"><div class="live" id="g-live"><h3>From drivers, last 3 days</h3><p class="note">Loading driver reports…</p></div></div></div></div>
+</main>
 
-<section class="quick-band">
-  <div class="wrap">
-    <div class="quick-head">
-      <div>
-        <h2 class="quick-title">Spotted something on the road?</h2>
-        <p class="note">Passengers, or once you've stopped. Never while driving. Locations are rounded to about 100 m.</p>
-      </div>
-      <label class="field road-field"><span>Road you're on</span>
-        <span class="inline">
-          <input type="text" id="qk-road" placeholder="e.g. N3 Northbound" maxlength="40">
-          <button class="btn ghost small" id="qk-locate" type="button">Use my location</button>
-        </span>
-      </label>
-    </div>
-    <div class="tiles" id="tiles"></div>
-    <p class="note" id="qk-status" hidden></p>
-  </div>
-</section>
-
-<section class="map-band" hidden>
-  <div class="wrap">
-    <div class="map-head">
-      <h2>Reports on the map</h2>
-      <span class="note">Tap a pin for details.</span>
-    </div>
-    <div id="map" role="region" aria-label="Map of road reports"></div>
-  </div>
-</section>
-
-<div class="search-band">
-  <div class="wrap">
-    <label for="q">Search reports</label>
-    <input type="text" id="q" placeholder="Road or area, e.g. N1, M1 North, William Nicol" autocomplete="off">
-    <div class="chips" id="age-chips" role="group" aria-label="How recent">
-      <button class="chip" data-age="1" aria-pressed="false" type="button">Today</button>
-      <button class="chip" data-age="3" aria-pressed="true" type="button">3 days</button>
-      <button class="chip" data-age="14" aria-pressed="false" type="button">2 weeks</button>
-      <button class="chip" id="near-me" aria-pressed="false" type="button">Near me</button>
-    </div>
-  </div>
-</div>
-
-<main>
-  <div class="wrap">
-    <div class="side">
-      <details class="panel more" id="detail-panel">
-        <summary>Add a detailed report</summary>
+<section class="report quick-band"><div class="wrap">
+  <h2>Spotted something on the road?</h2>
+  <p>Passengers, or once you've stopped. <b>Never while driving.</b></p>
+  <div class="road-in"><label class="field" for="qk-road">Road you're on<input type="text" id="qk-road" placeholder="e.g. N3 Northbound" maxlength="40"></label><button class="btn" id="qk-locate" type="button">Use my location</button></div>
+  <div class="tiles" id="tiles"></div>
+  <p class="note" id="qk-status" hidden></p>
+  <p class="note">Locations are rounded to about 100 m.</p>
+  <details class="fold" id="detail-panel"><summary>Add a detailed report</summary>
         <form id="form" novalidate>
           <div class="row2">
             <label class="field"><span>Road</span><input type="text" id="f-road" placeholder="N1" maxlength="40" required></label>
@@ -148,48 +77,44 @@
           <button class="btn" id="f-submit" type="submit">Post report</button>
           <div class="msg" id="f-msg" hidden></div>
         </form>
-      </details>
+  </details>
+</div></section>
 
-      <div class="panel official">
-        <div><div class="eyebrow">Official sources</div><h2>Check before you go</h2></div>
-        <ul>
-          <li><a href="https://www.nra.co.za" target="_blank" rel="noopener">SANRAL traffic advisories</a><span class="note">National road closures and major incidents.</span></li>
-          <li><a href="https://x.com/N3Route" target="_blank" rel="noopener">@N3Route on X</a><span class="note">Live N3 updates, Durban to Joburg.</span></li>
-          <li><span>N3 Helpline (24h): <a class="num" href="tel:0800634357">0800 63 43 57</a></span><span class="note">Breakdowns or problems on the N3 toll route.</span></li>
-          <li><span>Emergency from a cellphone: <a class="num" href="tel:112">112</a></span><span class="note">Police <a href="tel:10111">10111</a> · Ambulance <a href="tel:10177">10177</a></span></li>
-        </ul>
-      </div>
-    </div>
+<section class="sec sources"><div class="wrap two">
+  <div><h2>Check before you go</h2>
+    <ul class="src">
+      <li><a href="tel:112"><b>Emergency from a cellphone</b><i>112</i></a></li>
+      <li><a href="tel:10111"><b>Police</b><i>10111</i></a></li>
+      <li><a href="tel:10177"><b>Ambulance</b><i>10177</i></a></li>
+      <li><a href="tel:0800634357"><b>N3 Helpline (24h)</b><i>0800 63 43 57</i><small>Breakdowns or problems on the N3 toll route.</small></a></li>
+      <li><a href="https://www.nra.co.za" target="_blank" rel="noopener"><b>SANRAL traffic advisories</b><i class="chev"></i><small>National road closures and major incidents.</small></a></li>
+      <li><a href="https://x.com/N3Route" target="_blank" rel="noopener"><b>@N3Route on X</b><i class="chev"></i><small>Live N3 updates, Durban to Joburg.</small></a></li>
+    </ul></div>
+</div></section>
 
-    <section class="feed-col">
-      <div class="check" id="check" aria-live="polite"></div>
-      <div class="feed-head">
-        <h2 id="feed-title">Latest from the road</h2>
-        <span class="eyebrow" id="feed-count"></span>
-      </div>
-      <div class="feed" id="feed"></div>
-    </section>
+<footer class="foot"><div class="wrap">
+  <p>Reports come from drivers and may be out of date. Always obey road signs and officials.</p>
+  <nav class="foot-links" aria-label="Site information">
+    <a href="tolls/">Toll fees 2026</a>
+    <a class="wa-follow" href="https://whatsapp.com/channel/0029Vb9aVQIFCCoRCOsyE62f" target="_blank" rel="noopener">WhatsApp road updates</a>
+    <a href="https://www.facebook.com/hambakahleroads" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/hambakahleroads" target="_blank" rel="noopener">Instagram</a>
+    <button class="linkbtn" id="feedback-open" type="button">Send feedback</button>
+    <button class="linkbtn" id="install" type="button" data-install hidden>Add to home screen</button>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+  <p>Hamba Kahle Roads, a Superfan project<br>officialsuperfanhq@gmail.com</p>
+</div></footer>
+
+<dialog id="share">
+  <div class="dialog-body">
+    <h2>Share this guide</h2>
+    <div id="share-body"></div>
+    <div class="dialog-actions"><button class="btn ghost" type="button" id="share-close">Close</button></div>
   </div>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <span>Hamba Kahle Roads, a Superfan project · <span class="num">officialsuperfanhq@gmail.com</span> · Reports come from drivers and may be out of date. Always obey road signs and officials.</span>
-    <nav class="foot-links" aria-label="Site information">
-      <a class="wa-follow" href="https://whatsapp.com/channel/0029Vb9aVQIFCCoRCOsyE62f" target="_blank" rel="noopener">WhatsApp road updates</a>
-      <a href="tolls/">Toll fees 2026</a>
-      <a href="https://www.facebook.com/hambakahleroads" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/hambakahleroads" target="_blank" rel="noopener">Instagram</a>
-      <button class="linkbtn" id="feedback-open" type="button">Send feedback</button>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <button class="linkbtn" id="install" type="button" data-install hidden>Add to home screen</button>
-    </nav>
-  </div>
-</footer>
-
-<button class="feedback-tab" id="feedback-tab" type="button">Feedback</button>
+</dialog>
 
 <dialog id="feedback">
   <form method="dialog" id="feedback-form" class="dialog-body">
@@ -253,12 +178,11 @@
 <script src="config.js"></script>
 <script src="routes.js"></script>
 <script src="guide-render.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="app.js"></script>
-<script>/* Visitor stats (Vercel). Skipped on devices that opened the site with ?nostats=1, so our own visits don't count. */
+<script>/* Visitor stats (Vercel). Skipped on devices that opened the site with ?nostats=1, so our own visits don't count, and on test copies. */
 (function () { var off = false;
-  try { off = /[?&]nostats=1/.test(location.search) || localStorage.getItem("hkr-nostats") === "1"; } catch (e) {}
+  try { off = /\.vercel\.app$/.test(location.hostname) || /[?&]nostats=1/.test(location.search) || localStorage.getItem("hkr-nostats") === "1"; } catch (e) {}
   if (off) return; var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); })();</script>
 </body>
 </html>
