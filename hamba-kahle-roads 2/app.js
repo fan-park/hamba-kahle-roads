@@ -7,6 +7,20 @@
 const CFG = window.HKR_CONFIG || {};
 const CONNECTED = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/YOUR-/.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY) && window.supabase);
 const sb = CONNECTED ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+/* Test copies (a Vercel preview, or your own computer) show real reports but never save anything, so trying the
+   buttons there can't add to the site's votes, reports, feedback or reading stats. */
+const TEST_COPY = /\.vercel\.app$|^localhost$|^127\./.test(location.hostname || "");
+if (sb && TEST_COPY) {
+  const from = sb.from.bind(sb);
+  sb.from = table => {
+    const query = from(table);
+    query.insert = query.upsert = query.update = query.delete = () => {
+      const saved = { eq: () => saved, select: () => saved, single: () => saved, then: ok => Promise.resolve({ data: { id: "test-copy" }, error: null }).then(ok) };
+      return saved;
+    };
+    return query;
+  };
+}
 
 /* ---------- Vocabulary ---------- */
 const TYPES = [
@@ -887,7 +901,7 @@ document.addEventListener("click", e => { if (e.target.closest("#tiles button, #
 
 const guideStats = (() => {
   try { if (/[?&]nostats=1/.test(location.search)) store.set("hkr-nostats", "1"); } catch (_) {}
-  const off = () => store.get("hkr-nostats") === "1" || !CONNECTED;
+  const off = () => store.get("hkr-nostats") === "1" || !CONNECTED || TEST_COPY;
   // cur is the reading record: sent once, then cleared, when the page is hidden. open is the guide on screen: it stays, so votes still work afterwards.
   let cur = null, open = null, observer = null;
   const DEPTHS = ["top", "when to drive", "middle", "end"];
