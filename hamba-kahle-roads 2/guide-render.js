@@ -7,7 +7,7 @@
    To switch more on, add their addresses (or use guides: "all"), run node tools/build-guides.js and commit.
    Once everything is on, the old look can go: styles.css, tools/old-look.html, guide() below and the
    parts of app.js that check ROAD. */
-const ROAD = { guides: ["johannesburg-to-durban"], tolls: false };
+const ROAD = { guides: "all", tolls: true };
 const isRoad = address => ROAD.guides === "all" || ROAD.guides.includes(address);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

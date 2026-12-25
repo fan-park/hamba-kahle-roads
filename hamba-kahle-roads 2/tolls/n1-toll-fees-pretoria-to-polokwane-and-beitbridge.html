@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" class="road">
 <head>
 <base href="/">
 <meta charset="utf-8">
@@ -17,16 +17,15 @@
 <link rel="canonical" href="https://hambakahleroads.co.za/tolls/n1-toll-fees-pretoria-to-polokwane-and-beitbridge">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=Overpass+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="road.css">
 </head>
 <body>
-<header class="mast"><div class="wrap"><div class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></div></div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="./"><img src="icons/logo-mark.svg" alt="" width="36" height="36"><span>Hamba Kahle <b>Roads</b></span></a></div></header>
 <main class="toll-page"><div class="wrap">
-  <p class="eyebrow"><a href="tolls/">Toll fees 2026</a></p>
+  <p class="crumb"><a href="tolls/">Toll fees 2026</a></p>
   <h1>N1 North toll fees 2026: Pretoria to Polokwane and Beitbridge</h1>
-  <p class="toll-total"><b>6 toll plazas · R357.50</b> one way for a normal car (Class 1)</p>
+  <p class="toll-total"><b>6 toll plazas</b> <b>R357.50</b> <span>one way for a normal car (Class 1)</span></p>
   <p>There are six toll plazas on the N1 between Pretoria and the Beitbridge border: four to Polokwane, then two more to the border.</p>
   <div class="toll-table-wrap"><table class="toll-table">
     <thead><tr><th>Plaza</th><th>Where</th><th class="num">Car fee</th><th class="num">Running total</th></tr></thead>
@@ -46,23 +45,22 @@
   <h3>How much are the tolls from Johannesburg to Beitbridge?</h3><p>R357.50 for a car one way, across six plazas.</p>
   <h2>Route guides on the N1</h2>
   <p>Toll plazas, risky stretches, fuel stops, the best time to leave and recent driver reports:</p>
-  <ul class="toll-guides"><li><a href="guides/pretoria-to-polokwane">Pretoria to Polokwane</a> · <a href="guides/polokwane-to-pretoria">Polokwane to Pretoria</a></li><li><a href="guides/johannesburg-to-beitbridge-zimbabwe-border">Johannesburg to Beitbridge (Zimbabwe border)</a> · <a href="guides/beitbridge-zimbabwe-border-to-johannesburg">Beitbridge (Zimbabwe border) to Johannesburg</a></li></ul>
-  <p><a class="btn" href="./">Plan your trip on Hamba Kahle Roads</a></p>
+  <ul class="links"><li><a href="guides/pretoria-to-polokwane">Pretoria to Polokwane</a></li><li><a href="guides/polokwane-to-pretoria">Polokwane to Pretoria</a></li><li><a href="guides/johannesburg-to-beitbridge-zimbabwe-border">Johannesburg to Beitbridge (Zimbabwe border)</a></li><li><a href="guides/beitbridge-zimbabwe-border-to-johannesburg">Beitbridge (Zimbabwe border) to Johannesburg</a></li></ul>
+  <p><a class="btn main" href="./">Plan your trip on Hamba Kahle Roads</a></p>
 </div></main>
-<footer class="foot">
-  <div class="wrap">
-    <span>Hamba Kahle Roads, a Superfan project · <span class="num">officialsuperfanhq@gmail.com</span> · Reports come from drivers and may be out of date. Always obey road signs and officials.</span>
-    <nav class="foot-links" aria-label="Site information">
-      <a class="wa-follow" href="https://whatsapp.com/channel/0029Vb9aVQIFCCoRCOsyE62f" target="_blank" rel="noopener">WhatsApp road updates</a>
-      <a href="tolls/">Toll fees 2026</a>
-      <a href="https://www.facebook.com/hambakahleroads" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/hambakahleroads" target="_blank" rel="noopener">Instagram</a>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-    </nav>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap">
+  <p>Reports come from drivers and may be out of date. Always obey road signs and officials.</p>
+  <nav class="foot-links" aria-label="Site information">
+    <a href="tolls/">Toll fees 2026</a>
+    <a class="wa-follow" href="https://whatsapp.com/channel/0029Vb9aVQIFCCoRCOsyE62f" target="_blank" rel="noopener">WhatsApp road updates</a>
+    <a href="https://www.facebook.com/hambakahleroads" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/hambakahleroads" target="_blank" rel="noopener">Instagram</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+  <p>Hamba Kahle Roads, a Superfan project<br>officialsuperfanhq@gmail.com</p>
+</div></footer>
 <script>/* Visitor stats (Vercel). Skipped on devices that opened the site with ?nostats=1, so our own visits don't count. */
 (function () { var off = false;
   try { off = /[?&]nostats=1/.test(location.search) || localStorage.getItem("hkr-nostats") === "1"; } catch (e) {}
