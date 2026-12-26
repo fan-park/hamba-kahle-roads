@@ -1,0 +1,51 @@
+One change at a time. A change that caught fewer, or raised more false alarms, was dropped.
+
+round 0: first version | practice: 56 of 59 caught (95%), 32 false alarms
+round 1: put the Mooi plaza on the checker road list | practice: 56 of 59 caught (95%), 25 false alarms
+round 2: remember worked-out roads (speed only) | practice: 56 of 59 caught (95%), 25 false alarms
+round 3: "After X, ..." at the start of a sentence is not where the thing is | practice: 56 of 59 caught (95%), 24 false alarms
+round 4: "the airport" is King Shaka only on the N2 north | practice: 56 of 59 caught (95%), 19 false alarms
+round 5: short city drives may be slower, long ones may not | practice: 57 of 59 caught (97%), 17 false alarms
+round 6: a road can lead on to a place without going there | practice: 57 of 59 caught (97%), 8 false alarms
+round 7: "For the X, head for Y" - the driver is not at X yet | practice: 57 of 59 caught (97%), 7 false alarms
+round 8: "N10 and N9 via X" - either road may serve X | practice: 57 of 59 caught (97%), 6 false alarms
+round 9: "no more tolls" counts from the place named in the line before | practice: 57 of 59 caught (97%), 5 false alarms
+round 10: the Tugela plaza and Ladysmith are too close to argue about | practice: 57 of 59 caught (97%), 4 false alarms
+round 11: "the border" means the border this trip ends at | practice: 58 of 59 caught (98%), 4 false alarms
+round 12: read "near X, further east" across two sentences | practice: 59 of 59 caught (100%), 4 false alarms
+round 13: "keep going for X" past the end of the trip is fine | practice: 59 of 59 caught (100%), 3 false alarms
+round 14: "For Hazyview, take the R40" is a way off this road | practice: 59 of 59 caught (100%), 2 false alarms
+round 15: "From Pretoria, add ..." is for people starting elsewhere | practice: 59 of 59 caught (100%), 1 false alarms
+round 16: keep "toll plazas: A, B and C" as one sentence: caught 116 of 118, false alarms 1 live and 36 drafts -> kept
+round 17: "X (near Y) comes first, before Z" is about X: caught 117 of 118, false alarms 1 live and 36 drafts -> kept
+round 18: roads with a name must have the right number: caught 118 of 118, false alarms 1 live and 36 drafts -> kept
+round 19: "between X and Y" belongs to the thing in the same clause: caught 118 of 118, false alarms 1 live and 35 drafts -> kept
+round 20: "It opens up after X" is about the traffic: caught 118 of 118, false alarms 1 live and 34 drafts -> kept
+round 21: the other end of the trip (Joburg or Pretoria) is never off route: caught 118 of 118, false alarms 1 live and 30 drafts -> kept
+round 22: the N10 and N2 meet nearer Gqeberha (45 km, Wikipedia): caught 118 of 118, false alarms 0 live and 29 drafts -> kept
+round 23: "West Coast Road" is a name, not a direction: caught 118 of 118, false alarms 0 live and 28 drafts -> kept
+round 24: a compass word only counts with the place straight after it: caught 118 of 118, false alarms 0 live and 26 drafts -> kept
+round 25: for a town off the line, measure from the start of that road: caught 118 of 118, false alarms 0 live and 25 drafts -> kept
+round 26: "X and the farm roads after Y" is about the farm roads: caught 118 of 118, false alarms 0 live and 24 drafts -> kept
+round 27: a road number the guide itself lists is meant: caught 118 of 118, false alarms 0 live and 12 drafts -> kept
+round 28: only "N9 to X" and "N9 via X" tie a road to a place: caught 118 of 118, false alarms 0 live and 9 drafts -> kept
+round 29: "halfway" is about the line's own place: caught 118 of 118, false alarms 0 live and 7 drafts -> kept
+round 30: country roads can be a bit slower: caught 118 of 118, false alarms 0 live and 6 drafts -> kept
+round 31: a little further off the road is still near it: caught 118 of 118, false alarms 0 live and 4 drafts -> kept
+round 32: "about 26 km to the N2" says nothing about the next town: caught 118 of 118, false alarms 0 live and 3 drafts -> kept
+round 33: "the road from Maputo" leads somewhere too: caught 118 of 118, false alarms 0 live and 0 drafts -> kept
+
+After the final test (41 of 48 unseen). These rounds fix its misses, so the 48 are no longer unseen.
+round 34: signs for a town just off the road are wrong too: caught 161 of 166, false alarms 1 live and 2 drafts -> DROPPED
+round 35: "between A, B and C" has to be in road order: caught 160 of 166, false alarms 0 live and 1 drafts -> DROPPED
+round 36: "runs west to X and east to Y": caught 160 of 166, false alarms 0 live and 0 drafts -> kept
+round 37: "before you join it at X": caught 161 of 166, false alarms 0 live and 0 drafts -> kept
+round 38: "all three are between X and Y": caught 162 of 166, false alarms 0 live and 0 drafts -> kept
+round 39: "between 07:00 and 22:00" has to run forwards: caught 163 of 166, false alarms 0 live and 0 drafts -> kept
+round 40: "follow the signs for X" with X a little off the road (34 again, signs only): caught 164 of 166, false alarms 0 live and 0 drafts -> kept
+round 41: "between A, B and C" in road order (35 again, only a plain list): caught 165 of 166, false alarms 0 live and 0 drafts -> kept
+round 42: "signs for X, not Y" still says X: caught 166 of 166, false alarms 0 live and 0 drafts -> kept
+
+Second review, 26 December (not scored rounds: none of the 166 planted mistakes covered these).
+Fixed: no-break spaces in toll labels, fees typed in sentences, new mistakes on return pages, closing times over midnight, rand amounts read as road numbers, out-of-date fees.
+The scorer now stops when a mistake can't be planted. The scores above were run again that way and stand.

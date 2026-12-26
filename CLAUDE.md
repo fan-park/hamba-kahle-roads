@@ -26,6 +26,7 @@ The site is in `hamba-kahle-roads 2/` (with the space). Vercel can put anything 
 - `routes.js`: all the guides, "When to drive" tips and toll fees. Each guide is written one way, and the return trip is made from it. Return wording goes in `back`, and its tips in `W_BACK`, which needs a `back` on the guide first.
 - `app.js`: the live site.
 - `tools/build-guides.js`: makes `guides/`, `tolls/` and `sitemap.xml`. Never edit those by hand.
+- `guide-checker/`: looks for wrong tolls, plazas, directions and distances in the guides. It runs with `node --test`, and its README says how far to trust it.
 - `supabase/schema.sql`: a record of the database. Changing it changes nothing live.
 
 This repo is public on GitHub. Keep private links, visitor numbers and keys out of it.
@@ -34,6 +35,6 @@ This repo is public on GitHub. Keep private links, visitor numbers and keys out 
 
 - **Rebuild after changing `routes.js`, `index.html` or the builder:** run `node "hamba-kahle-roads 2/tools/build-guides.js"` and commit what it makes. It sets every date in `sitemap.xml` to today, so put the old date back on pages that didn't change.
 - **Each guide is drawn twice,** in `app.js` for visitors and in the builder for Google. Change both.
-- **Toll fees change every March, in several places:** `FEES`, `TEXT`, `TOTALS` and `HKR_TOLL_NOTE` in `routes.js`, the titles and notes in the builder, and every "2026" beside a toll.
+- **Toll fees change every March, in several places:** `FEES`, `TEXT`, `TOTALS` and `HKR_TOLL_NOTE` in `routes.js`, the titles and notes in the builder, and every "2026" beside a toll. The guide checker keeps its own list, so also change `FEES` and `FEES_UNTIL` in `guide-checker/facts.js`.
 - **Stats labels in `app.js` must match `schema.sql` exactly.** The database refuses a wrong one without showing an error.
 - **Previews use the live database.** Votes, reports and feedback sent from a preview are real, so don't send any.

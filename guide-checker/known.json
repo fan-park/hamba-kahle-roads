@@ -1,0 +1,15 @@
+[
+ {"guide": "durban-southcoast", "rule": "total", "line": "No toll total"},
+ {"guide": "joburg-southcoast", "rule": "total", "line": "No toll total"},
+ {"guide": "joburg-capetown", "rule": "order", "line": "just before the Vaal River"},
+ {"guide": "joburg-bloem", "rule": "order", "line": "just before the Vaal River"},
+ {"guide": "joburg-capetown", "rule": "order", "line": "just before the Orange River"},
+ {"guide": "durban-eastlondon", "rule": "total", "line": "Tolls R", "sure": "check"},
+ {"guide": "durban-coffeebay", "rule": "total", "line": "Tolls R", "sure": "check"},
+ {"guide": "durban-eastlondon", "rule": "section", "line": "Brook's Nek"},
+ {"guide": "durban-coffeebay", "rule": "section", "line": "Brook's Nek"},
+ {"guide": "ctairport-capetown", "rule": "old name", "line": "Eastern Boulevard"},
+ {"guide": "soweto-joburg", "rule": "old name", "line": "William Nicol"},
+ {"guide": "westrand-sandton", "rule": "old name", "line": "William Nicol"},
+ {"guide": "durban-mthatha", "rule": "total", "line": "Tolls R", "sure": "check"}
+]
