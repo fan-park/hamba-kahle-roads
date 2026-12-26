@@ -143,10 +143,10 @@ function guide(g, line, say, turned, r) {
 
   /* 1. Fees and totals */
   for (const it of tolls) {
-    const amounts = [...String(it.fee || "").matchAll(/(?:([A-Z][A-Za-z]+) )?R(\d+(?:\.\d\d)?)/g)].map(m => [m[1], +m[2]]);
+    const amounts = [...String(it.fee || "").matchAll(/(?:([A-Z][A-Za-z]+)[ \u00a0])?R(\d+(?:\.\d\d)?)/g)].map(m => [m[1], +m[2]]);
     if (!amounts.length) { if (/Toll Plaza$|Tunnel$/.test(it.title)) say("fee", it.title, it.title, "No fee is shown", "Every plaza should show its fee", "fees"); continue; }
     if (/^King Shaka ramp/.test(it.title)) { if (amounts[0][1] !== FEES.kingshakaramp) say("fee", it.title, it.fee, it.fee, rand(FEES.kingshakaramp), "fees"); continue; }
-    if (/·/.test(it.fee)) { for (const [n, a] of amounts) { const k = { Oribi: "oribi", Umtentweni: "umtentweni", Izotsha: "izotsha" }[n]; if (k && FEES[k] !== a) say("fee", it.title, it.fee, `${n} ${rand(a)}`, rand(FEES[k]), "fees"); } continue; }
+    if (/·/.test(it.fee)) { for (const [n, a] of amounts) { const k = { Oribi: "oribi", Umtentweni: "umtentweni", Izotsha: "izotsha" }[n]; if (!k) say("fee", it.title, it.fee, `${n || "An amount with no name"} ${rand(a)}`, "Not a plaza the checker knows", "fees", "check"); else if (FEES[k] !== a) say("fee", it.title, it.fee, `${n} ${rand(a)}`, rand(FEES[k]), "fees"); } continue; }
     const ks = keysOf(it), sum = ks.reduce((a, k) => a + FEES[k], 0);
     if (ks.length && Math.abs(sum - amounts[0][1]) > .001) say("fee", it.title, `${it.title}: ${it.fee}`, `${it.fee} at ${listOf(ks)}`, rand(sum), ks[0] === "bergvilleramp" ? "n3" : "fees");
   }
@@ -213,9 +213,9 @@ function text_(g, line, should, say, turned, r, where, text, it) {
   if (/e-tolls ended in/i.test(text) && !text.includes(FIXED.etolls)) bad("date", text, text.match(/ended in ([A-Za-z]+ \d+)/)?.[1], FIXED.etolls, "E-tolls were switched off on 12 April 2024");
   const b4 = text.match(/before (\d\d?):(\d\d) or after (\d\d?):(\d\d)/);
   if (b4 && +b4[1] * 60 + +b4[2] >= +b4[3] * 60 + +b4[4]) bad("time of day", text, b4[0], "The first time should be the earlier one", "Sense check");
-  const win = text.match(/(?:border|gate|open)[^.]*between (\d\d):(\d\d) and (\d\d):(\d\d)/); if (win && +win[1] >= +win[3]) bad("time of day", text, win[0], "The first time should be the earlier one", "Sense check");
+  const win = text.match(/(?:border|gate|open)[^.]*between (\d\d):(\d\d) and (\d\d):(\d\d)/); if (win && +win[1] >= +win[3] && !/\b(closed|closes|shut|no entry|night)\b/i.test(text)) bad("time of day", text, win[0], "The first time should be the earlier one", "Sense check");
   for (const m of text.matchAll(/from the weekend schools close \((\d+) to (\d+) (\w+)\)/g)) {
-    const [d, mon] = FIXED.schools.close; if (m[3] !== mon || Math.abs(+m[1] - d) > 5) bad("date", text, m[0], `Schools close ${d} ${mon} ${FIXED.schools.close[2]}`, "school");
+    const [d, mon, year] = FIXED.schools.close; if (new Date() >= new Date(`${year + 1}-02-01`)) continue; if (m[3] !== mon || Math.abs(+m[1] - d) > 5) bad("date", text, m[0], `Schools close ${d} ${mon} ${FIXED.schools.close[2]}`, "school");
   }
   const whale = text.match(/whale[- ]season \(roughly (\w+) to (\w+)\)/i);
   if (whale) { const M = "January February March April May June July August September October November December".split(" "); if (Math.abs(M.indexOf(whale[1]) + 1 - FIXED.whales[0]) > 1 || Math.abs(M.indexOf(whale[2]) + 1 - FIXED.whales[1]) > 1) bad("date", text, whale[0], "Roughly June to November", "General knowledge"); }
@@ -225,6 +225,12 @@ function text_(g, line, should, say, turned, r, where, text, it) {
   const found = places(text, line, it && it.kind === "toll" && isTitle);
 
   for (const [n, num] of Object.entries(F.NAMED)) { const m = text.match(new RegExp(escRe(n) + " \\(([NRM]\\d+)\\)")) || text.match(new RegExp("([NRM]\\d+) \\(" + escRe(n) + "\\)")); if (m && m[1] !== num) bad("road", text, `${n} is the ${m[1]}`, `${n} is the ${num}`, "map"); }
+
+  /* A fee typed in a sentence, right after the plaza it's for */
+  if (!isTitle) for (const s of sentences(text)) for (const m of s.matchAll(/\bR(\d+\.\d\d)\b/g)) {
+    const near = places(s.slice(0, m.index), line, true).filter(p => isPlaza(p.key)).pop();
+    if (near && !/\b(all|total|together|altogether|both)\b/i.test(s.slice(near.at, m.index)) && FEES[near.key] !== +m[1]) bad("fee", s, `${nameOf(near.key)} ${m[0]}`, rand(FEES[near.key]), "fees");
+  }
 
   /* Tolls in words */
   if (should) {
@@ -431,7 +437,7 @@ const KNOWN_ROADS = new Set(("N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 N11 N12 N14 N17 N18
 function roads(s, bad, line, r) {
   const ps = places(s, line);
   for (const m of s.matchAll(/\b([NRM]\d{1,3})\b(?!\.\d)/g)) {
-    if (/^R\d+$/.test(m[1]) && /\bpay|fee|costs?\b/.test(s)) continue;
+    if (/^R\d+$/.test(m[1]) && (/\bpay|fee|costs?\b/.test(s) || !KNOWN_ROADS.has(m[1]) && !r.roads.includes(m[1]) && /\b(cash|rand|tolls?|for a car|budget|carry|about|spend|change)\b/i.test(s))) continue;
     if (!KNOWN_ROADS.has(m[1])) { if (r.roads.includes(m[1])) continue; bad("road", s, m[1], `Not a road the checker knows. ${r.roads.length ? "This guide's roads: " + r.roads.join(", ") : ""}`, "map", r.roads.includes(m[1]) ? "check" : "wrong"); continue; }
     if (/^M/.test(m[1])) continue;
     // "the N9 to Middelburg", "N10 via Cradock", "Long Tom Pass (R37)"
@@ -478,11 +484,11 @@ module.exports = { check, load, spine, facing, plazasOn };
 if (require.main === module) {
   const args = process.argv.slice(2), json = args.includes("--json"), file = args.find(a => !a.startsWith("--")) || path.join(__dirname, "..", "hamba-kahle-roads 2", "routes.js");
   const { found, skipped } = check(load(fs.readFileSync(file, "utf8")));
+  if (new Date() >= new Date(F.FEES_UNTIL)) console.error(`The toll fees in facts.js ran out on ${F.FEES_UNTIL}. Put in SANRAL's new list before you trust the toll results.`);
   if (json) { console.log(JSON.stringify({ found, skipped }, null, 1)); process.exit(0); }
   const known = found.filter(f => f.rule === "return wording"), rest = found.filter(f => f.rule !== "return wording");
   for (const f of rest) console.log(`[${f.sure === "wrong" ? "WRONG" : "CHECK"}] ${f.page} · ${f.where}\n   line:  ${f.line}\n   says:  ${f.says}\n   map:   ${f.right}\n   from:  ${f.source}\n`);
   console.log(`${rest.length} lines to look at. ${known.length} more on ${new Set(known.map(f => f.page)).size} return pages that are still written the other way round (add --returns to list them).`);
   if (args.includes("--returns")) for (const f of known) console.log(`  ${f.page} · ${f.where}: ${f.says}. ${f.right}\n     ${f.line}`);
-  if (new Date() >= new Date(F.FEES_UNTIL)) console.log(`The toll fees in facts.js ran out on ${F.FEES_UNTIL}. Put in SANRAL's new list before you trust the toll results.`);
   if (skipped.length) console.log(`Not on the checker's map, so only partly checked: ${skipped.join(", ")}`);
 }

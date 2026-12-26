@@ -45,3 +45,7 @@ round 39: "between 07:00 and 22:00" has to run forwards: caught 163 of 166, fals
 round 40: "follow the signs for X" with X a little off the road (34 again, signs only): caught 164 of 166, false alarms 0 live and 0 drafts -> kept
 round 41: "between A, B and C" in road order (35 again, only a plain list): caught 165 of 166, false alarms 0 live and 0 drafts -> kept
 round 42: "signs for X, not Y" still says X: caught 166 of 166, false alarms 0 live and 0 drafts -> kept
+
+Second review, 26 December (not scored rounds: none of the 166 planted mistakes covered these).
+Fixed: no-break spaces in toll labels, fees typed in sentences, new mistakes on return pages, closing times over midnight, rand amounts read as road numbers, out-of-date fees.
+The scorer now stops when a mistake can't be planted. The scores above were run again that way and stand.

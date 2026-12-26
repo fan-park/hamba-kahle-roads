@@ -4,7 +4,7 @@ Reads every guide in `routes.js`, both directions, and lists lines that look wro
 
     node guide-checker/check.js              list what looks wrong
     node guide-checker/check.js --returns    also list return pages still written the other way round
-    node --test                              fails if a guide gains a mistake that isn't in known.json
+    node --test                              fails if a guide gains a mistake nobody has looked at yet
 
 `WRONG` means the facts disagree with the line. `CHECK` means sources disagree or it may be on purpose. Look up every one before changing a guide: the checker can be wrong too.
 
@@ -24,6 +24,8 @@ False alarms: none on the live guides or the drafts now. The first time it read 
 
 The same Claude wrote the checker and the planted mistakes, so real mistakes may be harder to catch than these. The first score printed for the 59 kept back was 54: the scoring script had missed two that were caught. `rounds.txt` lists every change and its score.
 
+A review on 26 December then found five ways past it, such as a wrong ramp fee in a toll label and a fee typed in a sentence. They're fixed and each has a test. None of the 166 planted mistakes covered them, so treat the score as a guide.
+
 ## What it can't judge
 
 - Whether potholes, roadworks, fuel stops, crime or traffic peaks are as the guide says.
@@ -36,7 +38,8 @@ The same Claude wrote the checker and the planted mistakes, so real mistakes may
 ## Keeping it right
 
 - **1 March:** put SANRAL's new list in `FEES`, and move `FEES_UNTIL` on a year.
-- **After fixing a line:** take it out of `known.json`.
+- **December's school dates** are in `FIXED` in `facts.js`. They're no longer checked after January 2027, until new ones go in.
+- **After fixing a line:** take it out of `known.json`. For a return page, run `node guide-checker/save-returns.js`, which drops the fixed lines from `known-returns.json`.
 - **New guide:** add its towns to `P` and its road to `CHAINS`, with a `VIA` stop if the guide doesn't use the shortest road.
 
 ## Scoring it again

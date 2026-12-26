@@ -19,8 +19,9 @@ const near = (a, b) => a && b && (a.includes(b) || b.includes(a));
 const tally = {}, misses = []; let caught = 0;
 for (const m of todo) {
   let hit = null; const guide = m.where.replace(/^\w+:/, "");
+  const planted = plant(src, m); // stops here if the line isn't in this routes.js, so it's never counted as caught
   try {
-    const bad = load(plant(src, m)), changed = [...lines(bad)].filter(([k]) => !cleanLines.has(k)).map(x => x[1]);
+    const bad = load(planted), changed = [...lines(bad)].filter(([k]) => !cleanLines.has(k)).map(x => x[1]);
     const fresh = check(bad, m.where === "fees" ? null : guide).found.filter(f => !old.has(key(f)));
     hit = fresh.find(f => changed.some(c => c.guide === f.guide && (near(c.text, f.line) || near(c.text, f.other)))) ||
       fresh.find(f => (m.where === "fees" || f.guide === guide) && whole.has(f.rule) && ["toll", "plaza", "distance"].includes(m.kind));
@@ -30,7 +31,10 @@ for (const m of todo) {
 }
 console.log(`${set}: ${caught} of ${todo.length} caught (${Math.round(100 * caught / todo.length)}%)  ` + Object.entries(tally).map(([k, [a, b]]) => `${k} ${a}/${b}`).join(", "));
 /* False alarms: what it says about the pages with nothing planted, less the ones looked up and found to be real (known.json). */
-const real = JSON.parse(fs.readFileSync(path.join(__dirname, "known.json"), "utf8"));
+const FIXED_SINCE = [ // real mistakes on the 26 December copy that have been fixed on the site
+  { guide: "dundee-durban", rule: "fee", line: "Ladysmith (N11) ramp toll" }, { guide: "dundee-durban", rule: "total", line: "Tolls R148.50" },
+  { guide: "durban-southcoast", rule: "plaza missing", line: "Oribi" }, { guide: "joburg-southcoast", rule: "plaza missing", line: "Oribi" }];
+const real = [...JSON.parse(fs.readFileSync(path.join(__dirname, "known.json"), "utf8")), ...FIXED_SINCE];
 const spots = new Map(); for (const f of before) if (f.rule !== "return wording") spots.set([f.guide, f.rule, f.line].join("|"), f);
 const wrong = [...spots.values()].filter(f => !real.some(x => x.guide === f.guide && x.rule === f.rule && f.line.includes(x.line)));
 console.log(`nothing planted: ${spots.size} lines flagged, ${spots.size - wrong.length} real, ${wrong.length} false alarms`);
