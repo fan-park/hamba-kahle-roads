@@ -45,7 +45,7 @@ test("every named toll plaza in a guide has a fee, and fees typed as text match 
   for (const r of ROUTES) for (const it of tollItems(r)) {
     if (/Toll Plaza$/.test(it.title)) assert.ok(it.fee, `${r.id}: "${it.title}" has no fee. Is it spelt as in FEES?`);
     if (GROUPS[it.title]) assert.equal(rand(amounts(it.fee)[0]), rand(add(GROUPS[it.title].map(p => FEE[p]))), `TEXT for "${it.title}" in routes.js is out of date`);
-    for (const [, name, fee] of (it.fee || "").matchAll(/([A-Z][A-Za-z ]+?) (R\d+\.\d\d)/g)) if (FEE[name]) assert.equal(fee, rand(FEE[name]), `TEXT for "${it.title}" has an old ${name} fee`);
+    for (const [, name, fee] of (it.fee || "").matchAll(/([A-Z][A-Za-z ]+?)[ \u00a0](R\d+\.\d\d)/g)) if (FEE[name]) assert.equal(fee, rand(FEE[name]), `TEXT for "${it.title}" has an old ${name} fee`);
   }
 });
 
@@ -133,7 +133,7 @@ test("toll mistakes fixed on 26 December 2026 stay fixed", () => {
   const dundee = rand(FEE["Ladysmith (N11) ramp toll"] + FEE.Mooi + FEE.Mariannhill);
   for (const f of ["dundee-to-durban", "durban-to-dundee"]) assert.ok(page(f).includes(`${dundee} for a car one way`), `${f}: the toll total should be ${dundee}`);
   for (const f of ["durban-to-margate-south-coast", "margate-south-coast-to-durban", "johannesburg-to-margate-south-coast", "margate-south-coast-to-johannesburg"]) {
-    assert.match(page(f).replace(rand(FEE.Oribi), "FEE"), /Oribi (toll )?plaza near Port Shepstone \(FEE for a car\)/, `${f}: everyone going to Margate pays ${rand(FEE.Oribi)} at the Oribi plaza`);
+    assert.match(page(f).replace(rand(FEE.Oribi), "FEE"), /Going past Port Shepstone\? Have a card or cash for the Oribi toll plaza \(FEE for a car\)|the Oribi plaza if you go past Port Shepstone \(FEE for a car\)/, `${f}: only trips past Port Shepstone pay ${rand(FEE.Oribi)} at the Oribi plaza`);
   }
   // Going to Joburg, all three plazas come after Bloemfontein.
   for (const f of htmlIn("guides").filter(f => f.endsWith("-to-johannesburg.html"))) assert.doesNotMatch(textOf(read(f)), /no tolls after Bloemfontein/, f);
