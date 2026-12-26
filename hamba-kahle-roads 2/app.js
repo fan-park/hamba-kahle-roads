@@ -7,6 +7,20 @@
 const CFG = window.HKR_CONFIG || {};
 const CONNECTED = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/YOUR-/.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY) && window.supabase);
 const sb = CONNECTED ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+/* Test copies (a Vercel preview, or your own computer) show real reports but never save anything, so trying the
+   buttons there can't add to the site's votes, reports, feedback or reading stats. */
+const TEST_COPY = /\.vercel\.app$|^localhost$|^127\./.test(location.hostname || "");
+if (sb && TEST_COPY) {
+  const from = sb.from.bind(sb);
+  sb.from = table => {
+    const query = from(table);
+    query.insert = query.upsert = query.update = query.delete = () => {
+      const saved = { eq: () => saved, select: () => saved, single: () => saved, then: ok => Promise.resolve({ data: { id: "test-copy" }, error: null }).then(ok) };
+      return saved;
+    };
+    return query;
+  };
+}
 
 /* ---------- Vocabulary ---------- */
 const TYPES = [
@@ -18,14 +32,14 @@ const QUICK = ["pothole","crash","slow","robots","works","debris","flood","fog"]
 const LANES = [["left","Keep left"],["middle","Middle lane"],["right","Keep right"],["any","Any lane"]];
 const SEVS = [["minor","Minor"],["slow","Slow down"],["avoid","Avoid if you can"]];
 const TRIPS = [["smooth","Smooth"],["ok","Bit slow"],["rough","Rough"]];
-const KINDS = { hazard: "Hazard", safety: "Safety", roadworks: "Roadworks", weather: "Weather", lane: "Lane advice", toll: "Toll", fuel: "Fuel & stops", tip: "Tip" };
 const SEV_COLOR = { minor: "#2f7d4f", slow: "#d68a00", avoid: "#b8322a", "": "#5c6662" };
 const label = (list, k) => (list.find(x => x[0] === k) || [k, k])[1];
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
 const norm = s => (s || "").toLowerCase().replace(/\s+/g, " ").trim();
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+// How a guide is drawn lives in guide-render.js, which also makes the saved pages Google reads.
+const { esc, slug, orient, item: itemHtml, guide: guideHtml } = window.HKR_GUIDE;
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
@@ -597,21 +611,6 @@ function findGuide(from, to) {
   return findGuideKeys(f, t);
 }
 
-function swapLegName(name) {
-  const m = name.match(/^(.*) to (.*)$/);
-  if (!m) return name;
-  const out = m[2] + " to " + m[1];
-  return out[0].toUpperCase() + out.slice(1);
-}
-function orient(route, reversed) {
-  if (!reversed) return route;
-  // Guides with their own return wording (route.back, and item.back on single lines) use it here. Same rule in tools/build-guides.js.
-  return { ...route, ...route.back, reversed: true, title: swapLegName(route.title),
-    // The rest are written one way; say so, so exits and lane tips aren't taken literally on the return trip.
-    reverseNote: route.back ? "" : "This guide was written for " + route.title + ". The same roads apply on your trip, but read exits, merges and lane tips the other way round.",
-    legs: route.legs.slice().reverse().map(l => ({ name: swapLegName(l.name), items: l.items.slice().reverse().map(it => ({ ...it, ...it.back })) })) };
-}
-
 /* Distance in km from a point to a polyline of [lat, lng] waypoints (flat-earth approximation, fine at these scales). */
 const ROUTE_PATHS = window.HKR_ROUTE_PATHS || {};
 function kmToPath(pt, path) {
@@ -902,7 +901,7 @@ document.addEventListener("click", e => { if (e.target.closest("#tiles button, #
 
 const guideStats = (() => {
   try { if (/[?&]nostats=1/.test(location.search)) store.set("hkr-nostats", "1"); } catch (_) {}
-  const off = () => store.get("hkr-nostats") === "1" || !CONNECTED;
+  const off = () => store.get("hkr-nostats") === "1" || !CONNECTED || TEST_COPY;
   // cur is the reading record: sent once, then cleared, when the page is hidden. open is the guide on screen: it stays, so votes still work afterwards.
   let cur = null, open = null, observer = null;
   const DEPTHS = ["top", "when to drive", "middle", "end"];
@@ -952,13 +951,12 @@ const guideStats = (() => {
 /* Sharing */
 const SITE_URL = location.origin + "/";
 /* Every guide also has its own address (/guides/durban-to-johannesburg) so search engines can list it.
-   It opens this same one-page site with that guide showing. Keep in step with tools/build-guides.js. */
-function guideSlug(title) { return title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-function guidePath(route, reversed) { return "/guides/" + guideSlug(orient(route, reversed).title); }
+   It opens this same one-page site with that guide showing. */
+function guidePath(route, reversed) { return "/guides/" + slug(orient(route, reversed).title); }
 function guideFromPath(path) {
   const m = (path || "").match(/^\/guides\/([a-z0-9-]+?)(?:\.html)?\/?$/);
   if (!m) return null;
-  for (const r of ROUTES) for (const rev of [false, true]) if (guideSlug(orient(r, rev).title) === m[1]) return { route: r, reversed: rev };
+  for (const r of ROUTES) for (const rev of [false, true]) if (slug(orient(r, rev).title) === m[1]) return { route: r, reversed: rev };
   return null;
 }
 const waLink = text => "https://wa.me/?text=" + encodeURIComponent(text);
@@ -981,15 +979,6 @@ async function copyText(text, btn) {
   catch (_) { window.prompt && window.prompt("Copy this link:", text); }
 }
 
-function itemHtml(it, src) {
-  return `<div class="item k-${esc(it.kind)}">
-    <div class="item-top"><span class="item-title">${esc(it.title)}</span>
-      <span class="pill">${esc(KINDS[it.kind] || "Note")}</span>${it.fee ? `<span class="pill fee">${esc(it.fee)}</span>` : ""}
-      <span class="src ${src === "drivers" ? "src-drivers" : "src-general"}">${src === "drivers" ? "Drivers" : "Road know-how"}</span></div>
-    ${it.detail ? `<p>${esc(it.detail)}</p>` : ""}
-  </div>`;
-}
-
 const GUIDE_SHOW = 10;
 function guideCountText(live) {
   if (state.loadError && !state.reports.some(r => !r.example)) return `Driver reports <b>unavailable</b>`;
@@ -1007,7 +996,7 @@ function guideLiveHtml(live) {
       unpinned ? "no location pinned, so it may be elsewhere on the " + r.road : ""].filter(Boolean).join(" · ")
   }));
   return `<h3>From drivers, last 3 days</h3>
-    ${items.length ? `<div class="items">${items.map(it => itemHtml(it, "drivers")).join("")}</div>
+    ${items.length ? `<div class="items">${items.map(it => itemHtml(it, true)).join("")}</div>
       ${live.length > GUIDE_SHOW ? `<p class="note">Showing the newest ${GUIDE_SHOW} of ${live.length}. Search the road below to see them all.</p>` : ""}`
       : `<p class="note">No driver reports on these roads in the last 3 days. That doesn't mean there are no hazards, only that nobody has reported any. Driven it recently? Add a quick report below so the next driver knows.</p>`}`;
 }
@@ -1057,85 +1046,22 @@ function mapsHtml(g, route) {
     <a class="chip" data-maps="waze" href="${esc(wz)}" target="_blank" rel="noopener">Waze</a>
     <p class="note">Maps apps sometimes suggest shortcuts off the main road. Stick to the route in this guide, especially at night, and check before you follow a detour.${stops.length ? ` Google Maps adds a stop at ${esc(stops.map(x => x.replace(", South Africa", "")).join(" and "))} to keep you on the guide's route.` : ""}</p></div>`;
 }
-/* Quick answers near the top of every guide: the distance and toll questions people type into Google
-   ("how far is Ballito from Durban", "tolls Joburg to Durban"), answered in plain words. Same code in app.js
-   and tools/build-guides.js, so the saved page and the live page say the same thing. */
-function guideTollList(g) {
-  const rand = x => Number(String(x).replace(/[^0-9.]/g, "")) || 0, total = rand(g.tollTotal);
-  const fees = []; for (const l of g.legs) for (const it of l.items) if (it.fee && !/·|^Three /.test(it.title + it.fee)) fees.push(it);
-  const sum = list => Math.round(list.reduce((a, it) => a + rand(it.fee), 0) * 100) / 100;
-  const plazas = fees.filter(it => /Toll Plaza$/.test(it.title));
-  const pick = sum(fees) === total ? fees : sum(plazas) === total ? plazas : [];
-  return pick.map(it => it.title.replace(/ Toll Plaza$/, ""));
-}
-function answersHtml(g, id) {
-  const m = String(g.title).match(/^(.*) to (.*)$/);
-  if (!m || !g.distanceKm) return "";
-  const a = m[1], b = m[2], kms = String(Math.round(g.distanceKm)).replace(/\B(?=(\d{3})+$)/g, ",");
-  const time = String(g.driveTime || "").replace(/^About /, "about ");
-  const qa = [[`How far is it from ${a} to ${b}?`, esc(`About ${kms} km by road${time ? ", usually " + time : ""}.`)]];
-  const pages = window.HKR_TOLL_PAGES || {};
-  const tp = Object.keys(pages).find(k => pages[k].guides.includes(id));
-  const link = tp ? ` <a href="tolls/${esc(tp)}" data-tollpage>${esc(pages[tp].label)}</a>` : "";
-  if (g.tollTotal) {
-    const pl = guideTollList(g);
-    qa.push([`How much are the tolls from ${a} to ${b}?`, esc(`${g.tollTotal} for a car one way (2026 fees)` +
-      (pl.length ? `, at ${pl.length} toll plaza${pl.length > 1 ? "s" : ""}: ${pl.length > 1 ? pl.slice(0, -1).join(", ") + " and " + pl[pl.length - 1] : pl[0]}.` : ".")) + link]);
-  } else if (link) {
-    qa.push([`How much are the tolls from ${a} to ${b}?`, "It depends on the route you take. Each toll plaza is listed in the guide below." + link]);
-  } else if (!g.legs.some(l => l.items.some(it => it.kind === "toll" || it.fee))) {
-    qa.push([`Are there tolls between ${a} and ${b}?`, "No toll plazas on the usual route."]);
-  }
-  return `<div class="answers"><h3>Quick answers</h3><dl>${qa.map(([q, ans]) => `<dt>${esc(q)}</dt><dd>${ans}</dd>`).join("")}</dl></div>`;
-}
-function whenHtml(g) {
-  if (!g.when || !g.when.length) return "";
-  return `<div class="when"><h3>When to drive</h3><ul>${g.when.map(w => `<li>${esc(w)}</li>`).join("")}</ul><p class="note">Typical patterns, not guarantees. Check official sources before you go.</p></div>`;
-}
-
 function renderGuide(g, original) {
   state.guide = { original };
   const live = reportsOnRoute(original);
-  briefBody.innerHTML = `
-    <div class="brief-head">
-      <div style="display:grid;gap:6px;min-width:0">
-        <h2>${esc(g.title)}</h2>
-        <div class="facts">
-          ${g.route ? `<span>Route <b>${esc(g.route)}</b></span>` : ""}
-          ${g.distanceKm ? `<span>About <b>${esc(Math.round(g.distanceKm).toLocaleString("en-ZA"))} km</b></span>` : ""}
-          ${g.driveTime ? `<span>Drive <b>${esc(g.driveTime)}</b></span>` : ""}
-          ${g.tollTotal ? `<span>Tolls <b>${esc(g.tollTotal)}</b> one way</span>` : ""}
-          <span id="g-live-count">${guideCountText(live)}</span>
-        </div>
-      </div>
-      <div class="share-row">
-        ${g.shareHash ? `<a class="btn wa" href="${esc(waLink(guideShareText(g, g.shareHash)))}" target="_blank" rel="noopener">Share on WhatsApp</a>
-        <button class="btn ghost small" type="button" id="g-copy">Copy link</button>` : ""}
-      </div>
-    </div>
-    <div class="chips road-chips">
-      ${g.roads.slice(0, 4).map(r => `<button class="chip" type="button" data-road="${esc(r)}">See ${esc(r)} reports</button>`).join("")}
-    </div>
-    ${g.summary ? `<p style="margin:0;max-width:70ch">${esc(g.summary)}</p>` : ""}
-    ${original.id && !g.hereNote ? answersHtml(g, original.id) : ""}
-    ${original.id ? mapsHtml(g, original) : ""}
-    ${g.reverseNote ? `<p class="note reverse-note">${esc(g.reverseNote)}</p>` : ""}
-    ${g.hereNote ? `<p class="here-note">${esc(g.hereNote)}</p>` : ""}
-    ${original.id ? voteHtml("top") : ""}
-    ${g.hereNote ? "" : whenHtml(g)}
-    <div class="live" id="g-live">${guideLiveHtml(live)}</div>
-    <div class="brief-grid">
-      <div class="before"${g.hereNote ? " hidden" : ""}>
-        <h3>Before you leave</h3>
-        <ul>${g.before.map((b, i) => `<li><label><input type="checkbox" id="pre-${i}"><span>${esc(b)}</span></label></li>`).join("")}</ul>
-      </div>
-      <div class="strip">
-        ${g.legs.map(l => `<div class="leg${l.passed ? " passed" : ""}"><h3>${esc(l.name)}${l.here ? ` <span class="here-pill">You're here</span>` : ""}${l.passed ? ` <span class="behind">behind you</span>` : ""}</h3><div class="items">${l.items.map(it => itemHtml(it, "general")).join("")}</div></div>`).join("")}
-      </div>
-    </div>
-    ${original.id ? voteHtml("end") : ""}
+  const ours = !!original.id;   // a written guide, not an AI briefing
+  briefBody.innerHTML = guideHtml(g, original.id, {
+    count: `<span id="g-live-count">${guideCountText(live)}</span>`,
+    share: `<div class="share-row">${g.shareHash ? `<a class="btn wa" href="${esc(waLink(guideShareText(g, g.shareHash)))}" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <button class="btn ghost small" type="button" id="g-copy">Copy link</button>` : ""}</div>`,
+    roads: `<div class="chips road-chips">${g.roads.slice(0, 4).map(r => `<button class="chip" type="button" data-road="${esc(r)}">See ${esc(r)} reports</button>`).join("")}</div>`,
+    maps: ours ? mapsHtml(g, original) : "",
+    voteTop: ours ? voteHtml("top") : "",
+    live: guideLiveHtml(live),
+    end: `${ours ? voteHtml("end") : ""}
     <p class="note">"Road know-how" is general guidance and isn't live. Check the official sources for closures before you leave.${g.legs.some(l => l.items.some(it => it.fee)) && window.HKR_TOLL_NOTE ? " " + esc(window.HKR_TOLL_NOTE) : ""}</p>
-    ${CFG.WHATSAPP_CHANNEL ? `<div class="wa-cta"><span><b>Driving ${esc(g.title)} soon?</b> Follow Road Watch on WhatsApp for roadworks, closures and fuel prices every Thursday. Free, and no one sees your number.</span><a class="btn wa" href="${esc(CFG.WHATSAPP_CHANNEL)}" target="_blank" rel="noopener">Follow Road Watch</a></div>` : ""}`;
+    ${CFG.WHATSAPP_CHANNEL ? `<div class="wa-cta"><span><b>Driving ${esc(g.title)} soon?</b> Follow Road Watch on WhatsApp for roadworks, closures and fuel prices every Thursday. Free, and no one sees your number.</span><a class="btn wa" href="${esc(CFG.WHATSAPP_CHANNEL)}" target="_blank" rel="noopener">Follow Road Watch</a></div>` : ""}`
+  });
   briefBody.querySelectorAll("[data-road]").forEach(b => b.onclick = () => {
     $("q").value = b.dataset.road; state.q = b.dataset.road; render();
     document.querySelector(".search-band").scrollIntoView({ behavior: "smooth" });

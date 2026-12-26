@@ -1,6 +1,6 @@
 /* Builds one page per route guide (both directions) in guides/, plus sitemap.xml.
    Each page is the normal one-page site with that guide already showing, its own title and
-   description, so search engines can list it. Run after editing routes.js or index.html:
+   description, so search engines can list it. Run after editing routes.js, guide-render.js or index.html:
      node tools/build-guides.js
 */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -8,65 +8,12 @@ const ROOT = path.join(__dirname, "..");
 const SITE = "https://hambakahleroads.co.za";
 
 const sandbox = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, "routes.js"), "utf8"), sandbox);
+vm.createContext(sandbox);
+for (const f of ["routes.js", "guide-render.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sandbox);
 const ROUTES = sandbox.window.HKR_ROUTES;
 const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const slug = t => t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const swap = n => { const m = n.match(/^(.*) to (.*)$/); if (!m) return n; const o = m[2] + " to " + m[1]; return o[0].toUpperCase() + o.slice(1); };
-const KINDS = { hazard: "Hazard", safety: "Safety", roadworks: "Roadworks", weather: "Weather", lane: "Lane advice", toll: "Toll", fuel: "Fuel & stops", tip: "Tip" };
-function orient(r, rev) {
-  if (!rev) return r;
-  // Guides with their own return wording (r.back, and item.back on single lines) use it here. Same rule in app.js.
-  return { ...r, ...r.back, title: swap(r.title), reverseNote: r.back ? "" : "This guide was written for " + r.title + ". The same roads apply on your trip, but read exits, merges and lane tips the other way round.",
-    legs: r.legs.slice().reverse().map(l => ({ name: swap(l.name), items: l.items.slice().reverse().map(it => ({ ...it, ...it.back })) })) };
-}
-const item = it => `<div class="item k-${esc(it.kind)}"><div class="item-top"><span class="item-title">${esc(it.title)}</span><span class="pill">${esc(KINDS[it.kind] || "Note")}</span>${it.fee ? `<span class="pill fee">${esc(it.fee)}</span>` : ""}<span class="src src-general">Road know-how</span></div>${it.detail ? `<p>${esc(it.detail)}</p>` : ""}</div>`;
-
-/* Quick answers near the top of every guide: the distance and toll questions people type into Google
-   ("how far is Ballito from Durban", "tolls Joburg to Durban"), answered in plain words. Same code in app.js
-   and tools/build-guides.js, so the saved page and the live page say the same thing. */
-function guideTollList(g) {
-  const rand = x => Number(String(x).replace(/[^0-9.]/g, "")) || 0, total = rand(g.tollTotal);
-  const fees = []; for (const l of g.legs) for (const it of l.items) if (it.fee && !/·|^Three /.test(it.title + it.fee)) fees.push(it);
-  const sum = list => Math.round(list.reduce((a, it) => a + rand(it.fee), 0) * 100) / 100;
-  const plazas = fees.filter(it => /Toll Plaza$/.test(it.title));
-  const pick = sum(fees) === total ? fees : sum(plazas) === total ? plazas : [];
-  return pick.map(it => it.title.replace(/ Toll Plaza$/, ""));
-}
-function answersHtml(g, id) {
-  const m = String(g.title).match(/^(.*) to (.*)$/);
-  if (!m || !g.distanceKm) return "";
-  const a = m[1], b = m[2], kms = String(Math.round(g.distanceKm)).replace(/\B(?=(\d{3})+$)/g, ",");
-  const time = String(g.driveTime || "").replace(/^About /, "about ");
-  const qa = [[`How far is it from ${a} to ${b}?`, esc(`About ${kms} km by road${time ? ", usually " + time : ""}.`)]];
-  const pages = sandbox.window.HKR_TOLL_PAGES || {};
-  const tp = Object.keys(pages).find(k => pages[k].guides.includes(id));
-  const link = tp ? ` <a href="tolls/${esc(tp)}" data-tollpage>${esc(pages[tp].label)}</a>` : "";
-  if (g.tollTotal) {
-    const pl = guideTollList(g);
-    qa.push([`How much are the tolls from ${a} to ${b}?`, esc(`${g.tollTotal} for a car one way (2026 fees)` +
-      (pl.length ? `, at ${pl.length} toll plaza${pl.length > 1 ? "s" : ""}: ${pl.length > 1 ? pl.slice(0, -1).join(", ") + " and " + pl[pl.length - 1] : pl[0]}.` : ".")) + link]);
-  } else if (link) {
-    qa.push([`How much are the tolls from ${a} to ${b}?`, "It depends on the route you take. Each toll plaza is listed in the guide below." + link]);
-  } else if (!g.legs.some(l => l.items.some(it => it.kind === "toll" || it.fee))) {
-    qa.push([`Are there tolls between ${a} and ${b}?`, "No toll plazas on the usual route."]);
-  }
-  return `<div class="answers"><h3>Quick answers</h3><dl>${qa.map(([q, ans]) => `<dt>${esc(q)}</dt><dd>${ans}</dd>`).join("")}</dl></div>`;
-}
-function guideHtml(g, id) {
-  return `
-    <div class="brief-head"><div style="display:grid;gap:6px;min-width:0"><h2>${esc(g.title)}</h2>
-      <div class="facts">${g.route ? `<span>Route <b>${esc(g.route)}</b></span>` : ""}${g.distanceKm ? `<span>About <b>${Math.round(g.distanceKm).toLocaleString("en-ZA")} km</b></span>` : ""}${g.driveTime ? `<span>Drive <b>${esc(g.driveTime)}</b></span>` : ""}${g.tollTotal ? `<span>Tolls <b>${esc(g.tollTotal)}</b> one way</span>` : ""}</div></div></div>
-    ${g.summary ? `<p style="margin:0;max-width:70ch">${esc(g.summary)}</p>` : ""}
-    ${answersHtml(g, id)}
-    ${g.reverseNote ? `<p class="note reverse-note">${esc(g.reverseNote)}</p>` : ""}
-    ${g.when && g.when.length ? `<div class="when"><h3>When to drive</h3><ul>${g.when.map(w => `<li>${esc(w)}</li>`).join("")}</ul><p class="note">Typical patterns, not guarantees. Check official sources before you go.</p></div>` : ""}
-    <div class="live"><h3>From drivers, last 3 days</h3><p class="note">Loading driver reports…</p></div>
-    <div class="brief-grid"><div class="before"><h3>Before you leave</h3><ul>${g.before.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>
-      <div class="strip">${g.legs.map(l => `<div class="leg"><h3>${esc(l.name)}</h3><div class="items">${l.items.map(item).join("")}</div></div>`).join("")}</div></div>`;
-}
+const { esc, slug, orient, tollList, kmText, guide } = sandbox.window.HKR_GUIDE;   // guide-render.js, the same code visitors get
 /* Search listing test (started 30 Nov 2026): these pages get short, number-first titles and
    descriptions; every other page keeps the old style as a comparison. Compare click rates in
    Search Console after 2 weeks, then roll out or remove. */
@@ -74,24 +21,15 @@ const NUMBERS_FIRST = new Set(["mbombela-nelspruit-to-johannesburg", "cape-town-
 /* 6 Dec 2026: Search Console showed 8 of the 10 test pages dropping (e.g. Durban to Johannesburg 10 -> 22,
    Johannesburg to Durban 13 -> 38), so they were reverted to the old style. These two improved and stay. */
 const shortTime = t => String(t).replace(/minutes/g, "min").replace(/hours?/g, "hrs").replace(/ to /g, "–").replace(/^About /, "about ");
-function tollList(g) {
-  const rand = x => Number(String(x).replace(/[^0-9.]/g, "")) || 0, total = rand(g.tollTotal);
-  const fees = []; for (const l of g.legs) for (const it of l.items) if (it.fee && !/\u00b7|^Three /.test(it.title + it.fee)) fees.push(it);
-  const sum = list => Math.round(list.reduce((a, it) => a + rand(it.fee), 0) * 100) / 100;
-  const plazas = fees.filter(it => /Toll Plaza$/.test(it.title));
-  const pick = sum(fees) === total ? fees : sum(plazas) === total ? plazas : [];
-  return pick.map(it => it.title.replace(/ Toll Plaza$/, ""));
-}
-const km = g => String(Math.round(g.distanceKm)).replace(/\B(?=(\d{3})+$)/g, ",");
 function numbersTitle(g, r) {
-  const head = `${g.title}: ${km(g)} km, ${shortTime(g.driveTime)}`;
+  const head = `${g.title}: ${kmText(g)} km, ${shortTime(g.driveTime)}`;
   if (r.commute) return `${head}, best route`;
   return g.tollTotal ? `${head}, ${g.tollTotal}${r.roads.length === 1 ? " " + r.roads[0] : ""} tolls (2026)` : `${head}, no toll plazas`;
 }
 function numbersDesc(g, r) {
   const plazas = tollList(g);
   const fuel = g.legs.some(l => l.items.some(it => it.kind === "fuel"));
-  let d = `${km(g)} km on the ${r.roads.slice(0, 2).join(" and ")}, ${g.driveTime}.`;
+  let d = `${kmText(g)} km on the ${r.roads.slice(0, 2).join(" and ")}, ${g.driveTime}.`;
   if (g.tollTotal) d += plazas.length ? ` ${plazas.length} toll${plazas.length > 1 ? "s" : ""}, ${g.tollTotal} for a car in 2026: ${plazas.join(", ")}.` : ` Tolls ${g.tollTotal} for a car in 2026.`;
   d += r.commute ? " Best lanes, peak times, hazards and recent driver reports." : ` When to leave${fuel ? ", fuel stops" : ""}, risky stretches and recent driver reports.`;
   return d;
@@ -109,6 +47,13 @@ function pageDesc(g, r) {
   return d.length > 300 ? d.slice(0, 297) + "…" : d;
 }
 
+/* The words on each page before this run, so sitemap.xml only gives a new date to pages whose words changed. */
+const read = f => { try { return fs.readFileSync(path.join(ROOT, f), "utf8"); } catch (_) { return ""; } };
+const words = html => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const fileOf = loc => { const p = loc.slice(SITE.length + 1); return p === "" ? "index.html" : p.endsWith("/") ? p + "index.html" : p.endsWith(".html") ? p : p + ".html"; };
+const before = {};
+for (const [, loc, date] of read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)) before[loc] = { date, words: words(read(fileOf(loc))) };
+
 const outDir = path.join(ROOT, "guides");
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir);
@@ -124,7 +69,7 @@ for (const r of ROUTES) for (const rev of [false, true]) {
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`)
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
     .replace(/<section class="briefing-band" id="briefing" hidden aria-live="polite">\s*<div class="wrap" id="briefing-body"><\/div>/,
-      `<section class="briefing-band" id="briefing" aria-live="polite">\n  <div class="wrap" id="briefing-body">${guideHtml(g, r.id)}</div>`);
+      `<section class="briefing-band" id="briefing" aria-live="polite">\n  <div class="wrap" id="briefing-body">${guide(g, r.id)}</div>`);
   if (!html.includes(`canonical" href="${url}"`) || !html.includes('id="briefing" aria-live')) throw new Error("Template changed; update build-guides.js (" + s + ")");
   fs.writeFileSync(path.join(outDir, s + ".html"), html);
   urls.push(url);
@@ -269,7 +214,9 @@ ${statsScript}
 `);
 
 const today = new Date().toISOString().slice(0, 10);
-const entry = (loc, freq, pri) => `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
+// index.html, about, privacy and terms aren't made here, so their old words are already gone: change their dates by hand.
+const dated = loc => before[loc] && before[loc].words === words(read(fileOf(loc))) ? before[loc].date : today;
+const entry = (loc, freq, pri) => `  <url><loc>${loc}</loc><lastmod>${dated(loc)}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[entry(SITE + "/", "daily", "1.0"), ...urls.map(u => entry(u, "weekly", "0.8")),

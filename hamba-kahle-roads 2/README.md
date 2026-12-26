@@ -11,7 +11,8 @@ Toll fee pages (`tolls/`, linked from the footer) are built from the same fees i
 | File | What it does |
 |---|---|
 | `index.html`, `styles.css`, `app.js` | The website itself |
-| `routes.js` | The 49 route guides. Edit this file to change or add guides |
+| `routes.js` | The 54 route guides. Edit this file to change or add guides |
+| `guide-render.js` | How a guide is drawn. Used by the live site and by the builder, so change a guide's layout here once |
 | `config.js` | Where you paste your database address and public key |
 | `supabase/schema.sql` | Creates the database tables and security rules |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Let people add the site to their phone's home screen like an app |
@@ -85,7 +86,7 @@ Write each guide in one direction only; the site reverses it automatically for t
 
 Where a line can't work both ways, give it return wording. On an item, add `back: { title, detail }` (either or both). On the guide itself, add `back: { route, summary, before }`, and put its "When to drive" tips in `W_BACK` at the bottom of `routes.js`. A guide with its own `back` no longer shows the "read it the other way round" note, so check every line. See `joburg-jbay` and `joburg-beitbridge`.
 
-**After any change to `routes.js` or `index.html`, run `node tools/build-guides.js`** (or `npm run guides`) and commit the result. It writes one page per guide and direction into `guides/` (for example `/guides/durban-to-johannesburg`) and updates `sitemap.xml`. These pages are how Google finds each guide: each is the same one-page site, opened at that guide, with its own title and description. Don't edit the files in `guides/` by hand.
+**After any change to `routes.js`, `guide-render.js` or `index.html`, run `node tools/build-guides.js`** (or `npm run guides`) and commit the result. It writes one page per guide and direction into `guides/` (for example `/guides/durban-to-johannesburg`) and updates `sitemap.xml`. These pages are how Google finds each guide: each is the same one-page site, opened at that guide, with its own title and description. Don't edit the files in `guides/` by hand. In `sitemap.xml` a page only gets a new date when its words changed. The dates of the homepage, about, privacy and terms pages are changed by hand.
 
 **Keep the guides up to date.** They were checked in October 2026 against public sources, but toll plazas, road layouts and closures change. Review them every few months, and when drivers report something that's become permanent, add it to the guide.
 
@@ -98,7 +99,7 @@ Where a line can't work both ways, give it return wording. On an item, add `back
 
 ## Updating the site
 
-Change a file on GitHub (or upload a new version) and Vercel redeploys within a minute. After changing `styles.css`, `app.js` or `routes.js`, also bump `CACHE` in `sw.js` (e.g. `hkr-shell-v3`) so phones that installed the site pick up the change.
+Change a file on GitHub (or upload a new version) and Vercel redeploys within a minute. A test copy of the site (a Vercel preview, or your own computer) shows real reports but never saves votes, reports, feedback or reading stats. After changing `styles.css`, `app.js`, `guide-render.js` or `routes.js`, also bump `CACHE` in `sw.js` (e.g. `hkr-shell-v3`) so phones that installed the site pick up the change.
 
 ## How the pieces fit
 
