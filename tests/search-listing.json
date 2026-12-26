@@ -1,0 +1,470 @@
+{
+ "/about.html": {
+  "title": "About · Hamba Kahle Roads",
+  "description": "Who runs Hamba Kahle Roads, how driver reports and route guides work, how reports are moderated, and how to get help."
+ },
+ "/": {
+  "title": "Hamba Kahle Roads | South African Road Tips & Reports",
+  "description": "Plan South African road trips with local tips, recent driver reports and route information. Check what to look out for before you travel."
+ },
+ "/privacy.html": {
+  "title": "Privacy Notice · Hamba Kahle Roads",
+  "description": ""
+ },
+ "/terms.html": {
+  "title": "Terms of Use · Hamba Kahle Roads",
+  "description": ""
+ },
+ "/guides/ballito-to-durban": {
+  "title": "Ballito to Durban road trip guide: N2/M4 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Ballito to Durban: A short run up the N2, with weekend and holiday traffic as the main headache. About 45 km, 35–50 minutes, R15.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/ballito-to-johannesburg": {
+  "title": "Ballito to Johannesburg road trip guide: N3/N2 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Ballito to Johannesburg: The N3 all the way down to Durban's outskirts, then a short run up the N2 to the North Coast without going through the city centre. About 610 km, 6½–7½ hours, R363.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/ballito-to-umhlanga-and-durban-north": {
+  "title": "Ballito to Umhlanga and Durban North road trip guide: N2/M4 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Ballito to Umhlanga and Durban North: A short hop up the North Coast: the N2 past the airport with one toll plaza, or the toll-free M4 along the coast. About 30 km, 25–40 minutes, R15.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/beitbridge-zimbabwe-border-to-johannesburg": {
+  "title": "Beitbridge (Zimbabwe border) to Johannesburg road trip guide: N1 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Beitbridge (Zimbabwe border) to Johannesburg: The N1 north all the way: six toll plazas, a mountain range with two tunnels, then the busiest land border in the region. About 530 km, 5½–6½ hours, plus border queues, R357.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops …"
+ },
+ "/guides/bellville-to-cape-town-city-centre": {
+  "title": "Bellville to Cape Town City Centre commute guide: N1/M5 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Bellville to Cape Town City Centre: The N1 is the main route in from the northern suburbs, and inbound jams of up to 12 km are common on weekday mornings. About 20 km, 25–60 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/bloemfontein-to-durban": {
+  "title": "Bloemfontein to Durban road trip guide: N1/N5 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Bloemfontein to Durban: Free State farm roads through Bethlehem, then the N3 over Van Reenen's Pass and down to the coast. About 650 km, 7–8 hours, R265.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/bloemfontein-to-johannesburg": {
+  "title": "Bloemfontein to Johannesburg road trip guide: N1 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Bloemfontein to Johannesburg: A straightforward N1 run with three toll plazas and long, straight Free State stretches. About 400 km, About 4 hours, R197.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-airport-to-the-city": {
+  "title": "Cape Town Airport to the City road trip guide: N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Cape Town Airport to the City: A short drive, but this stretch of N2 has a safety reputation. Plan the route before you leave the car park. About 20 km, 20–40 minutes. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-city-centre-to-bellville": {
+  "title": "Cape Town City Centre to Bellville commute guide: N1/M5 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Cape Town City Centre to Bellville: The N1 is the main route in from the northern suburbs, and inbound jams of up to 12 km are common on weekday mornings. About 20 km, 25–60 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-city-centre-to-southern-suburbs": {
+  "title": "Cape Town City Centre to Southern Suburbs commute guide: M3/N2 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Cape Town City Centre to Southern Suburbs: The M3 is the main route from Tokai and Constantia into town, but the traffic lights through Bishopscourt and Newlands slow everything at peak. About 18 km, 20–50 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-city-centre-to-table-view": {
+  "title": "Cape Town City Centre to Table View commute guide: R27/N1 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Cape Town City Centre to Table View: A short distance that takes long at peak: the R27 has robots all through Table View and Milnerton. About 15 km, 25–55 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-to-gqeberha": {
+  "title": "Cape Town to Gqeberha road trip guide: N2 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Cape Town to Gqeberha: The full Garden Route on the N2: mountain pass out of Cape Town, open Overberg farmland, then forests, lagoons and the Tsitsikamma toll road. About 770 km, 8–9 hours, R73.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-to-hermanus": {
+  "title": "Cape Town to Hermanus road trip guide: N2/R43 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Cape Town to Hermanus: A short trip with a choice: the faster N2 over the mountains, or the coastal R44 (Clarence Drive) via Gordon's Bay and Kleinmond. About 120 km, About 1½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-to-johannesburg": {
+  "title": "Cape Town to Johannesburg: 1,400 km, 14–16 hrs, R252.00 N1 tolls (2026)",
+  "description": "1,400 km on the N1, 14–16 hours. 4 tolls, R252.00 for a car in 2026: Huguenot Tunnel, Verkeerdevlei, Vaal, Grasmere. When to leave, fuel stops, risky stretches and recent driver reports."
+ },
+ "/guides/cape-town-to-khayelitsha-and-mitchells-plain": {
+  "title": "Cape Town to Khayelitsha and Mitchells Plain commute guide: N2/M5 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Cape Town to Khayelitsha and Mitchells Plain: The N2 is the main route into town but has a serious safety reputation near the airport; plan your route and stay on the highway. About 30 km, 35–75 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-to-knysna-garden-route": {
+  "title": "Cape Town to Knysna (Garden Route) road trip guide: N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Cape Town to Knysna (Garden Route): No tolls, one big mountain pass, and holiday traffic in the Garden Route towns. About 490 km, 5½–6 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-to-langebaan-west-coast": {
+  "title": "Cape Town to Langebaan (West Coast) road trip guide: R27/R45 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Cape Town to Langebaan (West Coast): A quick, scenic run up the R27 with long straights, strong wind and the West Coast National Park on the way. About 125 km, About 1½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-to-mossel-bay": {
+  "title": "Cape Town to Mossel Bay road trip guide: N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Cape Town to Mossel Bay: No tolls and one mountain pass, then long open stretches through the Overberg to the start of the Garden Route. About 385 km, 4–4½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-to-stellenbosch": {
+  "title": "Cape Town to Stellenbosch road trip guide: N1/N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Cape Town to Stellenbosch: A short commute where timing and choosing the right approach make the difference. About 50 km, 45 minutes to 1 hour. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/cape-town-to-the-durbanville-winelands": {
+  "title": "Cape Town to the Durbanville Winelands road trip guide: N1/R302 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Cape Town to the Durbanville Winelands: A short run out on the N1, through Durbanville town, then quiet country roads to the wine farms, including Loch Lynne on Koeberg Road. About 35 km, 40–50 minutes. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/centurion-to-pretoria-cbd": {
+  "title": "Centurion to Pretoria CBD commute guide: N14/R21 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Centurion to Pretoria CBD: A short commute where both main routes narrow into city streets near Fountains, so that's where queues build. About 15 km, 20–45 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/clarens-to-johannesburg": {
+  "title": "Clarens to Johannesburg road trip guide: N3/R26 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Clarens to Johannesburg: An easy N3 start, then Free State farm roads to Bethlehem and a short mountain run into Clarens. About 320 km, 3½–4 hours, R67.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/coffee-bay-to-durban": {
+  "title": "Coffee Bay to Durban road trip guide: N2 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Coffee Bay to Durban: The N2 through the former Transkei to Mthatha, then a winding rural road down to the Wild Coast. About 530 km, 7–8 hours, R41.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/dullstroom-and-graskop-to-johannesburg": {
+  "title": "Dullstroom and Graskop to Johannesburg road trip guide: N12/N4 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Dullstroom and Graskop to Johannesburg: Highveld freeway to Belfast, then cooler, misty mountain roads through Dullstroom and over Long Tom Pass. About 390 km, 4½–5 hours to Graskop, R84.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/dundee-to-durban": {
+  "title": "Dundee to Durban road trip guide: N3/N11 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Dundee to Durban: Country roads across to Ladysmith, then the N3 toll road down through the Midlands to Durban. About 320 km, 3½–4 hours, R116.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/dundee-to-nqutu": {
+  "title": "Dundee to Nqutu road trip guide: R68 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Dundee to Nqutu: A short rural run on the R68 through battlefields country. About 50 km, 45 minutes to 1 hour. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-cbd-to-pinetown": {
+  "title": "Durban CBD to Pinetown commute guide: N3/M13 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Durban CBD to Pinetown: Two parallel routes: the N3 through the EB Cloete interchange, or the M13 through Westville, which many commuters use to avoid the N3 queues. About 17 km, 25–50 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-cbd-to-umhlanga": {
+  "title": "Durban CBD to Umhlanga commute guide: M4/N2 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Durban CBD to Umhlanga: The M4 coastal road is the most direct; the N2 can be quicker from Umhlanga Ridge and Gateway, but both queue at peak. About 18 km, 20–45 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-cbd-to-umlazi": {
+  "title": "Durban CBD to Umlazi commute guide: M4/N2 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Durban CBD to Umlazi: The M4 is the direct route into the CBD from the south; the N2 bypasses the city as the Outer Ring Road. About 20 km, 25–50 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-ballito": {
+  "title": "Durban to Ballito road trip guide: N2/M4 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Ballito: A short run up the N2, with weekend and holiday traffic as the main headache. About 45 km, 35–50 minutes, R15.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-bloemfontein": {
+  "title": "Durban to Bloemfontein road trip guide: N1/N5 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Bloemfontein: Free State farm roads through Bethlehem, then the N3 over Van Reenen's Pass and down to the coast. About 650 km, 7–8 hours, R265.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-coffee-bay": {
+  "title": "Durban to Coffee Bay road trip guide: N2 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Coffee Bay: The N2 through the former Transkei to Mthatha, then a winding rural road down to the Wild Coast. About 530 km, 7–8 hours, R41.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-dundee": {
+  "title": "Durban to Dundee road trip guide: N3/N11 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Dundee: Country roads across to Ladysmith, then the N3 toll road down through the Midlands to Durban. About 320 km, 3½–4 hours, R116.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-east-london": {
+  "title": "Durban to East London road trip guide: N2 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to East London: A long, mostly single-lane road through the former Transkei. Stray livestock and potholes make daylight driving essential. About 670 km, 8–9 hours, R41.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-johannesburg": {
+  "title": "Durban to Johannesburg road trip guide: N3 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Johannesburg: The N3 toll route: steep climbs out of Durban, Van Reenen's Pass into the Free State, then a long, fast run to Gauteng. About 570 km, 6–7 hours, R347.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-margate-south-coast": {
+  "title": "Durban to Margate (South Coast) road trip guide: N2/R61 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Margate (South Coast): A coastal drive that switches between dual and single carriageway, with heavy holiday traffic. About 125 km, About 1½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-pietermaritzburg": {
+  "title": "Durban to Pietermaritzburg commute guide: N3/M13 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Durban to Pietermaritzburg: A fast but heavy commute on the busiest truck route in the country, with one toll plaza and a bottleneck at the Durban end. About 80 km, 1–1½ hours, R16.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-port-edward": {
+  "title": "Durban to Port Edward road trip guide: N2/R61 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Port Edward: The whole KZN South Coast: quick N2 to Port Shepstone, then the R61 down to the last town before the Eastern Cape. About 170 km, About 2 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-port-st-johns": {
+  "title": "Durban to Port St Johns road trip guide: N2/R61 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Port St Johns: The South Coast N2, then the R61 into the Eastern Cape: a slow, rural road through Bizana, Flagstaff and Lusikisiki down to the Wild Coast. About 355 km, 5–6 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-richards-bay": {
+  "title": "Durban to Richards Bay road trip guide: N2/R34 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Richards Bay: A fast run up the N2 through three toll plazas and sugar-cane country to the harbour city. About 175 km, About 2 hours, R97.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-st-lucia": {
+  "title": "Durban to St Lucia road trip guide: N2/R618 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to St Lucia: The N2 North Coast toll road, then sugar-cane country and a short run to the estuary. About 250 km, 2½–3 hours, R97.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-the-drakensberg": {
+  "title": "Durban to the Drakensberg road trip guide: N3/R600 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to the Drakensberg: N3 toll road up through the Midlands, then rural roads into the mountains. About 230 km, 2½–3 hours, R86.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/durban-to-underberg": {
+  "title": "Durban to Underberg road trip guide: N3/R617 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Durban to Underberg: N3 up through the Midlands, then a winding mountain road into the southern Drakensberg. About 200 km, 2½–3 hours, R16.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/east-london-to-durban": {
+  "title": "East London to Durban road trip guide: N2 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "East London to Durban: A long, mostly single-lane road through the former Transkei. Stray livestock and potholes make daylight driving essential. About 670 km, 8–9 hours, R41.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/east-london-to-gqeberha": {
+  "title": "East London to Gqeberha road trip guide: N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "East London to Gqeberha: Mostly single carriageway through farmland and former Ciskei towns, with a fast finish into East London. About 300 km, 3½–4 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/east-london-to-johannesburg": {
+  "title": "East London to Johannesburg road trip guide: N1/N6 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "East London to Johannesburg: A long day: fast N1 freeway to Bloemfontein, then the toll-free N6 across the Orange River and through the Eastern Cape highlands. About 990 km, 10–11 hours, R197.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/east-rand-to-johannesburg": {
+  "title": "East Rand to Johannesburg commute guide: N12/R24 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "East Rand to Johannesburg: Most East Rand commuters funnel through the George Bizos (Gillooly's) interchange in Bedfordview, one of the busiest interchanges in the country. About 25 km, 35–75 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/gqeberha-to-cape-town": {
+  "title": "Gqeberha to Cape Town road trip guide: N2 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Gqeberha to Cape Town: The full Garden Route on the N2: mountain pass out of Cape Town, open Overberg farmland, then forests, lagoons and the Tsitsikamma toll road. About 770 km, 8–9 hours, R73.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/gqeberha-to-east-london": {
+  "title": "Gqeberha to East London road trip guide: N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Gqeberha to East London: Mostly single carriageway through farmland and former Ciskei towns, with a fast finish into East London. About 300 km, 3½–4 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/gqeberha-to-johannesburg": {
+  "title": "Gqeberha to Johannesburg road trip guide: N1/N9 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Gqeberha to Johannesburg: A long day: N1 through the Free State, then quieter single-lane roads through the Karoo and down to the coast. About 1050 km, 11–12 hours, R197.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/hermanus-to-cape-town": {
+  "title": "Hermanus to Cape Town road trip guide: N2/R43 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Hermanus to Cape Town: A short trip with a choice: the faster N2 over the mountains, or the coastal R44 (Clarence Drive) via Gordon's Bay and Kleinmond. About 120 km, About 1½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/jeffreys-bay-to-johannesburg": {
+  "title": "Jeffreys Bay to Johannesburg road trip guide: N1/N9 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Jeffreys Bay to Johannesburg: A very long day, or better two: the N1 through the Free State, single-lane Karoo roads down to the coast, then the N2 past Gqeberha to J-Bay. About 1120 km, 12–13 hours, R197.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driv…"
+ },
+ "/guides/joburg-cbd-and-sandton-to-soweto": {
+  "title": "Joburg CBD and Sandton to Soweto commute guide: M70/N1 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Joburg CBD and Sandton to Soweto: Two different commutes: the Soweto Highway straight into town for the CBD, or the N1 Western Bypass north for Sandton and the northern suburbs. About 25 km, 30–60 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-ballito": {
+  "title": "Johannesburg to Ballito road trip guide: N3/N2 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Ballito: The N3 all the way down to Durban's outskirts, then a short run up the N2 to the North Coast without going through the city centre. About 610 km, 6½–7½ hours, R363.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-beitbridge-zimbabwe-border": {
+  "title": "Johannesburg to Beitbridge (Zimbabwe border) road trip guide: N1 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Beitbridge (Zimbabwe border): The N1 north all the way: six toll plazas, a mountain range with two tunnels, then the busiest land border in the region. About 530 km, 5½–6½ hours, plus border queues, R357.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops …"
+ },
+ "/guides/johannesburg-to-bloemfontein": {
+  "title": "Johannesburg to Bloemfontein road trip guide: N1 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Bloemfontein: A straightforward N1 run with three toll plazas and long, straight Free State stretches. About 400 km, About 4 hours, R197.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-cape-town": {
+  "title": "Johannesburg to Cape Town road trip guide: N1 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Cape Town: About 1,400 km on the N1 through the Free State and Karoo. Most people split it over two days or start very early with two drivers. About 1400 km, 14–16 hours, R252.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-clarens": {
+  "title": "Johannesburg to Clarens road trip guide: N3/R26 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Clarens: An easy N3 start, then Free State farm roads to Bethlehem and a short mountain run into Clarens. About 320 km, 3½–4 hours, R67.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-dullstroom-and-graskop": {
+  "title": "Johannesburg to Dullstroom and Graskop road trip guide: N12/N4 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Dullstroom and Graskop: Highveld freeway to Belfast, then cooler, misty mountain roads through Dullstroom and over Long Tom Pass. About 390 km, 4½–5 hours to Graskop, R84.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-durban": {
+  "title": "Johannesburg to Durban road trip guide: N3 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Durban: The N3 toll route: steep climbs out of Durban, Van Reenen's Pass into the Free State, then a long, fast run to Gauteng. About 570 km, 6–7 hours, R347.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-east-london": {
+  "title": "Johannesburg to East London road trip guide: N1/N6 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to East London: A long day: fast N1 freeway to Bloemfontein, then the toll-free N6 across the Orange River and through the Eastern Cape highlands. About 990 km, 10–11 hours, R197.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-east-rand": {
+  "title": "Johannesburg to East Rand commute guide: N12/R24 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Johannesburg to East Rand: Most East Rand commuters funnel through the George Bizos (Gillooly's) interchange in Bedfordview, one of the busiest interchanges in the country. About 25 km, 35–75 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-gqeberha": {
+  "title": "Johannesburg to Gqeberha road trip guide: N1/N9 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Gqeberha: A long day: N1 through the Free State, then quieter single-lane roads through the Karoo and down to the coast. About 1050 km, 11–12 hours, R197.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-jeffreys-bay": {
+  "title": "Johannesburg to Jeffreys Bay road trip guide: N1/N9 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Jeffreys Bay: A very long day, or better two: the N1 through the Free State, single-lane Karoo roads down to the coast, then the N2 past Gqeberha to J-Bay. About 1120 km, 12–13 hours, R197.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driv…"
+ },
+ "/guides/johannesburg-to-kimberley": {
+  "title": "Johannesburg to Kimberley road trip guide: N12 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Kimberley: No tolls, and a long, flat run west through maize country on the N12. About 480 km, About 5 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-komatipoort-lebombo-border": {
+  "title": "Johannesburg to Komatipoort (Lebombo border) road trip guide: N12/N4 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Komatipoort (Lebombo border): The N4 Maputo Corridor all the way to Mozambique: three toll plazas, a long descent into the Lowveld, and a border that gets very busy over the holidays. About 450 km, About 5 hours, plus border queues, R305.00 in tolls for a car (2026). Tolls, risky …"
+ },
+ "/guides/johannesburg-to-margate-south-coast": {
+  "title": "Johannesburg to Margate (South Coast) road trip guide: N3/N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Margate (South Coast): The N3 down to Durban, then south along the coast. One of the busiest holiday drives in December. About 690 km, 7½–8½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-mbombela-nelspruit": {
+  "title": "Johannesburg to Mbombela (Nelspruit) road trip guide: N12/N4 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Mbombela (Nelspruit): Highveld freeway to eMalahleni, two toll plazas on the N4, then a choice of two valleys down into the Lowveld. About 330 km, 3½–4 hours, R210.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-mthatha": {
+  "title": "Johannesburg to Mthatha road trip guide: N3/R56 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Mthatha: A long day: the N3 down to Pietermaritzburg, quieter country roads through Ixopo, then the N2 into the Eastern Cape. About 870 km, 10–11 hours, R331.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-pretoria": {
+  "title": "Johannesburg to Pretoria road trip guide: N1/N14 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Pretoria: One of the busiest roads in the country. When you leave matters more than which way you go. About 55 km, 45 minutes to 1½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/johannesburg-to-sun-city": {
+  "title": "Johannesburg to Sun City road trip guide: N4/R512 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Johannesburg to Sun City: A short weekend drive. Traffic around Hartbeespoort and the toll plazas on the N4 are the main things to plan for. About 170 km, 2–2½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/khayelitsha-and-mitchells-plain-to-cape-town": {
+  "title": "Khayelitsha and Mitchells Plain to Cape Town commute guide: N2/M5 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Khayelitsha and Mitchells Plain to Cape Town: The N2 is the main route into town but has a serious safety reputation near the airport; plan your route and stay on the highway. About 30 km, 35–75 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/kimberley-to-johannesburg": {
+  "title": "Kimberley to Johannesburg road trip guide: N12 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Kimberley to Johannesburg: No tolls, and a long, flat run west through maize country on the N12. About 480 km, About 5 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/knysna-garden-route-to-cape-town": {
+  "title": "Knysna (Garden Route) to Cape Town road trip guide: N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Knysna (Garden Route) to Cape Town: No tolls, one big mountain pass, and holiday traffic in the Garden Route towns. About 490 km, 5½–6 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/komatipoort-lebombo-border-to-johannesburg": {
+  "title": "Komatipoort (Lebombo border) to Johannesburg road trip guide: N12/N4 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Komatipoort (Lebombo border) to Johannesburg: The N4 Maputo Corridor all the way to Mozambique: three toll plazas, a long descent into the Lowveld, and a border that gets very busy over the holidays. About 450 km, About 5 hours, plus border queues, R305.00 in tolls for a car (2026). Tolls, risky …"
+ },
+ "/guides/kruger-malelane-to-pretoria": {
+  "title": "Kruger (Malelane) to Pretoria road trip guide: N4/N12 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Kruger (Malelane) to Pretoria: The N4 Maputo Corridor: fast highveld freeway, then a winding descent through the Elands River valley into the Lowveld. About 430 km, 4½–5 hours, R356.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/langebaan-west-coast-to-cape-town": {
+  "title": "Langebaan (West Coast) to Cape Town road trip guide: R27/R45 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Langebaan (West Coast) to Cape Town: A quick, scenic run up the R27 with long straights, strong wind and the West Coast National Park on the way. About 125 km, About 1½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/margate-south-coast-to-durban": {
+  "title": "Margate (South Coast) to Durban road trip guide: N2/R61 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Margate (South Coast) to Durban: A coastal drive that switches between dual and single carriageway, with heavy holiday traffic. About 125 km, About 1½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/margate-south-coast-to-johannesburg": {
+  "title": "Margate (South Coast) to Johannesburg road trip guide: N3/N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Margate (South Coast) to Johannesburg: The N3 down to Durban, then south along the coast. One of the busiest holiday drives in December. About 690 km, 7½–8½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/mbombela-nelspruit-to-johannesburg": {
+  "title": "Mbombela (Nelspruit) to Johannesburg: 330 km, 3½–4 hrs, R210.00 tolls (2026)",
+  "description": "330 km on the N12 and N4, 3½–4 hours. 2 tolls, R210.00 for a car in 2026: Machado, Middelburg. When to leave, fuel stops, risky stretches and recent driver reports."
+ },
+ "/guides/mossel-bay-to-cape-town": {
+  "title": "Mossel Bay to Cape Town road trip guide: N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Mossel Bay to Cape Town: No tolls and one mountain pass, then long open stretches through the Overberg to the start of the Garden Route. About 385 km, 4–4½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/mthatha-to-johannesburg": {
+  "title": "Mthatha to Johannesburg road trip guide: N3/R56 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Mthatha to Johannesburg: A long day: the N3 down to Pietermaritzburg, quieter country roads through Ixopo, then the N2 into the Eastern Cape. About 870 km, 10–11 hours, R331.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/nqutu-to-dundee": {
+  "title": "Nqutu to Dundee road trip guide: R68 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Nqutu to Dundee: A short rural run on the R68 through battlefields country. About 50 km, 45 minutes to 1 hour. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/pietermaritzburg-to-durban": {
+  "title": "Pietermaritzburg to Durban commute guide: N3/M13 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Pietermaritzburg to Durban: A fast but heavy commute on the busiest truck route in the country, with one toll plaza and a bottleneck at the Durban end. About 80 km, 1–1½ hours, R16.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/pinetown-to-durban-cbd": {
+  "title": "Pinetown to Durban CBD commute guide: N3/M13 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Pinetown to Durban CBD: Two parallel routes: the N3 through the EB Cloete interchange, or the M13 through Westville, which many commuters use to avoid the N3 queues. About 17 km, 25–50 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/polokwane-to-pretoria": {
+  "title": "Polokwane to Pretoria road trip guide: N1 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Polokwane to Pretoria: Freeway most of the way to Modimolle, then single carriageway with four toll plazas in total. About 270 km, About 3 hours, R232.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/port-edward-to-durban": {
+  "title": "Port Edward to Durban road trip guide: N2/R61 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Port Edward to Durban: The whole KZN South Coast: quick N2 to Port Shepstone, then the R61 down to the last town before the Eastern Cape. About 170 km, About 2 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/port-st-johns-to-durban": {
+  "title": "Port St Johns to Durban road trip guide: N2/R61 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Port St Johns to Durban: The South Coast N2, then the R61 into the Eastern Cape: a slow, rural road through Bizana, Flagstaff and Lusikisiki down to the Wild Coast. About 355 km, 5–6 hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/pretoria-cbd-to-centurion": {
+  "title": "Pretoria CBD to Centurion commute guide: N14/R21 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Pretoria CBD to Centurion: A short commute where both main routes narrow into city streets near Fountains, so that's where queues build. About 15 km, 20–45 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/pretoria-to-johannesburg": {
+  "title": "Pretoria to Johannesburg road trip guide: N1/N14 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Pretoria to Johannesburg: One of the busiest roads in the country. When you leave matters more than which way you go. About 55 km, 45 minutes to 1½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/pretoria-to-kruger-malelane": {
+  "title": "Pretoria to Kruger (Malelane) road trip guide: N4/N12 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Pretoria to Kruger (Malelane): The N4 Maputo Corridor: fast highveld freeway, then a winding descent through the Elands River valley into the Lowveld. About 430 km, 4½–5 hours, R356.00 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/pretoria-to-polokwane": {
+  "title": "Pretoria to Polokwane road trip guide: N1 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Pretoria to Polokwane: Freeway most of the way to Modimolle, then single carriageway with four toll plazas in total. About 270 km, About 3 hours, R232.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/richards-bay-to-durban": {
+  "title": "Richards Bay to Durban road trip guide: N2/R34 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Richards Bay to Durban: A fast run up the N2 through three toll plazas and sugar-cane country to the harbour city. About 175 km, About 2 hours, R97.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/sandton-to-west-rand": {
+  "title": "Sandton to West Rand commute guide: N1/N14 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Sandton to West Rand: The N1 Western Bypass is the main route, but it's one of Joburg's slowest stretches at peak. Beyers Naude Drive is the usual alternative. About 30 km, 40–75 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/southern-suburbs-to-cape-town-city-centre": {
+  "title": "Southern Suburbs to Cape Town City Centre commute guide: M3/N2 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Southern Suburbs to Cape Town City Centre: The M3 is the main route from Tokai and Constantia into town, but the traffic lights through Bishopscourt and Newlands slow everything at peak. About 18 km, 20–50 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/soweto-to-joburg-cbd-and-sandton": {
+  "title": "Soweto to Joburg CBD and Sandton commute guide: M70/N1 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Soweto to Joburg CBD and Sandton: Two different commutes: the Soweto Highway straight into town for the CBD, or the N1 Western Bypass north for Sandton and the northern suburbs. About 25 km, 30–60 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/st-lucia-to-durban": {
+  "title": "St Lucia to Durban road trip guide: N2/R618 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "St Lucia to Durban: The N2 North Coast toll road, then sugar-cane country and a short run to the estuary. About 250 km, 2½–3 hours, R97.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/stellenbosch-to-cape-town": {
+  "title": "Stellenbosch to Cape Town road trip guide: N1/N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Stellenbosch to Cape Town: A short commute where timing and choosing the right approach make the difference. About 50 km, 45 minutes to 1 hour. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/sun-city-to-johannesburg": {
+  "title": "Sun City to Johannesburg road trip guide: N4/R512 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "Sun City to Johannesburg: A short weekend drive. Traffic around Hartbeespoort and the toll plazas on the N4 are the main things to plan for. About 170 km, 2–2½ hours. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/table-view-to-cape-town-city-centre": {
+  "title": "Table View to Cape Town City Centre commute guide: R27/N1 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Table View to Cape Town City Centre: A short distance that takes long at peak: the R27 has robots all through Table View and Milnerton. About 15 km, 25–55 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/the-city-to-cape-town-airport": {
+  "title": "The City to Cape Town Airport road trip guide: N2 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "The City to Cape Town Airport: A short drive, but this stretch of N2 has a safety reputation. Plan the route before you leave the car park. About 20 km, 20–40 minutes. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/the-drakensberg-to-durban": {
+  "title": "The Drakensberg to Durban road trip guide: N3/R600 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "The Drakensberg to Durban: N3 toll road up through the Midlands, then rural roads into the mountains. About 230 km, 2½–3 hours, R86.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/the-durbanville-winelands-to-cape-town": {
+  "title": "The Durbanville Winelands to Cape Town road trip guide: N1/R302 tolls, hazards and stops | Hamba Kahle Roads",
+  "description": "The Durbanville Winelands to Cape Town: A short run out on the N1, through Durbanville town, then quiet country roads to the wine farms, including Loch Lynne on Koeberg Road. About 35 km, 40–50 minutes. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/umhlanga-and-durban-north-to-ballito": {
+  "title": "Umhlanga and Durban North to Ballito road trip guide: N2/M4 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Umhlanga and Durban North to Ballito: A short hop up the North Coast: the N2 past the airport with one toll plaza, or the toll-free M4 along the coast. About 30 km, 25–40 minutes, R15.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/umhlanga-to-durban-cbd": {
+  "title": "Umhlanga to Durban CBD commute guide: M4/N2 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Umhlanga to Durban CBD: The M4 coastal road is the most direct; the N2 can be quicker from Umhlanga Ridge and Gateway, but both queue at peak. About 18 km, 20–45 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/umlazi-to-durban-cbd": {
+  "title": "Umlazi to Durban CBD commute guide: M4/N2 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "Umlazi to Durban CBD: The M4 is the direct route into the CBD from the south; the N2 bypasses the city as the Outer Ring Road. About 20 km, 25–50 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/underberg-to-durban": {
+  "title": "Underberg to Durban road trip guide: N3/R617 toll fees, hazards and stops | Hamba Kahle Roads",
+  "description": "Underberg to Durban: N3 up through the Midlands, then a winding mountain road into the southern Drakensberg. About 200 km, 2½–3 hours, R16.50 in tolls for a car (2026). Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/guides/west-rand-to-sandton": {
+  "title": "West Rand to Sandton commute guide: N1/N14 traffic, lanes and hazards | Hamba Kahle Roads",
+  "description": "West Rand to Sandton: The N1 Western Bypass is the main route, but it's one of Joburg's slowest stretches at peak. Beyers Naude Drive is the usual alternative. About 30 km, 40–75 minutes at peak. Tolls, risky stretches, best lanes, fuel stops and recent driver reports."
+ },
+ "/tolls/": {
+  "title": "South African toll fees 2026: N3, N1 and N4 toll plazas | Hamba Kahle Roads",
+  "description": "2026 toll fees for a car on South Africa's main long-distance routes: the N3 Joburg to Durban, the N1 to Cape Town and Beitbridge, and the N4 to Mbombela and Kruger."
+ },
+ "/tolls/n1-toll-fees-johannesburg-to-cape-town": {
+  "title": "N1 toll fees 2026: Johannesburg to Bloemfontein and Cape Town (R252.00)",
+  "description": "Every N1 toll plaza from Johannesburg to Cape Town with 2026 fees for a car: Grasmere R27.50, Vaal R91.50, Verkeerdevlei R78.50, Huguenot Tunnel R54.50. Total R252.00 one way."
+ },
+ "/tolls/n1-toll-fees-pretoria-to-polokwane-and-beitbridge": {
+  "title": "N1 North toll fees 2026: Pretoria to Polokwane (R232.50) and Beitbridge (R357.50)",
+  "description": "Every N1 toll plaza from Pretoria to Beitbridge with 2026 fees for a car: Pumulani R16.50, Carousel R75.00, Kranskop R61.50, Nyl R79.50, Capricorn R63.50, Baobab R61.50. Total R357.50 one way."
+ },
+ "/tolls/n3-toll-fees-johannesburg-to-durban": {
+  "title": "N3 toll fees 2026: all 5 toll gates, Johannesburg to Durban (R347.50)",
+  "description": "Every N3 toll plaza from Johannesburg to Durban with 2026 fees for a car: De Hoek R67.00, Wilge R94.00, Tugela R100.00, Mooi R70.00, Mariannhill R16.50. Total R347.50 one way."
+ },
+ "/tolls/n4-toll-fees-pretoria-to-mbombela-and-kruger": {
+  "title": "N4 toll fees 2026: Pretoria to Mbombela, Kruger and Komatipoort (R356.00)",
+  "description": "Every N4 toll plaza from Pretoria to Komatipoort with 2026 fees for a car: Diamond Hill R51.00, Middelburg R84.00, Machado R126.00, Nkomazi R95.00. Total R356.00 one way."
+ }
+}
