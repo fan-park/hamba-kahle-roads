@@ -36,7 +36,7 @@ const FIXED_SINCE = [ // real mistakes on the 26 December copy that have been fi
   { guide: "durban-southcoast", rule: "plaza missing", line: "Oribi" }, { guide: "joburg-southcoast", rule: "plaza missing", line: "Oribi" }];
 const real = [...JSON.parse(fs.readFileSync(path.join(__dirname, "known.json"), "utf8")), ...FIXED_SINCE];
 const spots = new Map(); for (const f of before) if (f.rule !== "return wording") spots.set([f.guide, f.rule, f.line].join("|"), f);
-const wrong = [...spots.values()].filter(f => !real.some(x => x.guide === f.guide && x.rule === f.rule && f.line.includes(x.line)));
+const wrong = [...spots.values()].filter(f => !real.some(x => x.guide === f.guide && x.rule === f.rule && f.line.includes(x.line) && (!x.sure || x.sure === f.sure)));
 console.log(`nothing planted: ${spots.size} lines flagged, ${spots.size - wrong.length} real, ${wrong.length} false alarms`);
 if (args.includes("--alarms")) for (const f of wrong) console.log(`  FALSE? ${f.guide}${f.returned ? " (return)" : ""} [${f.rule}] ${f.says} -> ${f.right}\n         ${f.line}`);
 if (args.includes("--misses")) for (const m of misses) console.log(`  MISSED #${m.id} ${m.where} [${m.kind}] ${m.find.slice(0, 90)}  =>  ${m.wrong.slice(0, 110)}`);

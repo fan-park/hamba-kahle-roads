@@ -6,7 +6,7 @@ const { check, load, returnKey } = require("./check"), { FEES, FEES_UNTIL, FIXED
 const src = fs.readFileSync(path.join(__dirname, "..", "hamba-kahle-roads 2", "routes.js"), "utf8");
 const fresh = (data, only) => check(typeof data === "string" ? load(data) : data, only).found.filter(f => f.rule === "return wording"
   ? !returns.has(returnKey(f))
-  : !known.some(k => k.guide === f.guide && k.rule === f.rule && f.line.includes(k.line)));
+  : !known.some(k => k.guide === f.guide && k.rule === f.rule && f.line.includes(k.line) && (!k.sure || k.sure === f.sure)));
 const show = f => `${f.page}, ${f.where}: "${f.line}" says ${f.says}. ${f.right}`;
 
 test("no new mistakes in the guides", () => assert.deepEqual(fresh(src).map(show), []));
@@ -34,7 +34,10 @@ test("the checker catches wrong toll labels, and wrong fees in the Oribi tips", 
 
 test("the checker catches wrong lines", () => {
   for (const line of [
-    `Pay ${rand(M + 45)} at Mariannhill.`, `The Mariannhill plaza costs R${Math.round(M) + 40}.`, `Mariannhill is R\u00a0${(M + 45).toFixed(2)}.`,
+    `Pay ${rand(M + 45)} at Mariannhill.`, `The Mariannhill plaza costs R${Math.round(M) + 140}.`, `Mariannhill is R\u00a0${(M + 45).toFixed(2)}.`,
+    `At Mariannhill you pay ${rand(M + 45)}.`, `The Mariannhill plaza will cost you ${rand(M + 45)}.`, `Mariannhill now costs ${rand(M + 45)}.`, `The Mariannhill toll is about ${rand(M + 45)}.`,
+    `The Mariannhill toll for a car is ${rand(M + 45)}.`, `Mariannhill costs a car ${rand(M + 45)}.`,
+    "Stop for coffee, then take the R999 to Harrismith.", "The R999 feels quicker but isn't.", "The border gate is closed on Mondays and open between 22:00 and 06:00.",
     "There are no more tolls after De Hoek.", "Take the N3 north towards Harrismith.", // only wrong one way
     "Take the R999 for about 10 km.", "Take the R999 to Harrismith after the tolls.",
     "The border is closed at night. It is open between 22:00 and 06:00.", "The border gate is open between 22:00 and 06:00, not at night.",
@@ -43,10 +46,18 @@ test("the checker catches wrong lines", () => {
   assert.ok(fresh(d, "durban-joburg").some(f => f.rule === "fee"), "a wrong fee in the plaza's own line got past the checker");
 });
 
+test("the checker still sees a wrong total on the trips where Oribi is unsettled", () => {
+  for (const id of ["durban-eastlondon", "durban-coffeebay"]) { const d = load(src); d.HKR_ROUTES.find(r => r.id === id).tollTotal = "R410.00"; assert.ok(fresh(d, id).some(f => f.rule === "total"), id); }
+  const d = load(src), r = d.HKR_ROUTES.find(x => x.id === "durban-eastlondon"); r.tollTotal = rand(FEES.oribiN); r.legs.flatMap(l => l.items).find(i => /^Oribi/.test(i.title)).fee = rand(FEES.oribiN);
+  assert.deepEqual(fresh(d, "durban-eastlondon").filter(f => /fee|total/.test(f.rule)).map(show), []);
+});
+
 test("the checker leaves right lines alone", () => {
   const total = rand(["mariannhill", "mooi", "tugela", "wilge", "dehoek"].reduce((a, k) => a + FEES[k], 0));
   for (const line of [
-    "The border gate is closed between 22:00 and 06:00.", "Carry about R350 in cash.", "Have R350 ready for the tolls.", "Keep R200 for snacks.",
+    "The border gate is closed between 22:00 and 06:00.", "Carry about R350 in cash.", "Have R350 ready for the tolls.", "Keep R200 for snacks.", "Fuel is about R900 one way.", "Expect about R350 in tolls.", "Tolls come to about R350.", "Set aside R350 for tolls.",
+    "The border gate is locked at night, between 22:00 and 06:00.", "No crossing the border at night between 22:00 and 06:00.",
+    "After Mariannhill, you pay R331.00 for the rest.", `Mariannhill, Mooi, Tugela, Wilge, De Hoek: ${total}.`, `Mariannhill plus Mooi costs ${rand(M + FEES.mooi)}.`, `You pay ${rand(M + FEES.mooi)} for Mariannhill plaza and Mooi plaza.`,
     `Pay ${rand(M)} at Mariannhill.`, `Mariannhill, Mooi, Tugela, Wilge and De Hoek come to ${total}.`, `From Mariannhill to De Hoek you pay ${total}.`,
     "After Mariannhill, budget R331.00 for the rest.", `At Mariannhill, a car pays ${rand(M)}, a truck R40.00.`,
   ]) assert.deepEqual(newLines(line).map(show), []);
