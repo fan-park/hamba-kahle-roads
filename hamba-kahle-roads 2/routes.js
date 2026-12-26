@@ -1798,7 +1798,7 @@ window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2
   };
   const TEXT = {
     "Three N1 toll plazas": "R197.50 for all three",
-    "Ramp tolls near Port Shepstone": "Oribi R41.00 · Umtentweni R17.50 · Izotsha R12.50",
+    "Ramp tolls near Port Shepstone": "Umtentweni R17.50 · Izotsha R12.50",
     "South Coast toll road": "Oribi R41.00 · Umtentweni R17.50 · Izotsha R12.50"
   };
   /* What a car pays driving the whole guide one way. Left out where it depends on the exit you use. */

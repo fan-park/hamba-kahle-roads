@@ -329,7 +329,7 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .leg.passed .items { display: none; }
 .behind { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 6px; }
 
-.pill.fee { white-space: normal; background: var(--marking); color: var(--marking-ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+.pill.fee { background: var(--marking); color: var(--marking-ink); font-variant-numeric: tabular-nums; font-weight: 600; }
 
 /* Was this guide useful? */
 .vote { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; max-width: 70ch; }
