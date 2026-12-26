@@ -13,7 +13,9 @@ South African road guides with driver reports, at hambakahleroads.co.za. Plain H
 
 ## Before you say a change is ready
 
-From the top folder of the repo, not the site folder, run `node --test`. It takes about a second, needs no installs and can't reach the live database. Then follow the `verify` skill.
+From the top folder of the repo, not the site folder, run `node --test`. It takes about a second, needs no installs and can't reach the live database. Then follow the `verify` skill. Before you show Van, it has you run the `second-review` skill: a second Claude reviews the change, three rounds at most. Its pass never counts as Van's yes.
+
+`docs/SECURITY.md` says what to protect, what's safe to change and what always needs Van's yes. Read it before touching sign-in, reports, locations or the database.
 
 Never skip or loosen a test to get it to pass. If a test shows a wrong toll, time or link, tell Van.
 
