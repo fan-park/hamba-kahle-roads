@@ -1,6 +1,6 @@
 /* Builds one page per route guide (both directions) in guides/, plus sitemap.xml.
    Each page is the normal one-page site with that guide already showing, its own title and
-   description, so search engines can list it. Run after editing routes.js, guide-render.js or index.html:
+   description, so search engines can list it. Run after editing routes.js, guide-render.js, index.html or tools/old-look.html:
      node tools/build-guides.js
 */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -11,9 +11,27 @@ const sandbox = { window: {} };
 vm.createContext(sandbox);
 for (const f of ["routes.js", "guide-render.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sandbox);
 const ROUTES = sandbox.window.HKR_ROUTES;
-const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const { esc, slug, orient, tollList, kmText, guide, roadGuide, ROAD, isRoad } = sandbox.window.HKR_GUIDE;   // guide-render.js, the same code visitors get
 
-const { esc, slug, orient, tollList, kmText, guide } = sandbox.window.HKR_GUIDE;   // guide-render.js, the same code visitors get
+/* Two looks while the new one (Road) goes live in steps. guide-render.js says which pages have it. */
+const cut = (html, re) => { if (!re.test(html)) throw new Error("Template changed; update build-guides.js (" + re + ")"); return html.replace(re, ""); };
+/* The homepage's list of every guide, both directions, goes into index.html itself, so search engines see it without scripts. */
+const listRe = /<div id="guide-list">[\s\S]*?<\/div>/;
+const guideList = ROUTES.flatMap(r => [false, true].map(rev => ({ id: r.id, rev, t: orient(r, rev).title }))).sort((x, y) => x.t.localeCompare(y.t))
+  .map(({ id, rev, t }) => `<li><a href="guides/${esc(slug(t))}" data-g="${esc(id)}" data-rev="${rev ? 1 : ""}">${esc(t)}</a></li>`).join("\n");
+const oldHome = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+if (!listRe.test(oldHome)) throw new Error("Template changed; update build-guides.js (guide list)");
+const home = oldHome.replace(listRe, () => `<div id="guide-list"><ul>\n${guideList}\n</ul></div>`);
+// Guides don't need the homepage's own parts: planner, trips, route lists, search, map and feed.
+const roadTemplate = [/\s*<div class="home-only" id="account"><\/div>/, /<section class="hero home-only">[\s\S]*?<\/section>\s*/, /<main class="home-only">[\s\S]*?<\/main>\s*/,
+  /<!-- Shown once[\s\S]*?<section class="reports home-only"[\s\S]*?<\/section>\s*/, /<span class="home-only" id="no-reports"[\s\S]*?<\/span>/, /\s*<div class="follow home-only">[\s\S]*?<\/div>/,
+  /<link rel="stylesheet" href="[^"]*leaflet.css">\s*/, /<script src="[^"]*leaflet.js"><\/script>\s*/].reduce(cut, home)
+  .replace('<body data-view="home">', '<body data-view="guide">')
+  .replace(/<section id="briefing" hidden>\s*<div id="briefing-body"><\/div>\s*<\/section>/, '<main id="briefing">\n  <div id="briefing-body"><!-- guide --></div>\n</main>');
+if (!roadTemplate.includes("<!-- guide -->") || /home-only/.test(roadTemplate)) throw new Error("Template changed; update build-guides.js (Road)");
+const oldTemplate = fs.readFileSync(path.join(__dirname, "old-look.html"), "utf8")
+  .replace(/<section class="briefing-band" id="briefing" hidden aria-live="polite">\s*<div class="wrap" id="briefing-body"><\/div>/,
+    '<section class="briefing-band" id="briefing" aria-live="polite">\n  <div class="wrap" id="briefing-body"><!-- guide --></div>');
 /* Search listing test (started 30 Nov 2026): these pages get short, number-first titles and
    descriptions; every other page keeps the old style as a comparison. Compare click rates in
    Search Console after 2 weeks, then roll out or remove. */
@@ -47,12 +65,14 @@ function pageDesc(g, r) {
   return d.length > 300 ? d.slice(0, 297) + "…" : d;
 }
 
-/* The words on each page before this run, so sitemap.xml only gives a new date to pages whose words changed. */
+/* The words on each page before this run, so sitemap.xml only gives a new date to pages whose words changed.
+   The "Other guides" links don't count: they can change when another guide does. */
 const read = f => { try { return fs.readFileSync(path.join(ROOT, f), "utf8"); } catch (_) { return ""; } };
-const words = html => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const words = html => html.replace(/<div class="more-guides">[\s\S]*?<\/div>/, " ").replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const fileOf = loc => { const p = loc.slice(SITE.length + 1); return p === "" ? "index.html" : p.endsWith("/") ? p + "index.html" : p.endsWith(".html") ? p : p + ".html"; };
 const before = {};
 for (const [, loc, date] of read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)) before[loc] = { date, words: words(read(fileOf(loc))) };
+fs.writeFileSync(path.join(ROOT, "index.html"), home);
 
 const outDir = path.join(ROOT, "guides");
 fs.rmSync(outDir, { recursive: true, force: true });
@@ -61,16 +81,16 @@ const urls = [];
 for (const r of ROUTES) for (const rev of [false, true]) {
   const g = orient(r, rev), s = slug(g.title), url = `${SITE}/guides/${s}`;
   const title = pageTitle(g, r), desc = pageDesc(g, r);
-  let html = template
+  const road = isRoad(s);
+  const html = (road ? roadTemplate : oldTemplate)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(g.title)} | Hamba Kahle Roads">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`)
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`)
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
-    .replace(/<section class="briefing-band" id="briefing" hidden aria-live="polite">\s*<div class="wrap" id="briefing-body"><\/div>/,
-      `<section class="briefing-band" id="briefing" aria-live="polite">\n  <div class="wrap" id="briefing-body">${guide(g, r.id)}</div>`);
-  if (!html.includes(`canonical" href="${url}"`) || !html.includes('id="briefing" aria-live')) throw new Error("Template changed; update build-guides.js (" + s + ")");
+    .replace("<!-- guide -->", () => road ? roadGuide(g, r.id) : guide(g, r.id));
+  if (!html.includes(`canonical" href="${url}"`) || !html.includes(`>${esc(g.title)}</h2>`) || html.includes("<!-- guide -->")) throw new Error("Template changed; update build-guides.js (" + s + ")");
   fs.writeFileSync(path.join(outDir, s + ".html"), html);
   urls.push(url);
 }
@@ -119,12 +139,17 @@ for (const t of TOLL_PAGES) { if (!TOLL_LINKS[t.slug]) throw new Error("No HKR_T
 const tollDir = path.join(ROOT, "tolls");
 fs.rmSync(tollDir, { recursive: true, force: true });
 fs.mkdirSync(tollDir);
-const headMatch = template.match(/<link rel="preconnect"[\s\S]*?<link rel="stylesheet" href="styles.css">/);
+const template = ROAD.tolls ? home : oldTemplate;
+const headMatch = template.match(/<link rel="preconnect"[\s\S]*?<link rel="stylesheet" href="(?:styles|road).css">/);
+if (ROAD.tolls && headMatch) headMatch[0] = headMatch[0].replace(/<link rel="stylesheet" href="[^"]*leaflet.css">\s*/, "");
+const tollHeader = ROAD.tolls ? `<header class="bar"><div class="wrap"><a class="logo" href="./"><img src="icons/logo-mark.svg" alt="" width="36" height="36"><span>Hamba Kahle <b>Roads</b></span></a></div></header>`
+  : `<header class="mast"><div class="wrap"><div class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></div></div></header>`;
+const htmlTag = ROAD.tolls ? '<html lang="en-ZA" class="road">' : '<html lang="en-ZA">';
 const statsScript = (template.match(/<script>\/\* Visitor stats[\s\S]*?<\/script>/) || [""])[0];
 const footMatch = template.match(/<footer class="foot">[\s\S]*?<\/footer>/);
 if (!headMatch || !footMatch || !statsScript) throw new Error("Template changed; update toll page builder");
 const foot = footMatch[0].replace(/\s*<button class="linkbtn" id="feedback-open"[^>]*>[^<]*<\/button>/, "").replace(/\s*<button class="linkbtn" id="install"[^>]*>[^<]*<\/button>/, "");
-const guideLink = id => { const r = ROUTES.find(x => x.id === id); if (!r) throw new Error("No guide " + id); return [false, true].map(rev => { const g = orient(r, rev); return `<a href="guides/${slug(g.title)}">${esc(g.title)}</a>`; }).join(" · "); };
+const guideLink = id => { const r = ROUTES.find(x => x.id === id); if (!r) throw new Error("No guide " + id); return [false, true].map(rev => { const g = orient(r, rev); return `<a href="guides/${slug(g.title)}">${esc(g.title)}</a>`; }).join(ROAD.tolls ? "</li><li>" : " · "); };
 function tollPage(t) {
   let run = 0;
   const rows = t.plazas.map(([name, where]) => { const f = FEE[name]; if (!f) throw new Error("No fee for " + name); run += randNum(f);
@@ -135,7 +160,7 @@ function tollPage(t) {
   const url = `${SITE}/tolls/${t.slug}`, total = randStr(run);
   const desc = `Every ${t.road} toll plaza from ${t.from} to ${t.to} with 2026 fees for a car: ${t.plazas.map(([p]) => p.replace(/ Toll Plaza$/, "") + " " + FEE[p]).join(", ")}. Total ${total} one way.`;
   return `<!doctype html>
-<html lang="en-ZA">
+${htmlTag}
 <head>
 <base href="/">
 <meta charset="utf-8">
@@ -155,11 +180,11 @@ function tollPage(t) {
 ${headMatch[0]}
 </head>
 <body>
-<header class="mast"><div class="wrap"><div class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></div></div></header>
+${tollHeader}
 <main class="toll-page"><div class="wrap">
-  <p class="eyebrow"><a href="tolls/">Toll fees 2026</a></p>
+  <p class="${ROAD.tolls ? "crumb" : "eyebrow"}"><a href="tolls/">Toll fees 2026</a></p>
   <h1>${esc(t.h1)}</h1>
-  <p class="toll-total"><b>${t.plazas.length} toll plazas · ${total}</b> one way for a normal car (Class 1)</p>
+  <p class="toll-total">${ROAD.tolls ? `<b>${t.plazas.length} toll plazas</b> <b>${total}</b> <span>one way for a normal car (Class 1)</span>` : `<b>${t.plazas.length} toll plazas · ${total}</b> one way for a normal car (Class 1)`}</p>
   <p>${esc(fill2(t.intro))}</p>
   <div class="toll-table-wrap"><table class="toll-table">
     <thead><tr><th>Plaza</th><th>Where</th><th class="num">Car fee</th><th class="num">Running total</th></tr></thead>
@@ -173,8 +198,8 @@ ${rows}
   ${t.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(fill2(a))}</p>`).join("\n  ")}
   <h2>Route guides on the ${esc(t.road)}</h2>
   <p>Toll plazas, risky stretches, fuel stops, the best time to leave and recent driver reports:</p>
-  <ul class="toll-guides">${t.guides.map(id => `<li>${guideLink(id)}</li>`).join("")}</ul>
-  <p><a class="btn" href="./">Plan your trip on Hamba Kahle Roads</a></p>
+  <ul class="${ROAD.tolls ? "links" : "toll-guides"}">${t.guides.map(id => `<li>${guideLink(id)}</li>`).join("")}</ul>
+  <p><a class="btn${ROAD.tolls ? " main" : ""}" href="./">Plan your trip on Hamba Kahle Roads</a></p>
 </div></main>
 ${foot}
 ${statsScript}
@@ -186,7 +211,7 @@ const window_TOLL_NOTE = sandbox.window.HKR_TOLL_NOTE || "";
 const tollUrls = [];
 for (const t of TOLL_PAGES) { fs.writeFileSync(path.join(tollDir, t.slug + ".html"), tollPage(t)); tollUrls.push(`${SITE}/tolls/${t.slug}`); }
 fs.writeFileSync(path.join(tollDir, "index.html"), `<!doctype html>
-<html lang="en-ZA">
+${htmlTag}
 <head>
 <base href="/">
 <meta charset="utf-8">
@@ -199,13 +224,15 @@ fs.writeFileSync(path.join(tollDir, "index.html"), `<!doctype html>
 ${headMatch[0]}
 </head>
 <body>
-<header class="mast"><div class="wrap"><div class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></div></div></header>
+${tollHeader}
 <main class="toll-page"><div class="wrap">
   <h1>Toll fees 2026</h1>
   <p>What a normal car (Class 1) pays at every mainline toll plaza on South Africa's busiest long-distance routes.</p>
-  <ul class="toll-guides">${TOLL_PAGES.map(t => { let n = 0; t.plazas.forEach(([p]) => n += randNum(FEE[p])); return `<li><a href="tolls/${t.slug}">${esc(t.h1.replace(/ toll fees 2026/, ""))}</a>: ${t.plazas.length} plazas, ${randStr(n)}</li>`; }).join("")}</ul>
+  <ul class="${ROAD.tolls ? "rows" : "toll-guides"}">${TOLL_PAGES.map(t => { let n = 0; t.plazas.forEach(([p]) => n += randNum(FEE[p]));
+    if (ROAD.tolls) return `<li><a href="tolls/${t.slug}"><b>${esc(t.h1.replace(/ toll fees 2026/, ""))}</b> <span>${t.plazas.length} plazas</span> <i class="fee">${randStr(n)}</i><i class="chev"></i></a></li>`;
+    return `<li><a href="tolls/${t.slug}">${esc(t.h1.replace(/ toll fees 2026/, ""))}</a>: ${t.plazas.length} plazas, ${randStr(n)}</li>`; }).join("")}</ul>
   <p class="note">${esc(window_TOLL_NOTE)}</p>
-  <p><a class="btn" href="./">Plan your trip on Hamba Kahle Roads</a></p>
+  <p><a class="btn${ROAD.tolls ? " main" : ""}" href="./">Plan your trip on Hamba Kahle Roads</a></p>
 </div></main>
 ${foot}
 ${statsScript}
@@ -214,7 +241,7 @@ ${statsScript}
 `);
 
 const today = new Date().toISOString().slice(0, 10);
-// index.html, about, privacy and terms aren't made here, so their old words are already gone: change their dates by hand.
+// about, privacy and terms aren't made here, and only the guide list in index.html is. After any other edit to those four, change their dates by hand.
 const dated = loc => before[loc] && before[loc].words === words(read(fileOf(loc))) ? before[loc].date : today;
 const entry = (loc, freq, pri) => `  <url><loc>${loc}</loc><lastmod>${dated(loc)}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
