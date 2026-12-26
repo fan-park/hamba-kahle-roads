@@ -24,7 +24,7 @@ False alarms: none on the live guides or the drafts now. The first time it read 
 
 The same Claude wrote the checker and the planted mistakes, so real mistakes may be harder to catch than these. The first score printed for the 59 kept back was 54: the scoring script had missed two that were caught. `rounds.txt` lists every change and its score.
 
-A review on 26 December then found five ways past it, such as a wrong ramp fee in a toll label and a fee typed in a sentence. They're fixed and each has a test. None of the 166 planted mistakes covered them, so treat the score as a guide.
+A review on 26 December then found three kinds of mistake that got past it (a wrong ramp fee in a toll label, a fee typed in a sentence, a line that's only wrong on the return trip) and two right lines it blocked. They're fixed and each has a test. None of the 166 planted mistakes covered them, so treat the score as a guide.
 
 ## What it can't judge
 
