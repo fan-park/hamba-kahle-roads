@@ -41,6 +41,8 @@ On each one, look for:
 
 ## 4. Show Van and wait for his yes
 
+First run the `second-review` skill, unless it has already finished for this change (its own fixes don't count as new changes), so a second Claude has looked for problems. Add what it found. Security details go to Van privately, never in the pull request.
+
 Give him the old and new lines, or the pull request for a bigger change. Say what you tested and what you didn't, such as a real phone. Don't merge until he says yes to this change.
 
 ## 5. After the merge
