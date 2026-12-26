@@ -146,7 +146,7 @@ function guide(g, line, say, turned, r) {
     const amounts = [...String(it.fee || "").matchAll(/(?:([A-Z][A-Za-z]+)[ \u00a0])?R(\d+(?:\.\d\d)?)/g)].map(m => [m[1], +m[2]]);
     if (!amounts.length) { if (/Toll Plaza$|Tunnel$/.test(it.title)) say("fee", it.title, it.title, "No fee is shown", "Every plaza should show its fee", "fees"); continue; }
     if (/^King Shaka ramp/.test(it.title)) { if (amounts[0][1] !== FEES.kingshakaramp) say("fee", it.title, it.fee, it.fee, rand(FEES.kingshakaramp), "fees"); continue; }
-    if (/·/.test(it.fee)) { for (const [n, a] of amounts) { const k = { Oribi: "oribi", Umtentweni: "umtentweni", Izotsha: "izotsha" }[n]; if (!k) say("fee", it.title, it.fee, `${n || "An amount with no name"} ${rand(a)}`, "Not a plaza the checker knows", "fees", "check"); else if (FEES[k] !== a) say("fee", it.title, it.fee, `${n} ${rand(a)}`, rand(FEES[k]), "fees"); } continue; }
+    if (/·/.test(it.fee)) { for (const [n, a] of amounts) { const k = { Oribi: "oribi", Umtentweni: "umtentweni", Izotsha: "izotsha" }[n]; if (!k) say("fee", it.title, it.fee, `${n || "An amount with no name"} ${rand(a)}`, "Not a plaza the checker knows", "fees", "check"); else if (!feesHere(k, should).includes(a)) say("fee", it.title, it.fee, `${n} ${rand(a)}`, rand(FEES[k]), "fees"); } continue; }
     const ks = keysOf(it), sum = ks.reduce((a, k) => a + FEES[k], 0);
     if (ks.length && Math.abs(sum - amounts[0][1]) > .001) say("fee", it.title, `${it.title}: ${it.fee}`, `${it.fee} at ${listOf(ks)}`, rand(sum), ks[0] === "bergvilleramp" ? "n3" : "fees");
   }
@@ -213,7 +213,7 @@ function text_(g, line, should, say, turned, r, where, text, it) {
   if (/e-tolls ended in/i.test(text) && !text.includes(FIXED.etolls)) bad("date", text, text.match(/ended in ([A-Za-z]+ \d+)/)?.[1], FIXED.etolls, "E-tolls were switched off on 12 April 2024");
   const b4 = text.match(/before (\d\d?):(\d\d) or after (\d\d?):(\d\d)/);
   if (b4 && +b4[1] * 60 + +b4[2] >= +b4[3] * 60 + +b4[4]) bad("time of day", text, b4[0], "The first time should be the earlier one", "Sense check");
-  const win = text.match(/(?:border|gate|open)[^.]*between (\d\d):(\d\d) and (\d\d):(\d\d)/); if (win && +win[1] >= +win[3] && !/\b(closed|closes|shut|no entry|night)\b/i.test(text)) bad("time of day", text, win[0], "The first time should be the earlier one", "Sense check");
+  const win = text.match(/(?:border|gate|open)[^.]*between (\d\d):(\d\d) and (\d\d):(\d\d)/); if (win && +win[1] >= +win[3] && !/\b(closed|closes|shut|no entry)\b/i.test(win[0])) bad("time of day", text, win[0], "The first time should be the earlier one", "Sense check");
   for (const m of text.matchAll(/from the weekend schools close \((\d+) to (\d+) (\w+)\)/g)) {
     const [d, mon, year] = FIXED.schools.close; if (new Date() >= new Date(`${year + 1}-02-01`)) continue; if (m[3] !== mon || Math.abs(+m[1] - d) > 5) bad("date", text, m[0], `Schools close ${d} ${mon} ${FIXED.schools.close[2]}`, "school");
   }
@@ -226,10 +226,15 @@ function text_(g, line, should, say, turned, r, where, text, it) {
 
   for (const [n, num] of Object.entries(F.NAMED)) { const m = text.match(new RegExp(escRe(n) + " \\(([NRM]\\d+)\\)")) || text.match(new RegExp("([NRM]\\d+) \\(" + escRe(n) + "\\)")); if (m && m[1] !== num) bad("road", text, `${n} is the ${m[1]}`, `${n} is the ${num}`, "map"); }
 
-  /* A fee typed in a sentence, right after the plaza it's for */
-  if (!isTitle) for (const s of sentences(text)) for (const m of s.matchAll(/\bR(\d+\.\d\d)\b/g)) {
-    const near = places(s.slice(0, m.index), line, true).filter(p => isPlaza(p.key)).pop();
-    if (near && !/\b(all|total|together|altogether|both)\b/i.test(s.slice(near.at, m.index)) && FEES[near.key] !== +m[1]) bad("fee", s, `${nameOf(near.key)} ${m[0]}`, rand(FEES[near.key]), "fees");
+  /* A fee typed in a sentence, right beside the one plaza it's for */
+  if (!isTitle) for (const s of sentences(text)) for (const m of s.matchAll(/\bR[ \u00a0]?(\d+(?:\.\d\d)?)\b(?!\.\d)/g)) {
+    if (!m[1].includes(".") && KNOWN_ROADS.has("R" + m[1])) continue;
+    const ps = places(s, line, true).filter(p => isPlaza(p.key)), end = m.index + m[0].length;
+    const before = ps.find(p => p.end <= m.index && BESIDE_FEE.test(s.slice(p.end, m.index)) && !/\b(?:and|to)(?: the)? $/.test(s.slice(0, p.at)));
+    const after = ps.find(p => p.at >= end && /^(?: for a car)? (?:at|for)(?: the)? $/.test(s.slice(end, p.at)) && !/^(?:,| and| to)\b|^, /.test(s.slice(p.end)));
+    const own = !ps.length && it && it.kind === "toll" && !/^(?:Three|South Coast|Ramp tolls)/.test(it.title) && /\b(?:costs?|pay|for a car)\b/i.test(s) && !/\b(?:all|total|together|altogether|both|truck|bus|trailer)\b/i.test(s) ? anchor : null;
+    const k = (before || after || {}).key || own; if (!k) continue;
+    if (!feesHere(k, should).includes(+m[1])) bad("fee", s, `${nameOf(k)} ${m[0]}`, rand(feesHere(k, should)[0]), "fees");
   }
 
   /* Tolls in words */
@@ -433,11 +438,17 @@ function signs(s, g, line, bad, turned, anchor, it) {
 const KNOWN_ROADS = new Set(("N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 N11 N12 N14 N17 N18 R21 R22 R24 R26 R27 R33 R34 R36 R37 R40 R43 R44 R45 R55 R56 R59 R61 R68 R74 R101 R102 R103 R104 R300 R302 R304 R310 R315 R394 R511 R512 R532 R539 R540 R554 R556 R565 R600 R602 R616 R617 R618 R620 R711 R712 " +
   "R360 R538 " +
   "M1 M2 M3 M4 M5 M7 M10 M12 M13 M14 M17 M18 M35 M41 M47 M48 M58 M70").split(" "));
+/* "Carry about R350", "R350 in cash": an amount, not a road. Never after "the", or in brackets. */
+const isMoney = (s, m, r) => !KNOWN_ROADS.has(m[1]) && !r.roads.includes(m[1]) &&
+  (/\b(?:carry|have|budget|keep|need|spend|bring|save|another|extra)(?: (?:about|around|at least|up to|roughly))? $/i.test(s.slice(0, m.index)) || !/(?:\bthe |\()$/i.test(s.slice(0, m.index)) && /^ (?:in cash|cash|ready|notes?)\b/.test(s.slice(m.index + m[1].length)));
+const BESIDE_FEE = /^(?: (?:toll|mainline|ramp|gate|plaza|fee))*(?: near [A-Z][A-Za-z]+(?: [A-Z][a-z]+)*| if you go past Port Shepstone)?(?: is| costs| charges|:|, (?:you|a car) pays?)? ?\(?$/;
+/* What a plaza may cost on this trip. Two amounts where sources disagree (Oribi, for trips that turn inland). */
+const feesHere = (k, should) => { const x = (should || []).find(y => y.key === k); return x ? [x.fee, x.was || x.fee] : [FEES[k]]; };
 /* Road numbers: do they exist, and do they go where the line says? */
 function roads(s, bad, line, r) {
   const ps = places(s, line);
   for (const m of s.matchAll(/\b([NRM]\d{1,3})\b(?!\.\d)/g)) {
-    if (/^R\d+$/.test(m[1]) && (/\bpay|fee|costs?\b/.test(s) || !KNOWN_ROADS.has(m[1]) && !r.roads.includes(m[1]) && /\b(cash|rand|tolls?|for a car|budget|carry|about|spend|change)\b/i.test(s))) continue;
+    if (/^R\d+$/.test(m[1]) && (/\bpay|fee|costs?\b/.test(s) || isMoney(s, m, r))) continue;
     if (!KNOWN_ROADS.has(m[1])) { if (r.roads.includes(m[1])) continue; bad("road", s, m[1], `Not a road the checker knows. ${r.roads.length ? "This guide's roads: " + r.roads.join(", ") : ""}`, "map", r.roads.includes(m[1]) ? "check" : "wrong"); continue; }
     if (/^M/.test(m[1])) continue;
     // "the N9 to Middelburg", "N10 via Cradock", "Long Tom Pass (R37)"
@@ -479,12 +490,16 @@ function doubles(ROUTES, found) {
     found.push({ guide: a.r.id, page: a.r.title, returned: false, rule: "two answers", where: a.where + " / " + b.where, line: a.t, other: b.t, says: `"${a.time}" in one place and "${b.time}" in another (${a.day})`, right: "One of the two is wrong", source: "The guide itself", sure: "wrong" });
 }
 
-module.exports = { check, load, spine, facing, plazasOn };
+/* How a line on a return page is remembered in known-returns.json. Without its amounts, so new toll fees in March don't look like new mistakes. */
+const returnKey = f => `${f.guide} | ${f.line.replace(/R\d+\.\d\d/g, "R..")}`;
+
+module.exports = { returnKey, check, load, spine, facing, plazasOn };
 
 if (require.main === module) {
   const args = process.argv.slice(2), json = args.includes("--json"), file = args.find(a => !a.startsWith("--")) || path.join(__dirname, "..", "hamba-kahle-roads 2", "routes.js");
   const { found, skipped } = check(load(fs.readFileSync(file, "utf8")));
   if (new Date() >= new Date(F.FEES_UNTIL)) console.error(`The toll fees in facts.js ran out on ${F.FEES_UNTIL}. Put in SANRAL's new list before you trust the toll results.`);
+  if (new Date() >= new Date(`${FIXED.schools.close[2] + 1}-02-01`)) console.error("The December school dates in facts.js are last year's, so they aren't checked. Put in the new ones.");
   if (json) { console.log(JSON.stringify({ found, skipped }, null, 1)); process.exit(0); }
   const known = found.filter(f => f.rule === "return wording"), rest = found.filter(f => f.rule !== "return wording");
   for (const f of rest) console.log(`[${f.sure === "wrong" ? "WRONG" : "CHECK"}] ${f.page} · ${f.where}\n   line:  ${f.line}\n   says:  ${f.says}\n   map:   ${f.right}\n   from:  ${f.source}\n`);

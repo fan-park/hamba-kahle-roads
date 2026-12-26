@@ -38,12 +38,13 @@ A review on 26 December then found three kinds of mistake that got past it (a wr
 ## Keeping it right
 
 - **1 March:** put SANRAL's new list in `FEES`, and move `FEES_UNTIL` on a year.
-- **December's school dates** are in `FIXED` in `facts.js`. They're no longer checked after January 2027, until new ones go in.
+- **December's school dates** are in `FIXED` in `facts.js`. From November a test fails until the new year's are in.
 - **After fixing a line:** take it out of `known.json`. For a return page, run `node guide-checker/save-returns.js`, which drops the fixed lines from `known-returns.json`.
 - **New guide:** add its towns to `P` and its road to `CHAINS`, with a `VIA` stop if the guide doesn't use the shortest road.
 
 ## Scoring it again
 
-    node guide-checker/score.js both "hamba-kahle-roads 2/routes.js" --misses --alarms
+    git show "ed4de3a:hamba-kahle-roads 2/routes.js" > /tmp/old-routes.js
+    node guide-checker/score.js both /tmp/old-routes.js --misses --alarms
 
 `planted.js` needs the guides as they were on 26 December 2026 (commit ed4de3a). `planted2.js` needs the routes.js from PR 10 with every return group switched on. Write new planted mistakes before changing the checker, or the score means nothing.
