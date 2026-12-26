@@ -125,3 +125,13 @@ test("a guide and the toll page for its road agree", () => {
   const index = read("tolls/index.html");
   for (const p of tollPages) assert.ok(textOf(index).includes(`${p.rows.length} plazas, ${rand(p.rows.at(-1).running)}`), `tolls/index.html is out of step with ${p.file}`);
 });
+
+test("toll mistakes fixed on 26 December 2026 stay fixed", () => {
+  const page = f => textOf(read(`guides/${f}.html`));
+  for (const f of ["dundee-to-durban", "durban-to-dundee"]) assert.match(page(f), /R116\.50 for a car one way/, `${f}: the N11 ramp at Ladysmith is R30.00, not the Tugela East ramp's fee`);
+  for (const f of ["durban-to-margate-south-coast", "margate-south-coast-to-durban", "johannesburg-to-margate-south-coast", "margate-south-coast-to-johannesburg"]) {
+    assert.match(page(f), /Oribi (toll )?plaza near Port Shepstone \(R41\.00 for a car\)/, `${f}: everyone on this trip pays at the Oribi plaza`);
+  }
+  // Going to Joburg, all three plazas come after Bloemfontein.
+  for (const f of htmlIn("guides").filter(f => f.endsWith("-to-johannesburg.html"))) assert.doesNotMatch(textOf(read(f)), /no tolls after Bloemfontein/, f);
+});
