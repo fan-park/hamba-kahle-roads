@@ -124,7 +124,7 @@ div.hero .here-note{color:var(--yellow-ink);background:var(--yellow);border-radi
 /* When to drive, before you leave, quick answers */
 .cols{padding-top:40px;display:grid;gap:40px}
 .aside{display:grid;gap:36px;align-content:start}
-.when,.answers,.maps-row,.vote,.share-row,.follow,.live,.route,.more-guides{display:grid;gap:14px;align-content:start}
+.when,.answers,.maps-row,.vote,.share-row,.follow,.live,.route{display:grid;gap:14px;align-content:start}
 .when h3,.before h3,.answers h3,.live h3,.more-guides h3{font-size:26px;line-height:1.15;letter-spacing:-.01em}
 .when ul{display:grid;gap:12px}
 .when li{padding-left:22px;position:relative}
