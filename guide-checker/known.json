@@ -1,0 +1,19 @@
+[
+ {"guide": "dundee-durban", "rule": "fee", "line": "Ladysmith (N11) ramp toll"},
+ {"guide": "dundee-durban", "rule": "total", "line": "Tolls R148.50"},
+ {"guide": "durban-southcoast", "rule": "plaza missing", "line": "Oribi"},
+ {"guide": "durban-southcoast", "rule": "total", "line": "No toll total"},
+ {"guide": "joburg-southcoast", "rule": "plaza missing", "line": "Oribi"},
+ {"guide": "joburg-southcoast", "rule": "total", "line": "No toll total"},
+ {"guide": "joburg-capetown", "rule": "order", "line": "just before the Vaal River"},
+ {"guide": "joburg-bloem", "rule": "order", "line": "just before the Vaal River"},
+ {"guide": "joburg-capetown", "rule": "order", "line": "just before the Orange River"},
+ {"guide": "durban-eastlondon", "rule": "total", "line": "Tolls R41.00"},
+ {"guide": "durban-coffeebay", "rule": "total", "line": "Tolls R41.00"},
+ {"guide": "durban-eastlondon", "rule": "section", "line": "Brook's Nek"},
+ {"guide": "durban-coffeebay", "rule": "section", "line": "Brook's Nek"},
+ {"guide": "ctairport-capetown", "rule": "old name", "line": "Eastern Boulevard"},
+ {"guide": "soweto-joburg", "rule": "old name", "line": "William Nicol"},
+ {"guide": "westrand-sandton", "rule": "old name", "line": "William Nicol"},
+ {"guide": "durban-mthatha", "rule": "total", "line": "Tolls R41.00"}
+]

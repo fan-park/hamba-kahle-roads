@@ -1,0 +1,60 @@
+/* Second set of planted mistakes, written on 26 Dec 2026 after the first exam and before the checker was changed again.
+   Used once, for the final score. It runs on the draft with the new guides and every return trip switched on (PR 10),
+   text the checker had not been tuned on. back:<id> = that guide's return wording. */
+module.exports = [
+// fees and plazas
+["fees", `"Trichardt Toll Plaza": 25`, `"Trichardt Toll Plaza": 52`, "toll"],
+["fees", `"Carousel Toll Plaza": 75`, `"Carousel Toll Plaza": 73`, "toll"],
+["fees", `"Nkomazi Toll Plaza": 95`, `"Nkomazi Toll Plaza": 59`, "toll"],
+["fees", `"Oribi R41.00 · Umtentweni R17.50`, `"Oribi R14.00 · Umtentweni R17.50`, "toll"],
+["fees", `"joburg-mthatha": 331`, `"joburg-mthatha": 347.5`, "toll"],
+["fees", `"pretoria-kruger": 356`, `"pretoria-kruger": 305`, "toll"],
+["joburg-hazyview", `two toll plazas: Middelburg and Machado`, `three toll plazas: Middelburg, Machado and Nkomazi`, "plaza"],
+["bloem-capetown", `It's the only toll on this route.`, `The other toll is at Verkeerdevlei.`, "plaza"],
+["joburg-upington", `No toll plazas on the N14.`, `There's one toll plaza on the N14.`, "plaza"],
+["joburg-eswatini", `five toll plazas: Gosforth, Dalpark, Leandra, Trichardt and Ermelo`, `five toll plazas: Gosforth, Dalpark, Leandra, Machado and Ermelo`, "plaza"],
+["back:joburg-lebombo", `Nkomazi, Machado and Middelburg`, `Nkomazi and Middelburg`, "plaza"],
+["back:joburg-gqeberha", `All three are on the N1 between Bloemfontein and Joburg; there are none before that.`, `All three are on the N1 between Colesberg and Bloemfontein; there are none after that.`, "plaza"],
+// distance and time
+["joburg-george", `distanceKm: 1160`, `distanceKm: 1610`, "distance"],
+["durban-mthatha", `driveTime: "5½–6½ hours"`, `driveTime: "3–3½ hours"`, "distance"],
+["capetown-springbok", `distanceKm: 560`, `distanceKm: 650`, "distance"],
+["bloem-capetown", `about 35 km after you cross the Orange River`, `about 135 km after you cross the Orange River`, "distance"],
+["joburg-sodwana", `distanceKm: 625, driveTime: "7½–8½ hours"`, `distanceKm: 525, driveTime: "7½–8½ hours"`, "distance"],
+["capetown-knysna-none", ``, ``, "skip"],
+["capetown-gardenroute", `distanceKm: 490`, `distanceKm: 940`, "distance"],
+["joburg-hazyview", `distanceKm: 400`, `distanceKm: 240`, "distance"],
+// order
+["joburg-eswatini", `title: "Trichardt Toll Plaza", detail: "Between Trichardt and Bethal."`, `title: "Trichardt Toll Plaza", detail: "Between Bethal and Ermelo."`, "order"],
+["joburg-sodwana", `title: "Gosforth Toll Plaza", detail: "The first plaza`, `title: "Gosforth Toll Plaza", detail: "The last plaza`, "order"],
+["back:joburg-eastlondon", `Fuel and food just before you cross the Orange River into the Free State.`, `Fuel and food just after you cross the Orange River into the Free State.`, "order"],
+["back:joburg-ballito", `"De Hoek Toll Plaza": { detail: "The last plaza, just before Heidelberg." }`, `"De Hoek Toll Plaza": { detail: "The last plaza, just past Heidelberg." }`, "order"],
+["back:bloem-durban", `On the N1 near Brandfort, after you join it at Winburg.`, `On the N1 near Brandfort, before you join it at Winburg.`, "order"],
+["bloem-capetown", `route: "N1 via Colesberg, Beaufort West and Worcester"`, `route: "N1 via Beaufort West, Colesberg and Worcester"`, "order"],
+["joburg-capetown", `Long gaps between Hanover, Richmond and Three Sisters.`, `Long gaps between Hanover, Laingsburg and Three Sisters.`, "order"],
+["durban-richardsbay", `title: "oThongathi Toll Plaza", detail: "Mainline plaza between King Shaka Airport and Ballito."`, `title: "oThongathi Toll Plaza", detail: "Mainline plaza between Ballito and KwaDukuza."`, "order"],
+["capetown-springbok", `the last bigger stop before Springbok`, `the last bigger stop before Clanwilliam`, "order"],
+["durban-mthatha", `Steep pass just south of Kokstad`, `Steep pass just north of Kokstad`, "order"],
+// direction
+["back:joburg-southcoast", `follow the signs from the N2 onto the N3 for Pietermaritzburg`, `follow the signs from the N2 onto the N3 for Port Shepstone`, "direction"],
+["back:joburg-ballito", `Follow the N3 signs for Pietermaritzburg`, `Follow the N2 South signs for Amanzimtoti`, "direction"],
+["back:joburg-clarens", `Take the N3 north for Heidelberg and Joburg.`, `Take the N3 south for Heidelberg and Joburg.`, "direction"],
+["back:joburg-mthatha", `Follow the signs for the N3 north towards Howick and Joburg.`, `Follow the signs for the N3 south towards Durban.`, "direction"],
+["joburg-hazyview", `Leave the N4 at Mbombela for the R40 north to White River`, `Leave the N4 at Mbombela for the R40 south to White River`, "direction"],
+["durban-mthatha", `At Port Shepstone, follow the N2 signs for Kokstad.`, `At Port Shepstone, follow the N2 signs for Margate.`, "direction"],
+["joburg-george", `Follow the N9 signs for Graaff-Reinet, not the N10 to Cradock.`, `Follow the N10 signs for Cradock, not the N9 to Graaff-Reinet.`, "direction"],
+["back:durban-joburg", `Steep, winding descent into KwaZulu-Natal on a major truck route.`, `Steep, winding climb into KwaZulu-Natal on a major truck route.`, "direction"],
+["back:joburg-ballito", `"Town Hill": { detail: TOWNHILL_UP }`, `"Town Hill": { detail: TOWNHILL_DOWN }`, "direction"],
+["joburg-george", `The N2 runs west to Mossel Bay and east to Wilderness`, `The N2 runs east to Mossel Bay and west to Wilderness`, "direction"],
+// road numbers
+["joburg-hoedspruit", `Leave the N4 at Belfast (eMakhazeni) for the R540 to Dullstroom.`, `Leave the N4 at Belfast (eMakhazeni) for the R36 to Dullstroom.`, "road"],
+["joburg-sodwana", `N2 via Piet Retief and Pongola`, `N11 via Piet Retief and Pongola`, "road"],
+["capetown-springbok", `route: "N7 via Malmesbury`, `route: "N1 via Malmesbury`, "road"],
+["durban-portedward", `then the R61 past Margate`, `then the R16 past Margate`, "road"],
+// other
+["back:joburg-mthatha", `with a night in Kokstad or Pietermaritzburg`, `with a night in Kokstad or Bethlehem`, "place"],
+["joburg-eswatini", `Plan to reach the border between 07:00 and 22:00.`, `Plan to reach the border between 22:00 and 07:00.`, "number"],
+["when:pretoria-polokwane", `before 06:00 or after 09:00`, `before 09:00 or after 06:00`, "number"],
+["back:joburg-lebombo", `eMalahleni`, `Ermelo`, "place"],
+["capetown-eastlondon", `The biggest stop after George.`, `The biggest stop before George.`, "order"]
+].filter(x => x[3] !== "skip").map((x, i) => ({ id: i + 1, where: x[0], find: x[1], wrong: x[2], kind: x[3] }));
