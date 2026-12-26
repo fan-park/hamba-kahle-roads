@@ -397,7 +397,7 @@ window.HKR_ROUTES = [
   roads: ["N2", "R61", "R102"], places: ["Amanzimtoti", "Kingsburgh", "Umkomaas", "Scottburgh", "Hibberdene", "Port Shepstone", "Shelly Beach", "Uvongo", "Margate"],
   summary: "A coastal drive that switches between dual and single carriageway, with heavy holiday traffic.",
   before: [
-    "Have a card or cash for the Oribi toll plaza near Port Shepstone (R41.00 for a car). Some exits around Port Shepstone and Shelly Beach are tolled too.",
+    "Going past Port Shepstone? Have a card or cash for the Oribi toll plaza (R41.00 for a car). Some exits around Port Shepstone and Shelly Beach are tolled too.",
     "December and Easter traffic can double the drive time.",
     "Check for N2 closures near Amanzimtoti before you leave."
   ],
@@ -939,7 +939,7 @@ window.HKR_ROUTES = [
   roads: ["N3", "N2", "R61"], places: ["Heidelberg", "Villiers", "Harrismith", "Van Reenen", "Ladysmith", "Estcourt", "Mooi River", "Pietermaritzburg", "Pinetown", "Amanzimtoti", "Scottburgh", "Hibberdene", "Port Shepstone", "Shelly Beach", "Uvongo", "Margate"],
   summary: "The N3 down to Durban, then south along the coast. One of the busiest holiday drives in December.",
   before: [
-    "Have a card or cash for five N3 mainline plazas (De Hoek, Wilge, Tugela, Mooi and Mariannhill), plus the Oribi plaza near Port Shepstone (R41.00 for a car).",
+    "Have a card or cash for five N3 mainline plazas (De Hoek, Wilge, Tugela, Mooi and Mariannhill), plus the Oribi plaza if you go past Port Shepstone (R41.00 for a car).",
     "Save the N3 Helpline: 0800 63 43 57 (24 hours).",
     "On peak December days, leave very early; the N3 can crawl from Harrismith onwards.",
     "Plan a break at Harrismith or Mooi River.",
@@ -1796,10 +1796,10 @@ window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2
     "King Shaka ramp toll": 8.5, "oThongathi Toll Plaza": 15.5, "Mvoti Toll Plaza": 18.5, "Mtunzini Toll Plaza": 63.5,
     "Oribi Toll Plaza": 41, "Tsitsikamma Toll Plaza": 73, "Ladysmith (N11) ramp toll": 30, "Capricorn Toll Plaza": 63.5, "Baobab Toll Plaza": 61.5
   };
-  const TEXT = {
+  const TEXT = { // \u00a0 keeps a name and its price on one line when the label wraps on a small phone
     "Three N1 toll plazas": "R197.50 for all three",
-    "Ramp tolls near Port Shepstone": "Umtentweni R17.50 · Izotsha R12.50",
-    "South Coast toll road": "Oribi R41.00 · Umtentweni R17.50 · Izotsha R12.50"
+    "Ramp tolls near Port Shepstone": "Oribi\u00a0R41.00 · Umtentweni\u00a0R17.50 · Izotsha\u00a0R12.50",
+    "South Coast toll road": "Oribi\u00a0R41.00 · Umtentweni\u00a0R17.50 · Izotsha\u00a0R12.50"
   };
   /* What a car pays driving the whole guide one way. Left out where it depends on the exit you use. */
   const TOTALS = {
