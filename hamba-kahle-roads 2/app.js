@@ -698,9 +698,7 @@ if (sel) {
   });
   sel.addEventListener("change", () => { const r = ROUTES.find(x => x.id === sel.value); if (r) openGuide(r, false); sel.value = ""; });
 }
-/* Road's full list: every guide, both directions. */
-if ($("guide-list")) $("guide-list").innerHTML = `<ul>${ROUTES.flatMap(r => [false, true].map(rev => ({ r, rev, t: orient(r, rev).title })))
-  .sort((x, y) => x.t.localeCompare(y.t)).map(({ r, rev, t }) => `<li><a href="${esc(guidePath(r, rev))}" data-g="${esc(r.id)}" data-rev="${rev ? 1 : ""}">${esc(t)}</a></li>`).join("")}</ul>`;
+/* Road's lists of guides. The full one is saved in index.html by tools/build-guides.js. */
 document.addEventListener("click", e => {
   const a = e.target.closest("a[data-g]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   const r = ROUTES.find(x => x.id === a.dataset.g); if (!r) return;
