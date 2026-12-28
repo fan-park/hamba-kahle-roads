@@ -238,13 +238,26 @@ ${statsScript}
 `;
 }
 const window_TOLL_NOTE = sandbox.window.HKR_TOLL_NOTE || "";
-/* Rows on /tolls/: the whole row opens that road's toll page, or the guide for a trip that has no toll page of its own. */
-const tollRow = (href, name, count, total) => `<li><a href="${href}"><b>${esc(name)}</b> <span>${count} plazas, <strong>${total}</strong></span></a></li>`;
+/* Rows on /tolls/: the whole row opens that road's toll page, or the guide for a trip that has no toll page of its own.
+   A road that serves a nearer town too shows both totals (ENDS), so nobody reads the full one as theirs. */
+const ENDS = {
+  "n1-toll-fees-pretoria-to-polokwane-and-beitbridge": { far: "Beitbridge", near: "Polokwane", plazas: 4 },
+  "n4-toll-fees-pretoria-to-mbombela-and-kruger": { far: "the Lebombo border", near: "Mbombela", plazas: 3 }
+};
+const tollRow = (href, name, lines) => `<li><a href="${href}"><b>${esc(name)}</b>${lines.map(l => ` <span>${l}</span>`).join("")}</a></li>`;
 function tollRows() {
-  const rows = TOLL_PAGES.map(t => tollRow(`tolls/${t.slug}`, t.h1.replace(/ toll fees 2026/, ""), t.plazas.length, randStr(t.plazas.reduce((a, [p]) => a + randNum(FEE[p]), 0))));
-  // Jeffreys Bay pays the N1's three plazas before Bloemfontein. It goes straight after the Cape Town row.
-  const jbay = orient(ROUTES.find(r => r.id === "joburg-jbay"), true);
-  rows.splice(2, 0, tollRow(`guides/${slug(jbay.title)}`, "N1: " + jbay.title, 3, jbay.tollTotal));
+  const upTo = (t, n) => randStr(t.plazas.slice(0, n).reduce((a, [p]) => a + randNum(FEE[p]), 0));
+  const line = (t, n, to) => `${n} plazas, <strong>${upTo(t, n)}</strong>${to ? " to " + esc(to) : ""}`;
+  const rows = [];
+  for (const t of TOLL_PAGES) {
+    const e = ENDS[t.slug], all = t.plazas.length;
+    rows.push(tollRow(`tolls/${t.slug}`, t.h1.replace(/ toll fees 2026/, ""), e ? [line(t, e.plazas, e.near), line(t, all, e.far)] : [line(t, all)]));
+    if (t.slug !== "n1-toll-fees-johannesburg-to-cape-town") continue;
+    // Jeffreys Bay pays only this road's plazas up to Bloemfontein.
+    const jbay = orient(ROUTES.find(r => r.id === "joburg-jbay"), true), n = t.plazas.findIndex((p, k) => upTo(t, k + 1) === jbay.tollTotal) + 1;
+    if (!n) throw new Error("Jeffreys Bay's toll total no longer matches the N1 plazas; update tollRows");
+    rows.push(tollRow(`guides/${slug(jbay.title)}`, jbay.title, [`${n} plazas on the N1, <strong>${jbay.tollTotal}</strong>`]));
+  }
   return rows.join("\n    ");
 }
 const tollUrls = [];
@@ -266,7 +279,7 @@ ${headMatch[0]}
 <header class="mast"><div class="wrap"><div class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></div></div></header>
 <main class="toll-page"><div class="wrap">
   <h1>Toll fees 2026</h1>
-  <p>What a normal car (Class 1) pays one way on South Africa's busiest long-distance routes. Choose yours to see every toll plaza.</p>
+  <p>What a normal car (Class 1) pays one way on South Africa's busiest long-distance routes. Choose yours to see the toll plazas.</p>
   <ul class="toll-rows">
     ${tollRows()}
   </ul>
