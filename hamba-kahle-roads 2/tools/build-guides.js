@@ -239,10 +239,10 @@ ${statsScript}
 }
 const window_TOLL_NOTE = sandbox.window.HKR_TOLL_NOTE || "";
 /* Rows on /tolls/: the whole row opens that road's toll page, or the guide for a trip that has no toll page of its own.
-   A road that serves a nearer town too shows both totals (ENDS), so nobody reads the full one as theirs. */
+   A road that serves a nearer town too shows both totals (ENDS), so nobody reads the full one as theirs. `last` is the last plaza before the nearer town. */
 const ENDS = {
-  "n1-toll-fees-pretoria-to-polokwane-and-beitbridge": { far: "Beitbridge", near: "Polokwane", plazas: 4 },
-  "n4-toll-fees-pretoria-to-mbombela-and-kruger": { far: "the Lebombo border", near: "Mbombela", plazas: 3 }
+  "n1-toll-fees-pretoria-to-polokwane-and-beitbridge": { near: "Polokwane", last: "Nyl Toll Plaza", far: "Beitbridge" },
+  "n4-toll-fees-pretoria-to-mbombela-and-kruger": { near: "Mbombela", last: "Machado Toll Plaza", far: "Kruger (Malelane) and the border" }
 };
 const tollRow = (href, name, lines) => `<li><a href="${href}"><b>${esc(name)}</b>${lines.map(l => ` <span>${l}</span>`).join("")}</a></li>`;
 function tollRows() {
@@ -250,8 +250,9 @@ function tollRows() {
   const line = (t, n, to) => `${n} plazas, <strong>${upTo(t, n)}</strong>${to ? " to " + esc(to) : ""}`;
   const rows = [];
   for (const t of TOLL_PAGES) {
-    const e = ENDS[t.slug], all = t.plazas.length;
-    rows.push(tollRow(`tolls/${t.slug}`, t.h1.replace(/ toll fees 2026/, ""), e ? [line(t, e.plazas, e.near), line(t, all, e.far)] : [line(t, all)]));
+    const e = ENDS[t.slug], all = t.plazas.length, near = e ? t.plazas.findIndex(([p]) => p === e.last) + 1 : 0;
+    if (e && !near) throw new Error(`${e.last} is no longer on ${t.slug}; update ENDS`);
+    rows.push(tollRow(`tolls/${t.slug}`, t.h1.replace(/ toll fees 2026/, ""), e ? [line(t, near, e.near), line(t, all, e.far)] : [line(t, all)]));
     if (t.slug !== "n1-toll-fees-johannesburg-to-cape-town") continue;
     // Jeffreys Bay pays only this road's plazas up to Bloemfontein.
     const jbay = orient(ROUTES.find(r => r.id === "joburg-jbay"), true), n = t.plazas.findIndex((p, k) => upTo(t, k + 1) === jbay.tollTotal) + 1;
