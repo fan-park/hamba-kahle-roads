@@ -238,6 +238,15 @@ ${statsScript}
 `;
 }
 const window_TOLL_NOTE = sandbox.window.HKR_TOLL_NOTE || "";
+/* Rows on /tolls/: the whole row opens that road's toll page, or the guide for a trip that has no toll page of its own. */
+const tollRow = (href, name, count, total) => `<li><a href="${href}"><b>${esc(name)}</b> <span>${count} plazas, <strong>${total}</strong></span></a></li>`;
+function tollRows() {
+  const rows = TOLL_PAGES.map(t => tollRow(`tolls/${t.slug}`, t.h1.replace(/ toll fees 2026/, ""), t.plazas.length, randStr(t.plazas.reduce((a, [p]) => a + randNum(FEE[p]), 0))));
+  // Jeffreys Bay pays the N1's three plazas before Bloemfontein. It goes straight after the Cape Town row.
+  const jbay = orient(ROUTES.find(r => r.id === "joburg-jbay"), true);
+  rows.splice(2, 0, tollRow(`guides/${slug(jbay.title)}`, "N1: " + jbay.title, 3, jbay.tollTotal));
+  return rows.join("\n    ");
+}
 const tollUrls = [];
 for (const t of TOLL_PAGES) { fs.writeFileSync(path.join(tollDir, t.slug + ".html"), tollPage(t)); tollUrls.push(`${SITE}/tolls/${t.slug}`); }
 fs.writeFileSync(path.join(tollDir, "index.html"), `<!doctype html>
@@ -257,9 +266,11 @@ ${headMatch[0]}
 <header class="mast"><div class="wrap"><div class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></div></div></header>
 <main class="toll-page"><div class="wrap">
   <h1>Toll fees 2026</h1>
-  <p>What a normal car (Class 1) pays at every mainline toll plaza on South Africa's busiest long-distance routes.</p>
-  <ul class="toll-guides">${TOLL_PAGES.map(t => { let n = 0; t.plazas.forEach(([p]) => n += randNum(FEE[p])); return `<li><a href="tolls/${t.slug}">${esc(t.h1.replace(/ toll fees 2026/, ""))}</a>: ${t.plazas.length} plazas, ${randStr(n)}</li>`; }).join("")}</ul>
-  <p class="note">${esc(window_TOLL_NOTE)}</p>
+  <p>What a normal car (Class 1) pays one way on South Africa's busiest long-distance routes. Choose yours to see every toll plaza.</p>
+  <ul class="toll-rows">
+    ${tollRows()}
+  </ul>
+  <p class="note">The totals are the same in both directions. ${esc(window_TOLL_NOTE)}</p>
   <p><a class="btn" href="./">Plan your trip on Hamba Kahle Roads</a></p>
 </div></main>
 ${foot}

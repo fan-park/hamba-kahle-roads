@@ -126,6 +126,12 @@ test("a guide and the toll page for its road agree", () => {
   for (const p of tollPages) assert.ok(textOf(index).includes(`${p.rows.length} plazas, ${rand(p.rows.at(-1).running)}`), `tolls/index.html is out of step with ${p.file}`);
 });
 
+test("the Jeffreys Bay row on the toll overview matches its guide", () => {
+  const r = ROUTES.find(x => x.id === "joburg-jbay"), row = first(read("tolls/index.html"), /<a href="guides\/jeffreys-bay-to-johannesburg">([\s\S]*?)<\/a>/);
+  assert.ok(row, "The Jeffreys Bay row is gone");
+  assert.ok(textOf(row).includes(`${plazasOn(r).length} plazas, ${r.tollTotal}`), textOf(row));
+});
+
 test("toll mistakes fixed on 26 December 2026 stay fixed", () => {
   const page = f => textOf(read(`guides/${f}.html`));
   // The N11 at Ladysmith uses the Bergville ramp. It was given the Tugela East ramp's fee, which is much higher.
