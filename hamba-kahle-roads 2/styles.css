@@ -355,6 +355,16 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .toll-table th { font-size: 13px; color: var(--muted); font-weight: 600; }
 .toll-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .toll-guides { display: grid; gap: 6px; padding-left: 18px; }
+.toll-rows { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.toll-rows li { max-width: none; }
+.toll-rows li + li { border-top: 1px solid var(--line); }
+.toll-rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 11px 16px; text-decoration: none; }
+.toll-rows b { font-weight: 600; font-size: 16px; line-height: 1.35; }
+.toll-rows span { grid-column: 1; color: var(--muted); }
+.toll-rows strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.toll-rows a::after { content: ""; grid-area: 1 / 2 / span 3; width: 9px; height: 9px; border: solid var(--ink); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.toll-rows a:hover, .toll-rows a:active { background: var(--sunk); }
+.toll-rows a:focus-visible { outline-offset: -3px; }
 
 /* Navigate-with row on guides */
 .maps-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

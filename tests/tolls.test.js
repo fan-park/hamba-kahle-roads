@@ -126,6 +126,15 @@ test("a guide and the toll page for its road agree", () => {
   for (const p of tollPages) assert.ok(textOf(index).includes(`${p.rows.length} plazas, ${rand(p.rows.at(-1).running)}`), `tolls/index.html is out of step with ${p.file}`);
 });
 
+test("the toll overview shows the right total for Jeffreys Bay and for the nearer towns", () => {
+  const index = read("tolls/index.html"), row = href => textOf(first(index, new RegExp(`<a href="${href}">([\\s\\S]*?)</a>`)) || "");
+  const jbay = ROUTES.find(x => x.id === "joburg-jbay");
+  assert.ok(row("guides/jeffreys-bay-to-johannesburg").includes(`${plazasOn(jbay).length} plazas on the N1, ${jbay.tollTotal}`));
+  const near = [["n1-toll-fees-pretoria-to-polokwane-and-beitbridge", "Polokwane", ["Pumulani", "Carousel", "Kranskop", "Nyl"]], ["n4-toll-fees-pretoria-to-mbombela-and-kruger", "Mbombela", ["Diamond Hill", "Middelburg", "Machado"]]];
+  assert.ok(row("tolls/n4-toll-fees-pretoria-to-mbombela-and-kruger").includes(`${ROUTES.find(x => x.id === "pretoria-kruger").tollTotal} to Kruger (Malelane)`), "Kruger's total differs from its guide");
+  for (const [slug, town, plazas] of near) assert.ok(row(`tolls/${slug}`).includes(`${plazas.length} plazas, ${rand(add(plazas.map(p => FEE[p])))} to ${town}`), `${town}: ${row(`tolls/${slug}`)}`);
+});
+
 test("toll mistakes fixed on 26 December 2026 stay fixed", () => {
   const page = f => textOf(read(`guides/${f}.html`));
   // The N11 at Ladysmith uses the Bergville ramp. It was given the Tugela East ramp's fee, which is much higher.

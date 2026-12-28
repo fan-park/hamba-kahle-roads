@@ -238,6 +238,29 @@ ${statsScript}
 `;
 }
 const window_TOLL_NOTE = sandbox.window.HKR_TOLL_NOTE || "";
+/* Rows on /tolls/: the whole row opens that road's toll page, or the guide for a trip that has no toll page of its own.
+   A road that serves a nearer town too shows both totals (ENDS), so nobody reads the full one as theirs. `last` is the last plaza before the nearer town. */
+const ENDS = {
+  "n1-toll-fees-pretoria-to-polokwane-and-beitbridge": { near: "Polokwane", last: "Nyl Toll Plaza", far: "Beitbridge" },
+  "n4-toll-fees-pretoria-to-mbombela-and-kruger": { near: "Mbombela", last: "Machado Toll Plaza", far: "Kruger (Malelane) and the border" }
+};
+const tollRow = (href, name, lines) => `<li><a href="${href}"><b>${esc(name)}</b>${lines.map(l => ` <span>${l}</span>`).join("")}</a></li>`;
+function tollRows() {
+  const upTo = (t, n) => randStr(t.plazas.slice(0, n).reduce((a, [p]) => a + randNum(FEE[p]), 0));
+  const line = (t, n, to) => `${n} plazas, <strong>${upTo(t, n)}</strong>${to ? " to " + esc(to) : ""}`;
+  const rows = [];
+  for (const t of TOLL_PAGES) {
+    const e = ENDS[t.slug], all = t.plazas.length, near = e ? t.plazas.findIndex(([p]) => p === e.last) + 1 : 0;
+    if (e && !near) throw new Error(`${e.last} is no longer on ${t.slug}; update ENDS`);
+    rows.push(tollRow(`tolls/${t.slug}`, t.h1.replace(/ toll fees 2026/, ""), e ? [line(t, near, e.near), line(t, all, e.far)] : [line(t, all)]));
+    if (t.slug !== "n1-toll-fees-johannesburg-to-cape-town") continue;
+    // Jeffreys Bay pays only this road's plazas up to Bloemfontein.
+    const jbay = orient(ROUTES.find(r => r.id === "joburg-jbay"), true), n = t.plazas.findIndex((p, k) => upTo(t, k + 1) === jbay.tollTotal) + 1;
+    if (!n) throw new Error("Jeffreys Bay's toll total no longer matches the N1 plazas; update tollRows");
+    rows.push(tollRow(`guides/${slug(jbay.title)}`, jbay.title, [`${n} plazas on the N1, <strong>${jbay.tollTotal}</strong>`]));
+  }
+  return rows.join("\n    ");
+}
 const tollUrls = [];
 for (const t of TOLL_PAGES) { fs.writeFileSync(path.join(tollDir, t.slug + ".html"), tollPage(t)); tollUrls.push(`${SITE}/tolls/${t.slug}`); }
 fs.writeFileSync(path.join(tollDir, "index.html"), `<!doctype html>
@@ -257,9 +280,11 @@ ${headMatch[0]}
 <header class="mast"><div class="wrap"><div class="topbar"><a class="brand" href="./"><img class="brand-mark" src="icons/logo-mark.svg" alt="" width="44" height="44"><span class="brand-text">Hamba Kahle <span>Roads</span></span></a></div></div></header>
 <main class="toll-page"><div class="wrap">
   <h1>Toll fees 2026</h1>
-  <p>What a normal car (Class 1) pays at every mainline toll plaza on South Africa's busiest long-distance routes.</p>
-  <ul class="toll-guides">${TOLL_PAGES.map(t => { let n = 0; t.plazas.forEach(([p]) => n += randNum(FEE[p])); return `<li><a href="tolls/${t.slug}">${esc(t.h1.replace(/ toll fees 2026/, ""))}</a>: ${t.plazas.length} plazas, ${randStr(n)}</li>`; }).join("")}</ul>
-  <p class="note">${esc(window_TOLL_NOTE)}</p>
+  <p>What a normal car (Class 1) pays one way on South Africa's busiest long-distance routes. Choose yours to see the toll plazas.</p>
+  <ul class="toll-rows">
+    ${tollRows()}
+  </ul>
+  <p class="note">The totals are the same in both directions. ${esc(window_TOLL_NOTE)}</p>
   <p><a class="btn" href="./">Plan your trip on Hamba Kahle Roads</a></p>
 </div></main>
 ${foot}
