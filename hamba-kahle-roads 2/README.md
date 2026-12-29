@@ -94,7 +94,9 @@ Open `routes.js`. Each guide has:
 
 Write each guide in one direction only; the site reverses it automatically for the return trip. Word items so they make sense both ways ("steep pass between X and Y" rather than "climb into Y").
 
-Where a line can't work both ways, give it return wording. On an item, add `back: { title, detail }` (either or both). On the guide itself, add `back: { route, summary, before }`, and put its "When to drive" tips in `W_BACK` at the bottom of `routes.js`. A guide with its own `back` no longer shows the "read it the other way round" note, so check every line. See `joburg-jbay` and `joburg-beitbridge`.
+Where a line can't work both ways, give it return wording. It all sits in one block in `routes.js`, under "Return-trip wording": for each guide, the `route`, `summary`, `before` list and "When to drive" tips for the way back, and the items that change, listed by their title. The builder stops if a title doesn't match. A guide with return wording no longer shows the "read it the other way round" note, so check every line. (`joburg-jbay` and `joburg-beitbridge` have theirs inside the guide instead, as `back`, with tips in `W_BACK`.)
+
+**Return wording goes live in groups.** Each group in that block has `live: true` or `live: false`. To put the next group live, change its `false` to `true`, run `node tools/build-guides.js`, bump `CACHE` in `sw.js` and commit. Only that group's pages change, and page titles, descriptions and addresses stay the same. To go back, set it to `false` and build again.
 
 **After any change to `routes.js`, `guide-render.js`, `index.html` or `tools/old-look.html`, run `node tools/build-guides.js`** (or `npm run guides`) and commit the result. It writes one page per guide and direction into `guides/` (for example `/guides/durban-to-johannesburg`) and updates `sitemap.xml`. These pages are how Google finds each guide: each is the same one-page site, opened at that guide, with its own title and description. Don't edit the files in `guides/` by hand. In `sitemap.xml` a page only gets a new date when its words changed. The dates of the homepage, about, privacy and terms pages are changed by hand.
 
