@@ -1978,7 +1978,7 @@ window.HKR_ROUTE_PATHS = (() => {
       route: "R61 and N2 north to Durban, then the N3",
       summary: "North along the coast to Durban, then the N3 up to Gauteng. One of the busiest holiday drives in early January.",
       before: [
-        "Have a card or cash for five N3 mainline plazas (Mariannhill, Mooi, Tugela, Wilge and De Hoek), plus ramp tolls near Port Shepstone if you get on there.",
+        "Have a card or cash for five N3 mainline plazas (Mariannhill, Mooi, Tugela, Wilge and De Hoek), plus the Oribi plaza if you go past Port Shepstone (R41.00 for a car).",
         HELPLINE,
         "On peak days in early January, leave very early; the N3 to Gauteng gets very slow.",
         "Plan a break at Mooi River or Harrismith.",
@@ -1999,7 +1999,7 @@ window.HKR_ROUTE_PATHS = (() => {
         "Mariannhill Toll Plaza": { detail: "The first N3 plaza, near Pinetown. Queues build before long weekends." },
         "EB Cloete interchange": { detail: "Near Westville, follow the signs from the N2 onto the N3 for Pietermaritzburg. Choose your lane early; it's a busy interchange." },
         "Single-carriageway sections": { detail: "The N2 is narrow in places before Scottburgh. Don't overtake on blind rises." },
-        "Ramp tolls near Port Shepstone": { detail: "The Izotsha (Shelly Beach) and Umtentweni ramps are tolled." },
+        "Ramp tolls near Port Shepstone": { detail: "Between Margate and Durban you pay at the Oribi plaza on the main road. The Izotsha (Shelly Beach) and Umtentweni ramps are tolled if you get on there." },
         "Onto the R61": { title: "Onto the N2", detail: N2_NORTH }
       }
     },
@@ -2389,13 +2389,13 @@ window.HKR_ROUTE_PATHS = (() => {
     "durban-southcoast": {
       route: "R61 to Port Shepstone, then the N2 via Scottburgh and Amanzimtoti",
       before: [
-        "Some ramps around Shelly Beach and Port Shepstone are tolled. Have a card or cash.",
+        "Going past Port Shepstone? Have a card or cash for the Oribi toll plaza (R41.00 for a car). Some ramps around Shelly Beach and Port Shepstone are tolled too.",
         "December and Easter traffic can double the drive time.",
         "Check for N2 closures near Amanzimtoti before you leave."
       ],
       items: {
         "Single-carriageway sections": { detail: "The N2 is narrow in places before Scottburgh. Don't overtake on blind rises." },
-        "Ramp tolls near Port Shepstone": { detail: "The Izotsha (Shelly Beach) and Umtentweni ramps are tolled." },
+        "Ramp tolls near Port Shepstone": { detail: "Between Margate and Durban you pay at the Oribi plaza on the main road. The Izotsha (Shelly Beach) and Umtentweni ramps are tolled if you get on there." },
         "Onto the R61": { title: "Onto the N2", detail: N2_NORTH }
       }
     },
