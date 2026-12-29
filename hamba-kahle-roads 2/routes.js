@@ -1978,7 +1978,7 @@ window.HKR_ROUTE_PATHS = (() => {
       route: "R61 and N2 north to Durban, then the N3",
       summary: "North along the coast to Durban, then the N3 up to Gauteng. One of the busiest holiday drives in early January.",
       before: [
-        "Have a card or cash for five N3 mainline plazas (Mariannhill, Mooi, Tugela, Wilge and De Hoek), plus the Oribi plaza if you go past Port Shepstone (R41.00 for a car).",
+        "Have a card or cash for the Oribi plaza if you go past Port Shepstone (R41.00 for a car), then five N3 mainline plazas (Mariannhill, Mooi, Tugela, Wilge and De Hoek).",
         HELPLINE,
         "On peak days in early January, leave very early; the N3 to Gauteng gets very slow.",
         "Plan a break at Mooi River or Harrismith.",
