@@ -3548,13 +3548,13 @@ window.HKR_ROUTE_PATHS = (() => {
 window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2026. They usually go up every March.";
 (function () {
   const FEES = {
+    "Gosforth Toll Plaza": 17, "Dalpark Toll Plaza": 15.5, "Leandra Toll Plaza": 50.5, "Trichardt Toll Plaza": 25, "Ermelo Toll Plaza": 45,
     "Mariannhill Toll Plaza": 16.5, "Mooi Toll Plaza": 70, "Tugela Toll Plaza": 100, "Wilge Toll Plaza": 94, "De Hoek Toll Plaza": 67,
     "Grasmere Toll Plaza": 27.5, "Vaal Toll Plaza": 91.5, "Verkeerdevlei Toll Plaza": 78.5, "Huguenot Tunnel": 54.5,
     "Pumulani Toll Plaza": 16.5, "Carousel Toll Plaza": 75, "Kranskop Toll Plaza": 61.5, "Nyl Toll Plaza": 79.5,
     "Diamond Hill Toll Plaza": 51, "Middelburg Toll Plaza": 84, "Machado Toll Plaza": 126, "Nkomazi Toll Plaza": 95,
     "King Shaka ramp toll": 8.5, "oThongathi Toll Plaza": 15.5, "Mvoti Toll Plaza": 18.5, "Mtunzini Toll Plaza": 63.5,
-    "Oribi Toll Plaza": 41, "Tsitsikamma Toll Plaza": 73, "Ladysmith (N11) ramp toll": 62, "Capricorn Toll Plaza": 63.5, "Baobab Toll Plaza": 61.5,
-    "Gosforth Toll Plaza": 17, "Dalpark Toll Plaza": 15.5, "Leandra Toll Plaza": 50.5, "Trichardt Toll Plaza": 25, "Ermelo Toll Plaza": 45
+    "Oribi Toll Plaza": 41, "Tsitsikamma Toll Plaza": 73, "Ladysmith (N11) ramp toll": 62, "Capricorn Toll Plaza": 63.5, "Baobab Toll Plaza": 61.5
   };
   const TEXT = {
     "Three N1 toll plazas": "R197.50 for all three",
