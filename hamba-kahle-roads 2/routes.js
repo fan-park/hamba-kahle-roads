@@ -333,7 +333,7 @@ window.HKR_ROUTES = [
   roads: ["N1", "N9", "N10", "N2"], places: ["Kroonstad", "Bloemfontein", "Colesberg", "Noupoort", "Middelburg", "Cradock", "Nxuba", "Cookhouse", "Paterson"],
   summary: "A long day: N1 through the Free State, then quieter single-lane roads through the Karoo and down to the coast.",
   before: [
-    "Have a card or cash ready for Grasmere, Vaal and Verkeerdevlei toll plazas. There are no tolls after Bloemfontein.",
+    "Have a card or cash ready for Grasmere, Vaal and Verkeerdevlei toll plazas. All three are on the N1 between Joburg and Bloemfontein.",
     "Start early so you finish the mountain passes before dark.",
     "Refuel at Colesberg and again at Middelburg or Cradock.",
     "Carry water and snacks; services are far apart."
@@ -406,7 +406,7 @@ window.HKR_ROUTES = [
   roads: ["N2", "R61", "R102"], places: ["Amanzimtoti", "Kingsburgh", "Umkomaas", "Scottburgh", "Hibberdene", "Port Shepstone", "Shelly Beach", "Uvongo", "Margate"],
   summary: "A coastal drive that switches between dual and single carriageway, with heavy holiday traffic.",
   before: [
-    "Some exits around Port Shepstone and Shelly Beach are tolled ramps. Have a card or cash.",
+    "Going past Port Shepstone? Have a card or cash for the Oribi toll plaza (R41.00 for a car). Some exits around Port Shepstone and Shelly Beach are tolled too.",
     "December and Easter traffic can double the drive time.",
     "Check for N2 closures near Amanzimtoti before you leave."
   ],
@@ -417,7 +417,7 @@ window.HKR_ROUTES = [
     ]},
     { name: "Scottburgh to Margate", items: [
       { kind: "hazard", title: "Single-carriageway sections", detail: "The N2 narrows south of Scottburgh in places. Don't overtake on blind rises." },
-      { kind: "toll", title: "Ramp tolls near Port Shepstone", detail: "The Umtentweni and Izotsha (Shelly Beach) ramps are tolled." },
+      { kind: "toll", title: "Ramp tolls near Port Shepstone", detail: "Between Durban and Margate you pay at the Oribi plaza on the main road. The Umtentweni and Izotsha (Shelly Beach) ramps are tolled if you use those exits." },
       { kind: "lane", title: "Onto the R61", detail: "At Port Shepstone, keep on the coast road for Shelly Beach, Uvongo and Margate. The N2 turns inland toward Kokstad." }
     ]}
   ]
@@ -948,7 +948,7 @@ window.HKR_ROUTES = [
   roads: ["N3", "N2", "R61"], places: ["Heidelberg", "Villiers", "Harrismith", "Van Reenen", "Ladysmith", "Estcourt", "Mooi River", "Pietermaritzburg", "Pinetown", "Amanzimtoti", "Scottburgh", "Hibberdene", "Port Shepstone", "Shelly Beach", "Uvongo", "Margate"],
   summary: "The N3 down to Durban, then south along the coast. One of the busiest holiday drives in December.",
   before: [
-    "Have a card or cash for five N3 mainline plazas (De Hoek, Wilge, Tugela, Mooi and Mariannhill), plus ramp tolls near Port Shepstone if you exit there.",
+    "Have a card or cash for five N3 mainline plazas (De Hoek, Wilge, Tugela, Mooi and Mariannhill), plus the Oribi plaza if you go past Port Shepstone (R41.00 for a car).",
     "Save the N3 Helpline: 0800 63 43 57 (24 hours).",
     "On peak December days, leave very early; the N3 can crawl from Harrismith onwards.",
     "Plan a break at Harrismith or Mooi River.",
@@ -975,7 +975,7 @@ window.HKR_ROUTES = [
     { name: "Durban to Margate", items: [
       { kind: "hazard", title: "Amanzimtoti and Kingsburgh", detail: "Busy with local traffic and exits close together. Keep a gap and signal early." },
       { kind: "hazard", title: "Single-carriageway sections", detail: "The N2 narrows south of Scottburgh in places. Don't overtake on blind rises." },
-      { kind: "toll", title: "Ramp tolls near Port Shepstone", detail: "The Umtentweni and Izotsha (Shelly Beach) ramps are tolled." },
+      { kind: "toll", title: "Ramp tolls near Port Shepstone", detail: "Between Durban and Margate you pay at the Oribi plaza on the main road. The Umtentweni and Izotsha (Shelly Beach) ramps are tolled if you use those exits." },
       { kind: "lane", title: "Onto the R61", detail: "At Port Shepstone, keep on the coast road for Shelly Beach, Uvongo and Margate. The N2 turns inland toward Kokstad." }
     ]}
   ]
@@ -2380,7 +2380,7 @@ window.HKR_ROUTE_PATHS = (() => {
       route: "R61 and N2 north to Durban, then the N3",
       summary: "North along the coast to Durban, then the N3 up to Gauteng. One of the busiest holiday drives in early January.",
       before: [
-        "Have a card or cash for five N3 mainline plazas (Mariannhill, Mooi, Tugela, Wilge and De Hoek), plus ramp tolls near Port Shepstone if you get on there.",
+        "Have a card or cash for the Oribi plaza if you go past Port Shepstone (R41.00 for a car), then five N3 mainline plazas (Mariannhill, Mooi, Tugela, Wilge and De Hoek).",
         HELPLINE,
         "On peak days in early January, leave very early; the N3 to Gauteng gets very slow.",
         "Plan a break at Mooi River or Harrismith.",
@@ -2401,7 +2401,7 @@ window.HKR_ROUTE_PATHS = (() => {
         "Mariannhill Toll Plaza": { detail: "The first N3 plaza, near Pinetown. Queues build before long weekends." },
         "EB Cloete interchange": { detail: "Near Westville, follow the signs from the N2 onto the N3 for Pietermaritzburg. Choose your lane early; it's a busy interchange." },
         "Single-carriageway sections": { detail: "The N2 is narrow in places before Scottburgh. Don't overtake on blind rises." },
-        "Ramp tolls near Port Shepstone": { detail: "The Izotsha (Shelly Beach) and Umtentweni ramps are tolled." },
+        "Ramp tolls near Port Shepstone": { detail: "Between Margate and Durban you pay at the Oribi plaza on the main road. The Izotsha (Shelly Beach) and Umtentweni ramps are tolled if you get on there." },
         "Onto the R61": { title: "Onto the N2", detail: N2_NORTH }
       }
     },
@@ -2791,13 +2791,13 @@ window.HKR_ROUTE_PATHS = (() => {
     "durban-southcoast": {
       route: "R61 to Port Shepstone, then the N2 via Scottburgh and Amanzimtoti",
       before: [
-        "Some ramps around Shelly Beach and Port Shepstone are tolled. Have a card or cash.",
+        "Going past Port Shepstone? Have a card or cash for the Oribi toll plaza (R41.00 for a car). Some ramps around Shelly Beach and Port Shepstone are tolled too.",
         "December and Easter traffic can double the drive time.",
         "Check for N2 closures near Amanzimtoti before you leave."
       ],
       items: {
         "Single-carriageway sections": { detail: "The N2 is narrow in places before Scottburgh. Don't overtake on blind rises." },
-        "Ramp tolls near Port Shepstone": { detail: "The Izotsha (Shelly Beach) and Umtentweni ramps are tolled." },
+        "Ramp tolls near Port Shepstone": { detail: "Between Margate and Durban you pay at the Oribi plaza on the main road. The Izotsha (Shelly Beach) and Umtentweni ramps are tolled if you get on there." },
         "Onto the R61": { title: "Onto the N2", detail: N2_NORTH }
       }
     },
@@ -3548,24 +3548,24 @@ window.HKR_ROUTE_PATHS = (() => {
 window.HKR_TOLL_NOTE = "Toll fees are for a normal car (Class 1), from 1 March 2026. They usually go up every March.";
 (function () {
   const FEES = {
+    "Gosforth Toll Plaza": 17, "Dalpark Toll Plaza": 15.5, "Leandra Toll Plaza": 50.5, "Trichardt Toll Plaza": 25, "Ermelo Toll Plaza": 45,
     "Mariannhill Toll Plaza": 16.5, "Mooi Toll Plaza": 70, "Tugela Toll Plaza": 100, "Wilge Toll Plaza": 94, "De Hoek Toll Plaza": 67,
     "Grasmere Toll Plaza": 27.5, "Vaal Toll Plaza": 91.5, "Verkeerdevlei Toll Plaza": 78.5, "Huguenot Tunnel": 54.5,
     "Pumulani Toll Plaza": 16.5, "Carousel Toll Plaza": 75, "Kranskop Toll Plaza": 61.5, "Nyl Toll Plaza": 79.5,
     "Diamond Hill Toll Plaza": 51, "Middelburg Toll Plaza": 84, "Machado Toll Plaza": 126, "Nkomazi Toll Plaza": 95,
     "King Shaka ramp toll": 8.5, "oThongathi Toll Plaza": 15.5, "Mvoti Toll Plaza": 18.5, "Mtunzini Toll Plaza": 63.5,
-    "Oribi Toll Plaza": 41, "Tsitsikamma Toll Plaza": 73, "Ladysmith (N11) ramp toll": 62, "Capricorn Toll Plaza": 63.5, "Baobab Toll Plaza": 61.5,
-    "Gosforth Toll Plaza": 17, "Dalpark Toll Plaza": 15.5, "Leandra Toll Plaza": 50.5, "Trichardt Toll Plaza": 25, "Ermelo Toll Plaza": 45
+    "Oribi Toll Plaza": 41, "Tsitsikamma Toll Plaza": 73, "Ladysmith (N11) ramp toll": 30, "Capricorn Toll Plaza": 63.5, "Baobab Toll Plaza": 61.5
   };
-  const TEXT = {
+  const TEXT = { // \u00a0 keeps a name and its price on one line when the label wraps on a small phone
     "Three N1 toll plazas": "R197.50 for all three",
-    "Ramp tolls near Port Shepstone": "Umtentweni R17.50 · Izotsha R12.50",
-    "South Coast toll road": "Oribi R41.00 · Umtentweni R17.50 · Izotsha R12.50"
+    "Ramp tolls near Port Shepstone": "Oribi\u00a0R41.00 · Umtentweni\u00a0R17.50 · Izotsha\u00a0R12.50",
+    "South Coast toll road": "Oribi\u00a0R41.00 · Umtentweni\u00a0R17.50 · Izotsha\u00a0R12.50"
   };
   /* What a car pays driving the whole guide one way. Left out where it depends on the exit you use. */
   const TOTALS = {
     "durban-joburg": 347.5, "joburg-capetown": 252, "joburg-bloem": 197.5, "pretoria-polokwane": 232.5, "pretoria-kruger": 356,
     "joburg-panorama": 84, "joburg-gqeberha": 197.5, "durban-drakensberg": 86.5, "durban-ballito": 15.5, "durban-eastlondon": 41,
-    "capetown-gqeberha": 73, "pmb-durban": 16.5, "dundee-durban": 148.5, "durban-stlucia": 97.5, "joburg-eastlondon": 197.5,
+    "capetown-gqeberha": 73, "pmb-durban": 16.5, "dundee-durban": 116.5, "durban-stlucia": 97.5, "joburg-eastlondon": 197.5,
     "bloem-durban": 265, "joburg-mbombela": 210, "joburg-clarens": 67,
     "joburg-beitbridge": 357.5, "joburg-mthatha": 331, "durban-richardsbay": 97.5, "joburg-lebombo": 305, "durban-underberg": 16.5,
     "umhlanga-ballito": 15.5, "joburg-ballito": 363, "joburg-jbay": 197.5, "durban-coffeebay": 41,

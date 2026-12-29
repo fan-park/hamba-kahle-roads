@@ -15,7 +15,13 @@ const { esc, slug, orient, tollList, kmText, guide, roadGuide, ROAD, isRoad } = 
 
 /* Two looks while the new one (Road) goes live in steps. guide-render.js says which pages have it. */
 const cut = (html, re) => { if (!re.test(html)) throw new Error("Template changed; update build-guides.js (" + re + ")"); return html.replace(re, ""); };
-const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+/* The homepage's list of every guide, both directions, goes into index.html itself, so search engines see it without scripts. */
+const listRe = /<div id="guide-list">[\s\S]*?<\/div>/;
+const guideList = ROUTES.flatMap(r => [false, true].map(rev => ({ id: r.id, rev, t: orient(r, rev).title }))).sort((x, y) => x.t.localeCompare(y.t))
+  .map(({ id, rev, t }) => `<li><a href="guides/${esc(slug(t))}" data-g="${esc(id)}" data-rev="${rev ? 1 : ""}">${esc(t)}</a></li>`).join("\n");
+const oldHome = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+if (!listRe.test(oldHome)) throw new Error("Template changed; update build-guides.js (guide list)");
+const home = oldHome.replace(listRe, () => `<div id="guide-list"><ul>\n${guideList}\n</ul></div>`);
 // Guides don't need the homepage's own parts: planner, trips, route lists, search, map and feed.
 const roadTemplate = [/\s*<div class="home-only" id="account"><\/div>/, /<section class="hero home-only">[\s\S]*?<\/section>\s*/, /<main class="home-only">[\s\S]*?<\/main>\s*/,
   /<!-- Shown once[\s\S]*?<section class="reports home-only"[\s\S]*?<\/section>\s*/, /<span class="home-only" id="no-reports"[\s\S]*?<\/span>/, /\s*<div class="follow home-only">[\s\S]*?<\/div>/,
@@ -61,12 +67,14 @@ function pageDesc(g, r) {
   return d.length > 300 ? d.slice(0, 297) + "…" : d;
 }
 
-/* The words on each page before this run, so sitemap.xml only gives a new date to pages whose words changed. */
+/* The words on each page before this run, so sitemap.xml only gives a new date to pages whose words changed.
+   The "Other guides" links don't count: they can change when another guide does. */
 const read = f => { try { return fs.readFileSync(path.join(ROOT, f), "utf8"); } catch (_) { return ""; } };
-const words = html => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const words = html => html.replace(/<div class="more-guides">[\s\S]*?<\/div>/, " ").replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const fileOf = loc => { const p = loc.slice(SITE.length + 1); return p === "" ? "index.html" : p.endsWith("/") ? p + "index.html" : p.endsWith(".html") ? p : p + ".html"; };
 const before = {};
 for (const [, loc, date] of read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)) before[loc] = { date, words: words(read(fileOf(loc))) };
+fs.writeFileSync(path.join(ROOT, "index.html"), home);
 
 const outDir = path.join(ROOT, "guides");
 fs.rmSync(outDir, { recursive: true, force: true });
@@ -202,6 +210,29 @@ ${statsScript}
 `;
 }
 const window_TOLL_NOTE = sandbox.window.HKR_TOLL_NOTE || "";
+/* Rows on /tolls/: the whole row opens that road's toll page, or the guide for a trip that has no toll page of its own.
+   A road that serves a nearer town too shows both totals (ENDS), so nobody reads the full one as theirs. `last` is the last plaza before the nearer town. */
+const ENDS = {
+  "n1-toll-fees-pretoria-to-polokwane-and-beitbridge": { near: "Polokwane", last: "Nyl Toll Plaza", far: "Beitbridge" },
+  "n4-toll-fees-pretoria-to-mbombela-and-kruger": { near: "Mbombela", last: "Machado Toll Plaza", far: "Kruger (Malelane) and the border" }
+};
+const tollRow = (href, name, lines) => `<li><a href="${href}"><b>${esc(name)}</b>${lines.map(l => ` <span>${l}</span>`).join("")}</a></li>`;
+function tollRows() {
+  const upTo = (t, n) => randStr(t.plazas.slice(0, n).reduce((a, [p]) => a + randNum(FEE[p]), 0));
+  const line = (t, n, to) => `${n} plazas, <strong>${upTo(t, n)}</strong>${to ? " to " + esc(to) : ""}`;
+  const rows = [];
+  for (const t of TOLL_PAGES) {
+    const e = ENDS[t.slug], all = t.plazas.length, near = e ? t.plazas.findIndex(([p]) => p === e.last) + 1 : 0;
+    if (e && !near) throw new Error(`${e.last} is no longer on ${t.slug}; update ENDS`);
+    rows.push(tollRow(`tolls/${t.slug}`, t.h1.replace(/ toll fees 2026/, ""), e ? [line(t, near, e.near), line(t, all, e.far)] : [line(t, all)]));
+    if (t.slug !== "n1-toll-fees-johannesburg-to-cape-town") continue;
+    // Jeffreys Bay pays only this road's plazas up to Bloemfontein.
+    const jbay = orient(ROUTES.find(r => r.id === "joburg-jbay"), true), n = t.plazas.findIndex((p, k) => upTo(t, k + 1) === jbay.tollTotal) + 1;
+    if (!n) throw new Error("Jeffreys Bay's toll total no longer matches the N1 plazas; update tollRows");
+    rows.push(tollRow(`guides/${slug(jbay.title)}`, jbay.title, [`${n} plazas on the N1, <strong>${jbay.tollTotal}</strong>`]));
+  }
+  return rows.join("\n    ");
+}
 const tollUrls = [];
 for (const t of TOLL_PAGES) { fs.writeFileSync(path.join(tollDir, t.slug + ".html"), tollPage(t)); tollUrls.push(`${SITE}/tolls/${t.slug}`); }
 fs.writeFileSync(path.join(tollDir, "index.html"), `<!doctype html>
@@ -221,12 +252,12 @@ ${headMatch[0]}
 ${tollHeader}
 <main class="toll-page"><div class="wrap">
   <h1>Toll fees 2026</h1>
-  <p>What a normal car (Class 1) pays at every mainline toll plaza on South Africa's busiest long-distance routes.</p>
-  <ul class="${ROAD.tolls ? "rows" : "toll-guides"}">${TOLL_PAGES.map(t => { let n = 0; t.plazas.forEach(([p]) => n += randNum(FEE[p]));
-    if (ROAD.tolls) return `<li><a href="tolls/${t.slug}"><b>${esc(t.h1.replace(/ toll fees 2026/, ""))}</b> <span>${t.plazas.length} plazas</span> <i class="fee">${randStr(n)}</i><i class="chev"></i></a></li>`;
-    return `<li><a href="tolls/${t.slug}">${esc(t.h1.replace(/ toll fees 2026/, ""))}</a>: ${t.plazas.length} plazas, ${randStr(n)}</li>`; }).join("")}</ul>
-  <p class="note">${esc(window_TOLL_NOTE)}</p>
-  <p><a class="btn${ROAD.tolls ? " main" : ""}" href="./">Plan your trip on Hamba Kahle Roads</a></p>
+  <p>What a normal car (Class 1) pays one way on South Africa's busiest long-distance routes. Choose yours to see the toll plazas.</p>
+  <ul class="toll-rows">
+    ${tollRows()}
+  </ul>
+  <p class="note">The totals are the same in both directions. ${esc(window_TOLL_NOTE)}</p>
+  <p><a class="btn" href="./">Plan your trip on Hamba Kahle Roads</a></p>
 </div></main>
 ${foot}
 ${statsScript}
@@ -235,7 +266,7 @@ ${statsScript}
 `);
 
 const today = new Date().toISOString().slice(0, 10);
-// index.html, about, privacy and terms aren't made here, so their old words are already gone: change their dates by hand.
+// about, privacy and terms aren't made here, and only the guide list in index.html is. After any other edit to those four, change their dates by hand.
 const dated = loc => before[loc] && before[loc].words === words(read(fileOf(loc))) ? before[loc].date : today;
 const entry = (loc, freq, pri) => `  <url><loc>${loc}</loc><lastmod>${dated(loc)}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
