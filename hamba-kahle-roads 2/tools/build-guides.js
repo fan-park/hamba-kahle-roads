@@ -15,7 +15,13 @@ const { esc, slug, orient, tollList, kmText, guide, roadGuide, ROAD, isRoad } = 
 
 /* Two looks while the new one (Road) goes live in steps. guide-render.js says which pages have it. */
 const cut = (html, re) => { if (!re.test(html)) throw new Error("Template changed; update build-guides.js (" + re + ")"); return html.replace(re, ""); };
-const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+/* The homepage's list of every guide, both directions, goes into index.html itself, so search engines see it without scripts. */
+const listRe = /<div id="guide-list">[\s\S]*?<\/div>/;
+const guideList = ROUTES.flatMap(r => [false, true].map(rev => ({ id: r.id, rev, t: orient(r, rev).title }))).sort((x, y) => x.t.localeCompare(y.t))
+  .map(({ id, rev, t }) => `<li><a href="guides/${esc(slug(t))}" data-g="${esc(id)}" data-rev="${rev ? 1 : ""}">${esc(t)}</a></li>`).join("\n");
+const oldHome = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+if (!listRe.test(oldHome)) throw new Error("Template changed; update build-guides.js (guide list)");
+const home = oldHome.replace(listRe, () => `<div id="guide-list"><ul>\n${guideList}\n</ul></div>`);
 // Guides don't need the homepage's own parts: planner, trips, route lists, search, map and feed.
 const roadTemplate = [/\s*<div class="home-only" id="account"><\/div>/, /<section class="hero home-only">[\s\S]*?<\/section>\s*/, /<main class="home-only">[\s\S]*?<\/main>\s*/,
   /<!-- Shown once[\s\S]*?<section class="reports home-only"[\s\S]*?<\/section>\s*/, /<span class="home-only" id="no-reports"[\s\S]*?<\/span>/, /\s*<div class="follow home-only">[\s\S]*?<\/div>/,
@@ -59,12 +65,14 @@ function pageDesc(g, r) {
   return d.length > 300 ? d.slice(0, 297) + "…" : d;
 }
 
-/* The words on each page before this run, so sitemap.xml only gives a new date to pages whose words changed. */
+/* The words on each page before this run, so sitemap.xml only gives a new date to pages whose words changed.
+   The "Other guides" links don't count: they can change when another guide does. */
 const read = f => { try { return fs.readFileSync(path.join(ROOT, f), "utf8"); } catch (_) { return ""; } };
-const words = html => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const words = html => html.replace(/<div class="more-guides">[\s\S]*?<\/div>/, " ").replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const fileOf = loc => { const p = loc.slice(SITE.length + 1); return p === "" ? "index.html" : p.endsWith("/") ? p + "index.html" : p.endsWith(".html") ? p : p + ".html"; };
 const before = {};
 for (const [, loc, date] of read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)) before[loc] = { date, words: words(read(fileOf(loc))) };
+fs.writeFileSync(path.join(ROOT, "index.html"), home);
 
 const outDir = path.join(ROOT, "guides");
 fs.rmSync(outDir, { recursive: true, force: true });
@@ -233,7 +241,7 @@ ${statsScript}
 `);
 
 const today = new Date().toISOString().slice(0, 10);
-// index.html, about, privacy and terms aren't made here, so their old words are already gone: change their dates by hand.
+// about, privacy and terms aren't made here, and only the guide list in index.html is. After any other edit to those four, change their dates by hand.
 const dated = loc => before[loc] && before[loc].words === words(read(fileOf(loc))) ? before[loc].date : today;
 const entry = (loc, freq, pri) => `  <url><loc>${loc}</loc><lastmod>${dated(loc)}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>

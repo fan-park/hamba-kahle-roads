@@ -105,6 +105,7 @@ section.hero>.wrap{padding-block:18px 36px;display:grid;gap:22px}
 .tag{padding-top:28px;max-width:34em}
 .tag+.sec{padding-top:36px}
 .mytrips{padding-top:36px}
+.more-guides{padding-top:44px}
 #briefing .rows{max-width:760px}#briefing .rows,#briefing .sec p{margin-top:8px}
 
 /* Guide hero */
@@ -124,7 +125,7 @@ div.hero .here-note{color:var(--yellow-ink);background:var(--yellow);border-radi
 .cols{padding-top:40px;display:grid;gap:40px}
 .aside{display:grid;gap:36px;align-content:start}
 .when,.answers,.maps-row,.vote,.share-row,.follow,.live,.route{display:grid;gap:14px;align-content:start}
-.when h3,.before h3,.answers h3,.live h3{font-size:26px;line-height:1.15;letter-spacing:-.01em}
+.when h3,.before h3,.answers h3,.live h3,.more-guides h3{font-size:26px;line-height:1.15;letter-spacing:-.01em}
 .when ul{display:grid;gap:12px}
 .when li{padding-left:22px;position:relative}
 .when li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:4px;border-radius:1px;background:var(--mark)}
